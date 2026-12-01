@@ -122,7 +122,15 @@
         {
           "id": "5",
           "nama": "Kelas 5",
-          "kuis": []
+          "kuis": [
+            {
+              "judul": "Kuis Interaktif Kelas 5",
+              "bab": "Bab 1 - 9",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Interaktif_Matematika_SD_Kelas_5.html",
+              "jumlahSoal": 90,
+              "tanggal": "2026-12-01"
+            }
+          ]
         },
         {
           "id": "6",
