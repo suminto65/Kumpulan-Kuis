@@ -109,7 +109,15 @@
         {
           "id": "4",
           "nama": "Kelas 4",
-          "kuis": []
+          "kuis": [
+            {
+              "judul": "Kuis Interaktif Kelas 4",
+              "bab": "Bab 1 - 6",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Interaktif_Matematika_SD_Kelas_4.html",
+              "jumlahSoal": 60,
+              "tanggal": "2026-12-01"
+            }
+          ]
         },
         {
           "id": "5",
