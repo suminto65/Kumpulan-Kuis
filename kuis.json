@@ -415,7 +415,29 @@
         {
           "id": "11",
           "nama": "Kelas 11",
-          "kuis": []
+          "kuis": [
+            {
+              "judul": "Kuis Fungsi dan Fungsi Invers",
+              "bab": "Bab Komposisi Fungsi dan Fungsi Invers",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Kelas_XI_Komposisi_Fungsi_dan_Fungsi_Invers.html",
+              "jumlahSoal": 30,
+              "tanggal": "2026-12-01"
+            },
+            {
+              "judul": "Kuis Lingkaran",
+              "bab": "Bab Lingkaran",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Kelas_XI_Lingkaran.html",
+              "jumlahSoal": 30,
+              "tanggal": "2026-12-01"
+            },
+            {
+              "judul": "Kuis Statistika",
+              "bab": "Bab Statistika",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kumpulan-Kuis/Kuis_Kelas_XI_Statistika.html",
+              "jumlahSoal": 30,
+              "tanggal": "2026-12-01"
+            }
+          ]
         },
         {
           "id": "12",
