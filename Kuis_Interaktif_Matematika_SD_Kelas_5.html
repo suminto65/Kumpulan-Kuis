@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Kuis Pintar Matematika Kelas 5 — BBM-Suminto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #eadcf8;
+      --tertiary: #0096cc;
+      --tertiary-container: #dff5fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.28);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Shared semantic tokens */
+      --positive: #137a4b;
+      --positive-bg: #e7f7ef;
+      --error-bg: #fdecec;
+      --warning: #a85200;
+      --warning-bg: #fff3e2;
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(1rem, 0.95rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .hidden { display: none !important; }
+
+    /* Header / Hero Panel */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl) var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .logo-svg {
+      max-height: 80px;
+      width: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .creator-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      font-size: var(--body-size);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stat-pill-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-value {
+      font-weight: 900;
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.65rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .stat-pill-card:nth-child(2) .stat-value { color: var(--secondary); }
+    .stat-pill-card:nth-child(3) .stat-value { color: var(--on-surface); }
+
+    /* Toolbar / Student Name + Controls */
+    .toolbar-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 240px;
+      max-width: 360px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .pill-input {
+      height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 500;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+
+    .difficulty-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Pills, Badges, Buttons */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+    .badge-mudah { background: var(--positive-bg); color: var(--positive); }
+    .badge-sedang { background: var(--warning-bg); color: var(--warning); }
+    .badge-sulit { background: var(--error-bg); color: var(--error); }
+    .badge-pink { background: var(--primary-container); color: var(--on-primary-container); }
+    .badge-grape { background: var(--secondary-container); color: var(--secondary); }
+    .badge-sky { background: var(--tertiary-container); color: var(--on-surface); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: var(--body-size);
+      line-height: 1.2;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Chapter Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .chapter-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+      container-type: inline-size;
+    }
+    .chapter-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .chapter-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .chapter-card:hover { transform: var(--lift); }
+
+    .chapter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .chapter-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chapter-card:nth-child(3n+2) .chapter-num {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .chapter-card:nth-child(3n+3) .chapter-num {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .chapter-score-pill {
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .chapter-score-pill.done {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+
+    .chapter-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    .chapter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tag-outline {
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+      width: 0%;
+    }
+
+    .chapter-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    .progress-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Active Quiz View */
+    .quiz-shell {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-topbar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .quiz-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .quiz-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    .quiz-chapter-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      margin: 0;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .quiz-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .score-chip {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Question Navigator Dots */
+    .q-nav-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .q-dots-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .q-dot-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .q-dot-btn:hover { transform: var(--pop-scale); }
+    .q-dot-btn.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+      background: var(--surface-container-low);
+      color: var(--primary);
+    }
+    .q-dot-btn.correct {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .q-dot-btn.wrong {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Question Card */
+    .question-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .q-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .q-counter {
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .q-prompt {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    .q-visual-well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+    .q-visual-well svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Fraction helper */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-size: 0.85em;
+      line-height: 1.05;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 3px 1px;
+    }
+    .frac > span:last-child {
+      padding: 1px 3px 0;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .option-btn {
+      min-height: 56px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-grape);
+    }
+
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      box-shadow: 0 4px 16px rgb(19 122 75 / 0.18);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+      box-shadow: 0 4px 16px rgb(197 48 48 / 0.18);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.6;
+    }
+
+    /* Immediate Feedback Box */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      animation: popIn var(--dur-short) var(--ease-bounce);
+    }
+    .feedback-box.correct {
+      background: var(--positive-bg);
+      color: var(--on-surface);
+    }
+    .feedback-box.wrong {
+      background: var(--error-bg);
+      color: var(--on-surface);
+    }
+
+    .feedback-title {
+      margin: 0;
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback-box.correct .feedback-title { color: var(--positive); }
+    .feedback-box.wrong .feedback-title { color: var(--error); }
+
+    .feedback-body {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 68ch;
+      line-height: 1.6;
+    }
+
+    .quiz-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-xs);
+    }
+
+    /* Result Summary View */
+    .result-hero {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .result-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .result-score-big {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+      line-height: 1;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stars-row {
+      display: flex;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .result-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .breakdown-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .review-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .review-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .review-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Data table inside SVG or HTML */
+    .mini-table {
+      width: 100%;
+      max-width: 480px;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-table th {
+      background: var(--secondary-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+    }
+    .mini-table td {
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .mini-table tr:nth-child(even) td {
+      background: var(--surface-container);
+    }
+
+    /* Inline reset status */
+    .status-note {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--positive);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @container (max-width: 300px) {
+      .chapter-footer { flex-direction: column; align-items: stretch; }
+    }
+
+    @media (max-width: 760px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .options-grid { grid-template-columns: 1fr; }
+      .result-breakdown { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .hero-panel { padding: var(--space-lg); }
+      .question-card { padding: var(--space-lg); }
+      .hero-stats { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header class="hero-panel">
+      <div class="brand-bar">
+        <div class="logo-wrap">
+        <img src="https://raw.githubusercontent.com/suminto65/Kumpulan-Kuis/refs/heads/main/logo.png" alt="Logo BBM-Suminto" style="max-height: 80px; width: auto; display: block; margin: 0 auto;"/>
+	<svg class="logo-svg" viewBox="0 0 260 80" width="260" height="80" role="img" aria-label="Logo BBM-Suminto">
+	    
+            <rect x="4" y="8" width="252" height="64" rx="32" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="3"/>           
+            <text x="54" y="38" font-family="DM Sans, sans-serif" font-size="21" font-weight="900" fill="var(--on-surface)" letter-spacing="-0.5">BBM-Suminto</text>
+            <text x="54" y="56" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)" letter-spacing="1.2">KUIS MATEMATIKA SD</text>
+          </svg>
+        </div>
+        <span class="creator-pill">Pembuat Kuis: BBM-Suminto · SD Kelas 5</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="display-title">KUIS <em>Matematika</em> Kelas 5</h1>
+          <p class="hero-lede">
+            Pilih salah satu dari 9 bab di bawah ini, kerjakan 10 soal pilihan ganda seru
+            dengan tingkat kesulitan bertingkat (30% Mudah, 50% Sedang, 20% Sulit), dan
+            pelajari pembahasan langsung di setiap soal.
+          </p>
+        </div>
+
+        <div class="hero-stats" aria-label="Ringkasan Progres Belajar">
+          <div class="stat-pill-card">
+            <span class="stat-label">Bab Selesai</span>
+            <span class="stat-value" id="stat-chapters-done">0 / 9</span>
+          </div>
+          <div class="stat-pill-card">
+            <span class="stat-label">Rata-Rata Skor</span>
+            <span class="stat-value" id="stat-avg-score">0</span>
+          </div>
+          <div class="stat-pill-card">
+            <span class="stat-label">Total Bintang</span>
+            <span class="stat-value" id="stat-stars">0 / 27</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: CHAPTER MENU -->
+    <main id="view-menu">
+      <section class="toolbar-card" aria-label="Pengaturan Siswa dan Keterangan Tingkat Soal">
+        <div class="input-group">
+          <label class="field-label" for="student-name-input">Nama Siswa (Opsional)</label>
+          <input
+            type="text"
+            id="student-name-input"
+            class="pill-input"
+            placeholder="Ketik namamu di sini…"
+            maxlength="40"
+            oninput="updateStudentName(this.value)"
+          >
+        </div>
+
+        <div class="difficulty-legend">
+          <span class="badge badge-mudah">3 Mudah (30%)</span>
+          <span class="badge badge-sedang">5 Sedang (50%)</span>
+          <span class="badge badge-sulit">2 Sulit (20%)</span>
+          <button type="button" id="btn-reset-all" class="btn btn-quiet" onclick="handleResetAll(this)">
+            Reset Semua Progres
+          </button>
+          <span id="reset-status" class="status-note hidden"></span>
+        </div>
+      </section>
+
+      <div style="height: var(--space-lg);"></div>
+
+      <div class="section-head">
+        <h2 class="section-title">Pilih Bab Kuis Interaktif</h2>
+        <p class="section-sub">Setiap bab berisi 10 soal lengkap dengan gambar bantu dan pembahasan langsung.</p>
+      </div>
+
+      <div style="height: var(--space-md);"></div>
+
+      <section id="chapter-grid" class="card-grid" aria-label="Daftar 9 Bab Matematika Kelas 5"></section>
+    </main>
+
+    <!-- VIEW 2: ACTIVE QUIZ -->
+    <section id="view-quiz" class="quiz-shell hidden" aria-label="Area Kuis Interaktif">
+      <div class="quiz-topbar">
+        <div style="display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap;">
+          <button type="button" class="btn btn-ghost" onclick="backToMenu()">
+            ← Daftar Bab
+          </button>
+          <div class="quiz-title-group">
+            <span class="quiz-kicker" id="quiz-kicker">Bab 1</span>
+            <h2 class="quiz-chapter-heading" id="quiz-chapter-title">Judul Bab</h2>
+          </div>
+        </div>
+
+        <div class="quiz-meta-pills">
+          <span class="badge badge-grape" id="quiz-answered-pill">0 / 10 Dijawab</span>
+          <span class="score-chip" id="quiz-score-pill">Skor: 0</span>
+        </div>
+      </div>
+
+      <div class="q-nav-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+          <span class="field-label">Navigasi Nomor Soal</span>
+          <span class="progress-caption" id="quiz-progress-text">Progres: 0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quiz-progress-fill"></div>
+        </div>
+        <div class="q-dots-row" id="q-dots-row" role="tablist" aria-label="Pilih Nomor Soal"></div>
+      </div>
+
+      <article class="question-card" id="question-card">
+        <div class="q-header-row">
+          <span class="q-counter" id="q-counter">Soal 1 dari 10</span>
+          <span class="badge badge-mudah" id="q-difficulty-badge">Mudah</span>
+        </div>
+
+        <p class="q-prompt" id="q-prompt"></p>
+
+        <div class="q-visual-well hidden" id="q-visual-well"></div>
+
+        <div class="options-grid" id="options-grid" role="group" aria-label="Pilihan Jawaban"></div>
+
+        <div class="feedback-box hidden" id="feedback-box" role="status" aria-live="polite">
+          <h3 class="feedback-title" id="feedback-title"></h3>
+          <p class="feedback-body" id="feedback-body"></p>
+        </div>
+
+        <div class="quiz-actions-row">
+          <button type="button" class="btn btn-ghost" id="btn-prev-q" onclick="prevQuestion()">
+            ← Sebelumnya
+          </button>
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary hidden" id="btn-finish-quiz" onclick="showResultView()">
+              Lihat Hasil Akhir ★
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-next-q" onclick="nextQuestion()">
+              Berikutnya →
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 3: QUIZ RESULT -->
+    <section id="view-result" class="quiz-shell hidden" aria-label="Hasil Kuis">
+      <div class="result-hero">
+        <div class="result-header">
+          <div>
+            <span class="quiz-kicker" id="result-kicker">Hasil Kuis Bab 1</span>
+            <h2 class="display-title" style="margin-top: var(--space-xs);" id="result-headline">Luar Biasa!</h2>
+            <p class="hero-lede" id="result-subtext"></p>
+          </div>
+
+          <div style="text-align: left;">
+            <div class="stat-label">Skor Akhir</div>
+            <div class="result-score-big" id="result-score-big">0</div>
+            <div class="stars-row" id="result-stars-row" aria-label="Perolehan Bintang"></div>
+          </div>
+        </div>
+
+        <div class="result-breakdown" id="result-breakdown">
+          <div class="breakdown-tile">
+            <span class="badge badge-mudah" style="width: fit-content;">Mudah (30%)</span>
+            <span class="stat-value" id="res-mudah">0 / 3</span>
+          </div>
+          <div class="breakdown-tile">
+            <span class="badge badge-sedang" style="width: fit-content;">Sedang (50%)</span>
+            <span class="stat-value" id="res-sedang">0 / 5</span>
+          </div>
+          <div class="breakdown-tile">
+            <span class="badge badge-sulit" style="width: fit-content;">Sulit (20%)</span>
+            <span class="stat-value" id="res-sulit">0 / 2</span>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-primary" onclick="retryCurrentChapter()">
+            Ulangi Bab Ini
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-next-chapter" onclick="goToNextChapter()">
+            Lanjut Bab Berikutnya →
+          </button>
+          <button type="button" class="btn btn-ghost" onclick="backToMenu()">
+            Kembali ke Daftar Bab
+          </button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h3 class="section-title">Ringkasan Pembahasan Soal</h3>
+        <p class="section-sub">Tinjau kembali jawabanmu beserta pembahasannya.</p>
+      </div>
+
+      <div class="review-list" id="review-list"></div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CHAPTERS = [
+      {
+        id: 1,
+        title: `Bilangan Cacah Sampai 100.000`,
+        desc: `Membaca, menulis, nilai tempat, membandingkan, komposisi, serta penjumlahan & pengurangan hingga 100.000.`,
+        tags: [`Nilai Tempat`, `Perbandingan`, `Operasi Hitung`],
+        questions: [
+          {
+            difficulty: `mudah`,
+            prompt: `Lambang bilangan dari "lima puluh empat ribu dua ratus delapan" adalah …`,
+            options: [`54.028`, `54.208`, `54.280`, `50.428`],
+            correct: 1,
+            explanation: `Lima puluh empat ribu = 54.000, dua ratus = 200, dan delapan satuan = 8. Jadi ditulis 54.208.`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Pada bilangan 78.435, angka 8 menempati nilai tempat …`,
+            options: [`Puluh ribuan`, `Ribuan`, `Ratusan`, `Puluhan`],
+            correct: 1,
+            explanation: `Urutan nilai tempat pada 78.435 dari kiri: 7 puluh ribuan, 8 ribuan, 4 ratusan, 3 puluhan, dan 5 satuan.`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Tanda perbandingan yang tepat untuk mengisi titik-titik pada 46.790 … 46.970 adalah …`,
+            options: [`<`, `>`, `=`, `≥`],
+            correct: 0,
+            explanation: `Puluh ribuan (4) dan ribuan (6) sama. Pada nilai tempat ratusan, 7 lebih kecil dari 9, sehingga 46.790 < 46.970.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Dekomposisi (uraian) yang benar dari bilangan 63.509 adalah …`,
+            options: [
+              `60.000 + 3.000 + 500 + 90`,
+              `60.000 + 3.000 + 500 + 9`,
+              `60.000 + 300 + 50 + 9`,
+              `6.000 + 300 + 50 + 9`
+            ],
+            correct: 1,
+            explanation: `63.509 terdiri dari 6 puluh ribuan (60.000), 3 ribuan (3.000), 5 ratusan (500), 0 puluhan, dan 9 satuan (9).`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Urutan bilangan berikut dari yang terkecil ke terbesar yang benar adalah …`,
+            options: [
+              `34.980, 35.240, 35.402, 35.420`,
+              `34.980, 35.240, 35.420, 35.402`,
+              `35.240, 34.980, 35.402, 35.420`,
+              `35.420, 35.402, 35.240, 34.980`
+            ],
+            correct: 0,
+            explanation: `34.980 paling kecil (ribuannya 4), diikuti 35.240 (ratusannya 2), lalu 35.402 (puluhannya 0), dan terbesar 35.420 (puluhannya 2).`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Hasil penjumlahan dari 27.650 + 18.475 adalah …`,
+            options: [`45.125`, `46.025`, `46.125`, `46.225`],
+            correct: 2,
+            explanation: `Satuan 0+5=5, puluhan 5+7=12 (tulis 2 simpan 1), ratusan 1+6+4=11 (tulis 1 simpan 1), ribuan 1+7+8=16 (tulis 6 simpan 1), puluh ribuan 1+2+1=4. Hasilnya 46.125.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Hasil pengurangan dari 80.000 − 34.625 adalah …`,
+            options: [`45.375`, `45.475`, `46.375`, `55.375`],
+            correct: 0,
+            explanation: `80.000 − 34.625 = 45.375. Bisa dicek dengan menjumlahkan kembali: 45.375 + 34.625 = 80.000.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Komang menabung Rp35.500, sedangkan Lukas menabung Rp42.750. Berapakah selisih tabungan Lukas dan Komang?`,
+            options: [`Rp6.250`, `Rp7.250`, `Rp7.750`, `Rp8.250`],
+            correct: 1,
+            explanation: `Selisih = 42.750 − 35.500 = 7.250. Jadi selisih tabungan mereka adalah Rp7.250.`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Aku adalah bilangan 5 angka. Angka puluh ribuanku 6, angka ribuanku setengah dari angka puluh ribuan, angka ratusanku 0, angka puluhanku 3 lebihnya dari angka ribuan, dan angka satuanku 7. Bilangan berapakah aku?`,
+            options: [`63.067`, `63.607`, `62.057`, `63.367`],
+            correct: 0,
+            explanation: `Puluh ribuan = 6; ribuan = 6 ÷ 2 = 3; ratusan = 0; puluhan = 3 + 3 = 6; satuan = 7. Bilangan yang terbentuk adalah 63.067.`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Perpustakaan sekolah memiliki 65.400 buku. Sebanyak 12.750 buku dipinjam pada hari Senin dan 8.350 buku dipinjam pada hari Selasa. Pada hari Rabu datang sumbangan 5.200 buku baru. Berapa banyak buku sekarang?`,
+            options: [`44.300 buku`, `49.500 buku`, `50.500 buku`, `54.700 buku`],
+            correct: 1,
+            explanation: `Total buku dipinjam = 12.750 + 8.350 = 21.100. Sisa buku = 65.400 − 21.100 = 44.300. Ditambah buku baru: 44.300 + 5.200 = 49.500 buku.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: `KPK dan FPB`,
+        desc: `Kelipatan, faktor, bilangan prima, faktorisasi prima, serta menentukan dan menerapkan KPK & FPB.`,
+        tags: [`Kelipatan & Faktor`, `Bilangan Prima`, `Soal Cerita`],
+        questions: [
+          {
+            difficulty: `mudah`,
+            prompt: `Empat kelipatan pertama dari bilangan 7 adalah …`,
+            options: [`7, 14, 21, 28`, `7, 14, 20, 28`, `1, 7, 14, 21`, `7, 15, 21, 28`],
+            correct: 0,
+            explanation: `Kelipatan 7 diperoleh dari 7×1 = 7, 7×2 = 14, 7×3 = 21, dan 7×4 = 28.`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Semua faktor dari bilangan 18 adalah …`,
+            options: [`1, 2, 3, 6, 9`, `1, 2, 3, 6, 9, 18`, `2, 3, 6, 9, 18`, `1, 3, 6, 12, 18`],
+            correct: 1,
+            explanation: `Bilangan yang habis membagi 18 adalah 1×18, 2×9, dan 3×6. Jadi semua faktornya adalah 1, 2, 3, 6, 9, dan 18.`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Kelompok bilangan yang semuanya merupakan bilangan prima adalah …`,
+            options: [`2, 3, 5, 9`, `2, 3, 7, 11`, `1, 2, 3, 5`, `3, 5, 11, 15`],
+            correct: 1,
+            explanation: `Bilangan prima hanya memiliki 2 faktor (1 dan dirinya sendiri). 2, 3, 7, 11 semuanya prima (ingat: 1 bukan bilangan prima, 9 dan 15 juga bukan prima).`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Kelipatan Persekutuan Terkecil (KPK) dari 12 dan 18 adalah …`,
+            options: [`6`, `24`, `36`, `72`],
+            correct: 2,
+            explanation: `Kelipatan 12: 12, 24, 36, 48… Kelipatan 18: 18, 36, 54… Kelipatan persekutuan terkecilnya adalah 36.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Faktor Persekutuan Terbesar (FPB) dari 24 dan 36 adalah …`,
+            options: [`6`, `8`, `12`, `72`],
+            correct: 2,
+            explanation: `24 = 2<sup>3</sup> × 3 dan 36 = 2<sup>2</sup> × 3<sup>2</sup>. FPB mengambil pangkat terkecil dari faktor yang sama: 2<sup>2</sup> × 3 = 4 × 3 = 12.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Faktorisasi prima dari bilangan 60 adalah …`,
+            options: [
+              `2 × 3 × 5`,
+              `2<sup>2</sup> × 3 × 5`,
+              `2 × 3<sup>2</sup> × 5`,
+              `4 × 3 × 5`
+            ],
+            correct: 1,
+            explanation: `60 = 2 × 30 = 2 × 2 × 15 = 2 × 2 × 3 × 5 = 2<sup>2</sup> × 3 × 5 (4 bukan bilangan prima).`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Faktor persekutuan dari 16 dan 24 adalah …`,
+            options: [`1, 2, 4`, `1, 2, 4, 8`, `2, 4, 8, 16`, `1, 3, 4, 8`],
+            correct: 1,
+            explanation: `Faktor 16 = {1, 2, 4, 8, 16} dan faktor 24 = {1, 2, 3, 4, 6, 8, 12, 24}. Faktor yang sama adalah 1, 2, 4, dan 8.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Nisa pergi ke perpustakaan setiap 4 hari sekali, sedangkan Yohana setiap 6 hari sekali. Jika mereka bertemu pada tanggal 3 Mei, tanggal berapa mereka akan bertemu bersama lagi?`,
+            options: [`13 Mei`, `14 Mei`, `15 Mei`, `27 Mei`],
+            correct: 2,
+            explanation: `KPK dari 4 dan 6 adalah 12. Jadi mereka bertemu setiap 12 hari sekali: 3 Mei + 12 hari = 15 Mei.`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Ibu memiliki 36 kue bolu, 48 kue lapis, dan 60 kue klepon. Semua kue dimasukkan ke dalam kotak dengan jumlah setiap jenis sama banyak. Berapa kotak paling banyak yang bisa dibuat dan berapa kue lapis di tiap kotak?`,
+            options: [
+              `6 kotak, 8 kue lapis`,
+              `12 kotak, 3 kue lapis`,
+              `12 kotak, 4 kue lapis`,
+              `12 kotak, 5 kue lapis`
+            ],
+            correct: 2,
+            explanation: `Jumlah kotak paling banyak adalah FPB(36, 48, 60) = 12 kotak. Banyak kue lapis tiap kotak = 48 ÷ 12 = 4 kue lapis.`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Asep berenang setiap 6 hari sekali, Lukas setiap 8 hari sekali, dan Komang setiap 12 hari sekali. Jika mereka berenang bersama pada hari Senin, pada hari apa mereka akan berenang bersama lagi berikutnya?`,
+            options: [`Rabu`, `Kamis`, `Jumat`, `Sabtu`],
+            correct: 1,
+            explanation: `KPK(6, 8, 12) = 24 hari. Karena 1 minggu = 7 hari, 24 hari = 3 minggu + 3 hari (21 + 3 = 24). Tiga hari setelah Senin adalah Selasa, Rabu, Kamis.`
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: `Bilangan Pecahan`,
+        desc: `Membandingkan, mengurutkan, serta menghitung penjumlahan dan pengurangan pecahan biasa maupun campuran.`,
+        tags: [`Bandingkan Pecahan`, `Penjumlahan`, `Pengurangan`],
+        questions: [
+          {
+            difficulty: `mudah`,
+            prompt: `Tanda perbandingan yang tepat untuk pecahan pada gambar pita di bawah ini adalah …`,
+            svg: `<svg viewBox="0 0 360 110" width="360" height="110" aria-hidden="true">
+              <text x="15" y="34" font-family="DM Sans, sans-serif" font-size="14" font-weight="800" fill="var(--on-surface)">3/8</text>
+              <g transform="translate(55,14)">
+                <rect x="0" y="0" width="32" height="28" rx="4" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                <rect x="32" y="0" width="32" height="28" rx="4" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                <rect x="64" y="0" width="32" height="28" rx="4" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                <rect x="96" y="0" width="32" height="28" rx="4" fill="var(--surface-container-high)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                <rect x="128" y="0" width="32" height="28" rx="4" fill="var(--surface-container-high)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                <rect x="160" y="0" width="32" height="28" rx="4" fill="var(--surface-container-high)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                <rect x="192" y="0" width="32" height="28" rx="4" fill="var(--surface-container-high)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                <rect x="224" y="0" width="32" height="28" rx="4" fill="var(--surface-container-high)" stroke="var(--surface-container-low)" stroke-width="2"/>
+              </g>
+              <text x="15" y="84" font-family="DM Sans, sans-serif" font-size="14" font-weight="800" fill="var(--on-surface)">5/8</text>
+              <g transform="translate(55,64)">
+                <rect x="0" y="0" width="32" height="28" rx="4" fill="var(--secondary)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                <rect x="32" y="0" width="32" height="28" rx="4" fill="var(--secondary)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                <rect x="64" y="0" width="32" height="28" rx="4" fill="var(--secondary)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                <rect x="96" y="0" width="32" height="28" rx="4" fill="var(--secondary)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                <rect x="128" y="0" width="32" height="28" rx="4" fill="var(--secondary)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                <rect x="160" y="0" width="32" height="28" rx="4" fill="var(--surface-container-high)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                <rect x="192" y="0" width="32" height="28" rx="4" fill="var(--surface-container-high)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                <rect x="224" y="0" width="32" height="28" rx="4" fill="var(--surface-container-high)" stroke="var(--surface-container-low)" stroke-width="2"/>
+              </g>
+            </svg>`,
+            options: [`3/8 < 5/8`, `3/8 > 5/8`, `3/8 = 5/8`, `3/8 ≥ 5/8`],
+            correct: 0,
+            explanation: `Penyebutnya sudah sama (8). Karena pembilang 3 lebih kecil daripada 5, maka 3/8 < 5/8.`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Hasil dari 2/7 + 3/7 adalah …`,
+            options: [`5/14`, `5/7`, `6/7`, `1/7`],
+            correct: 1,
+            explanation: `Karena penyebut sudah sama (7), cukup jumlahkan pembilangnya: (2 + 3)/7 = 5/7.`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Bentuk pecahan paling sederhana dari 6/8 adalah …`,
+            options: [`2/4`, `3/4`, `3/8`, `1/2`],
+            correct: 1,
+            explanation: `Bagi pembilang dan penyebut dengan FPB(6, 8) = 2: (6 ÷ 2)/(8 ÷ 2) = 3/4.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Nisa memiliki tiga potongan pita dengan panjang 2/5 m, 1/4 m, dan 1/2 m. Urutan pita dari yang terpendek adalah …`,
+            options: [
+              `1/4 m, 2/5 m, 1/2 m`,
+              `2/5 m, 1/4 m, 1/2 m`,
+              `1/2 m, 2/5 m, 1/4 m`,
+              `1/4 m, 1/2 m, 2/5 m`
+            ],
+            correct: 0,
+            explanation: `Samakan penyebut menjadi 20 (KPK dari 5, 4, 2): 2/5 = 8/20, 1/4 = 5/20, dan 1/2 = 10/20. Urutan dari terkecil: 1/4 m, 2/5 m, 1/2 m.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Lukas mempunyai 1/2 bagian kue wingko, sedangkan Komang mempunyai 1/3 bagian kue wingko. Jika keduanya digabungkan, berapa bagian kue wingko seluruhnya?`,
+            options: [`2/5`, `2/6`, `5/6`, `3/5`],
+            correct: 2,
+            explanation: `Samakan penyebut ke KPK(2, 3) = 6: 1/2 + 1/3 = 3/6 + 2/6 = 5/6 bagian.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Hasil pengurangan dari 3/4 − 2/5 adalah …`,
+            options: [`1/1`, `1/20`, `7/20`, `5/9`],
+            correct: 2,
+            explanation: `Samakan penyebut menjadi 20: 3/4 = 15/20 dan 2/5 = 8/20. Jadi 15/20 − 8/20 = 7/20.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Hasil dari 1 1/3 + 2 1/6 adalah …`,
+            options: [`3 1/9`, `3 2/9`, `3 1/2`, `3 2/3`],
+            correct: 2,
+            explanation: `Jumlahkan bilangan bulat (1 + 2 = 3) dan pecahannya (1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2). Jadi hasilnya 3 1/2.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Ibu membeli 2 3/4 kg gula. Sebanyak 1 1/2 kg digunakan untuk membuat kue. Berapa sisa gula ibu?`,
+            options: [`1 1/4 kg`, `1 2/4 kg`, `1 1/2 kg`, `3/4 kg`],
+            correct: 0,
+            explanation: `2 3/4 − 1 1/2 = 2 3/4 − 1 2/4 = (2 − 1) + (3/4 − 2/4) = 1 1/4 kg.`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Asep memiliki tali sepanjang 3 1/2 m. Ia memakai 1 2/5 m untuk mengikat kardus dan 3/4 m untuk jemuran. Berapa meter sisa tali Asep?`,
+            options: [`1 3/20 m`, `1 7/20 m`, `1 9/20 m`, `2 7/20 m`],
+            correct: 1,
+            explanation: `KPK(2, 5, 4) = 20. Total terpakai = 1 8/20 + 15/20 = 1 23/20 = 2 3/20 m. Sisa = 3 10/20 − 2 3/20 = 1 7/20 m.`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Dalam lomba lari estafet, Yohana berlari sejauh 3/8 bagian lintasan, Lukas 1/3 bagian lintasan, dan sisanya diselesaikan oleh Nisa. Berapa bagian lintasan yang ditempuh Nisa?`,
+            options: [`5/24 bagian`, `7/24 bagian`, `11/24 bagian`, `17/24 bagian`],
+            correct: 1,
+            explanation: `Yohana + Lukas = 3/8 + 1/3 = 9/24 + 8/24 = 17/24. Bagian Nisa = 1 − 17/24 = 24/24 − 17/24 = 7/24 bagian.`
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: `Keliling Bangun Datar`,
+        desc: `Menghitung keliling segitiga, persegi, persegi panjang, jajargenjang, trapesium, serta bangun datar gabungan.`,
+        tags: [`Segitiga`, `Segi Empat`, `Bangun Gabungan`],
+        questions: [
+          {
+            difficulty: `mudah`,
+            prompt: `Perhatikan gambar segitiga sama sisi berikut. Jika panjang setiap sisinya 5 cm, berapakah kelilingnya?`,
+            svg: `<svg viewBox="0 0 220 140" width="220" height="140" aria-hidden="true">
+              <polygon points="110,18 45,120 175,120" fill="var(--tertiary-container)" stroke="var(--secondary)" stroke-width="3" stroke-linejoin="round"/>
+              <text x="64" y="66" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-surface)">5 cm</text>
+              <text x="148" y="66" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-surface)">5 cm</text>
+              <text x="110" y="136" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-surface)">5 cm</text>
+            </svg>`,
+            options: [`10 cm`, `15 cm`, `20 cm`, `25 cm`],
+            correct: 1,
+            explanation: `Keliling segitiga sama sisi = 5 + 5 + 5 = 3 × 5 = 15 cm.`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Keliling sebuah persegi yang panjang sisinya 9 cm adalah …`,
+            svg: `<svg viewBox="0 0 180 140" width="180" height="140" aria-hidden="true">
+              <rect x="45" y="20" width="90" height="90" rx="4" fill="var(--primary-container)" fill-opacity="0.45" stroke="var(--primary)" stroke-width="3"/>
+              <text x="90" y="128" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-surface)">9 cm</text>
+              <text x="148" y="70" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-surface)">9 cm</text>
+            </svg>`,
+            options: [`18 cm`, `27 cm`, `36 cm`, `81 cm`],
+            correct: 2,
+            explanation: `Keliling persegi = 4 × sisi = 4 × 9 cm = 36 cm.`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Sebuah persegi panjang memiliki panjang 12 cm dan lebar 7 cm. Kelilingnya adalah …`,
+            svg: `<svg viewBox="0 0 240 130" width="240" height="130" aria-hidden="true">
+              <rect x="35" y="20" width="150" height="80" rx="4" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="3"/>
+              <text x="110" y="118" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-surface)">12 cm</text>
+              <text x="195" y="65" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-surface)">7 cm</text>
+            </svg>`,
+            options: [`19 cm`, `38 cm`, `42 cm`, `84 cm`],
+            correct: 1,
+            explanation: `Keliling persegi panjang = 2 × (p + l) = 2 × (12 + 7) = 2 × 19 = 38 cm.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Sebuah segitiga sama kaki memiliki panjang alas 8 cm dan panjang kedua kaki sisinya masing-masing 10 cm. Keliling segitiga tersebut adalah …`,
+            options: [`18 cm`, `26 cm`, `28 cm`, `40 cm`],
+            correct: 2,
+            explanation: `Keliling segitiga = jumlah seluruh sisinya = 8 + 10 + 10 = 28 cm.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Keliling sebuah persegi adalah 52 cm. Panjang sisi persegi tersebut adalah …`,
+            options: [`12 cm`, `13 cm`, `14 cm`, `26 cm`],
+            correct: 1,
+            explanation: `Panjang sisi persegi = Keliling ÷ 4 = 52 ÷ 4 = 13 cm.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Perhatikan gambar jajargenjang dengan sisi 14 cm dan 9 cm berikut. Keliling jajargenjang tersebut adalah …`,
+            svg: `<svg viewBox="0 0 240 120" width="240" height="120" aria-hidden="true">
+              <polygon points="65,22 205,22 175,92 35,92" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="3" stroke-linejoin="round"/>
+              <text x="105" y="110" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-surface)">14 cm</text>
+              <text x="198" y="62" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-surface)">9 cm</text>
+            </svg>`,
+            options: [`23 cm`, `37 cm`, `46 cm`, `126 cm`],
+            correct: 2,
+            explanation: `Sisi yang berhadapan pada jajargenjang sama panjang. Keliling = 2 × (14 + 9) = 2 × 23 = 46 cm.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Perhatikan trapesium sama kaki berikut (sisi atas 8 cm, sisi bawah 16 cm, sisi miring kiri dan kanan masing-masing 5 cm). Keliling trapesium tersebut adalah …`,
+            svg: `<svg viewBox="0 0 250 125" width="250" height="125" aria-hidden="true">
+              <polygon points="85,25 165,25 205,95 45,95" fill="var(--primary-container)" fill-opacity="0.4" stroke="var(--primary)" stroke-width="3" stroke-linejoin="round"/>
+              <text x="125" y="18" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-surface)">8 cm</text>
+              <text x="125" y="114" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-surface)">16 cm</text>
+              <text x="48" y="58" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-surface)">5 cm</text>
+              <text x="192" y="58" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-surface)">5 cm</text>
+            </svg>`,
+            options: [`24 cm`, `29 cm`, `34 cm`, `40 cm`],
+            correct: 2,
+            explanation: `Keliling trapesium = jumlah semua sisi terluarnya = 8 + 16 + 5 + 5 = 34 cm.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Sebuah taman berbentuk persegi panjang berukuran 15 m × 10 m. Di sekeliling taman akan dipasang pagar dengan biaya Rp50.000 per meter. Berapa total biaya pemasangan pagar?`,
+            options: [`Rp1.250.000`, `Rp2.000.000`, `Rp2.500.000`, `Rp7.500.000`],
+            correct: 2,
+            explanation: `Keliling taman = 2 × (15 + 10) = 50 m. Total biaya = 50 × Rp50.000 = Rp2.500.000.`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Perhatikan bangun datar gabungan berbentuk huruf L berikut! Berapakah keliling bangun gabungan tersebut?`,
+            svg: `<svg viewBox="0 0 260 155" width="260" height="155" aria-hidden="true">
+              <polygon points="50,20 110,20 110,80 190,80 190,120 50,120" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="3" stroke-linejoin="round"/>
+              <text x="80" y="15" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="800" fill="var(--on-surface)">6 cm</text>
+              <text x="30" y="74" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="800" fill="var(--on-surface)">10 cm</text>
+              <text x="120" y="138" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="800" fill="var(--on-surface)">14 cm</text>
+              <text x="210" y="105" font-family="DM Sans, sans-serif" font-size="12" font-weight="800" fill="var(--on-surface)">4 cm</text>
+              <text x="150" y="74" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="800" fill="var(--on-surface)">8 cm</text>
+              <text x="128" y="54" font-family="DM Sans, sans-serif" font-size="12" font-weight="800" fill="var(--on-surface)">6 cm</text>
+            </svg>`,
+            options: [`40 cm`, `44 cm`, `48 cm`, `52 cm`],
+            correct: 2,
+            explanation: `Jumlahkan seluruh sisi terluar bangun L: 10 + 14 + 4 + 8 + 6 + 6 = 48 cm.`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Sebuah lapangan persegi panjang memiliki keliling 74 m. Jika panjangnya 7 m lebih panjang daripada lebarnya, berapakah ukuran panjang dan lebar lapangan tersebut?`,
+            options: [
+              `Panjang 20 m, lebar 17 m`,
+              `Panjang 22 m, lebar 15 m`,
+              `Panjang 24 m, lebar 13 m`,
+              `Panjang 25 m, lebar 12 m`
+            ],
+            correct: 1,
+            explanation: `Setengah keliling = panjang + lebar = 74 ÷ 2 = 37 m. Jika lebar = l dan panjang = l + 7, maka 2l + 7 = 37 → 2l = 30 → l = 15 m, sehingga panjang = 15 + 7 = 22 m.`
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: `Luas Daerah Bangun Datar`,
+        desc: `Konsep luas petak satuan, menghitung luas persegi, persegi panjang, segitiga, jajargenjang, trapesium, belah ketupat, dan bangun gabungan.`,
+        tags: [`Luas Bangun Datar`, `Bangun Gabungan`, `Keliling & Luas`],
+        questions: [
+          {
+            difficulty: `mudah`,
+            prompt: `Perhatikan bangun persegi panjang yang tersusun dari petak satuan berikut. Berapakah luas daerah bangun tersebut?`,
+            svg: `<svg viewBox="0 0 200 120" width="200" height="120" aria-hidden="true">
+              <g transform="translate(40,15)" stroke="var(--on-surface)" stroke-width="2" fill="var(--tertiary-container)">
+                <rect x="0" y="0" width="30" height="30"/><rect x="30" y="0" width="30" height="30"/><rect x="60" y="0" width="30" height="30"/><rect x="90" y="0" width="30" height="30"/>
+                <rect x="0" y="30" width="30" height="30"/><rect x="30" y="30" width="30" height="30"/><rect x="60" y="30" width="30" height="30"/><rect x="90" y="30" width="30" height="30"/>
+                <rect x="0" y="60" width="30" height="30"/><rect x="30" y="60" width="30" height="30"/><rect x="60" y="60" width="30" height="30"/><rect x="90" y="60" width="30" height="30"/>
+              </g>
+            </svg>`,
+            options: [`7 satuan luas`, `12 satuan luas`, `14 satuan luas`, `16 satuan luas`],
+            correct: 1,
+            explanation: `Ada 4 petak ke samping dan 3 petak ke bawah. Luas = 4 × 3 = 12 satuan luas.`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Sebuah persegi memiliki panjang sisi 11 cm. Luas daerah persegi tersebut adalah …`,
+            options: [`22 cm<sup>2</sup>`, `44 cm<sup>2</sup>`, `111 cm<sup>2</sup>`, `121 cm<sup>2</sup>`],
+            correct: 3,
+            explanation: `Luas persegi = sisi × sisi = 11 × 11 = 121 cm<sup>2</sup>.`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Luas daerah segitiga yang memiliki alas 10 cm dan tinggi 6 cm adalah …`,
+            svg: `<svg viewBox="0 0 220 130" width="220" height="130" aria-hidden="true">
+              <polygon points="40,105 180,105 110,25" fill="var(--primary-container)" fill-opacity="0.45" stroke="var(--primary)" stroke-width="3" stroke-linejoin="round"/>
+              <line x1="110" y1="25" x2="110" y2="105" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5,4"/>
+              <text x="110" y="122" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-surface)">alas = 10 cm</text>
+              <text x="125" y="72" font-family="DM Sans, sans-serif" font-size="12" font-weight="800" fill="var(--secondary)">t = 6 cm</text>
+            </svg>`,
+            options: [`16 cm<sup>2</sup>`, `30 cm<sup>2</sup>`, `60 cm<sup>2</sup>`, `120 cm<sup>2</sup>`],
+            correct: 1,
+            explanation: `Luas segitiga = 1/2 × alas × tinggi = 1/2 × 10 × 6 = 30 cm<sup>2</sup>.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Luas daerah jajargenjang yang memiliki alas 12 cm dan tinggi 7 cm adalah …`,
+            options: [`38 cm<sup>2</sup>`, `42 cm<sup>2</sup>`, `84 cm<sup>2</sup>`, `96 cm<sup>2</sup>`],
+            correct: 2,
+            explanation: `Luas jajargenjang = alas × tinggi = 12 × 7 = 84 cm<sup>2</sup>.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Sebuah belah ketupat memiliki panjang diagonal 12 cm dan 8 cm. Luas daerah belah ketupat tersebut adalah …`,
+            svg: `<svg viewBox="0 0 220 130" width="220" height="130" aria-hidden="true">
+              <polygon points="110,15 185,65 110,115 35,65" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="3" stroke-linejoin="round"/>
+              <line x1="35" y1="65" x2="185" y2="65" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5,4"/>
+              <line x1="110" y1="15" x2="110" y2="115" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5,4"/>
+              <text x="148" y="58" font-family="DM Sans, sans-serif" font-size="12" font-weight="800" fill="var(--on-surface)">d1 = 12 cm</text>
+              <text x="115" y="95" font-family="DM Sans, sans-serif" font-size="12" font-weight="800" fill="var(--primary)">d2 = 8 cm</text>
+            </svg>`,
+            options: [`20 cm<sup>2</sup>`, `40 cm<sup>2</sup>`, `48 cm<sup>2</sup>`, `96 cm<sup>2</sup>`],
+            correct: 2,
+            explanation: `Luas belah ketupat = 1/2 × d1 × d2 = 1/2 × 12 × 8 = 48 cm<sup>2</sup>.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Sebuah trapesium memiliki sisi sejajar 6 cm dan 14 cm, serta tinggi 5 cm. Luas daerah trapesium tersebut adalah …`,
+            options: [`40 cm<sup>2</sup>`, `50 cm<sup>2</sup>`, `70 cm<sup>2</sup>`, `100 cm<sup>2</sup>`],
+            correct: 1,
+            explanation: `Luas trapesium = 1/2 × (jumlah sisi sejajar) × tinggi = 1/2 × (6 + 14) × 5 = 1/2 × 20 × 5 = 50 cm<sup>2</sup>.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Sebuah layang-layang memiliki panjang diagonal 16 cm dan 15 cm. Luas daerah layang-layang tersebut adalah …`,
+            options: [`62 cm<sup>2</sup>`, `120 cm<sup>2</sup>`, `240 cm<sup>2</sup>`, `256 cm<sup>2</sup>`],
+            correct: 1,
+            explanation: `Luas layang-layang = 1/2 × d1 × d2 = 1/2 × 16 × 15 = 8 × 15 = 120 cm<sup>2</sup>.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Luas sebuah segitiga adalah 54 cm<sup>2</sup>. Jika panjang alasnya 12 cm, berapakah tinggi segitiga tersebut?`,
+            options: [`4,5 cm`, `6 cm`, `9 cm`, `18 cm`],
+            correct: 2,
+            explanation: `Dari rumus Luas = 1/2 × alas × tinggi, maka tinggi = (2 × Luas) ÷ alas = (2 × 54) ÷ 12 = 108 ÷ 12 = 9 cm.`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Perhatikan bangun gabungan berbentuk rumah berikut (persegi panjang 10 cm × 6 cm dan segitiga di atasnya beralas 10 cm dan tinggi 4 cm). Berapakah luas total bangun gabungan tersebut?`,
+            svg: `<svg viewBox="0 0 220 150" width="220" height="150" aria-hidden="true">
+              <rect x="50" y="65" width="120" height="65" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="3"/>
+              <polygon points="50,65 170,65 110,18" fill="var(--primary-container)" fill-opacity="0.55" stroke="var(--primary)" stroke-width="3" stroke-linejoin="round"/>
+              <line x1="110" y1="18" x2="110" y2="65" stroke="var(--on-surface)" stroke-width="2" stroke-dasharray="4,3"/>
+              <text x="118" y="48" font-family="DM Sans, sans-serif" font-size="11" font-weight="800" fill="var(--on-surface)">4 cm</text>
+              <text x="110" y="145" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="800" fill="var(--on-surface)">10 cm</text>
+              <text x="186" y="102" font-family="DM Sans, sans-serif" font-size="12" font-weight="800" fill="var(--on-surface)">6 cm</text>
+            </svg>`,
+            options: [`60 cm<sup>2</sup>`, `70 cm<sup>2</sup>`, `80 cm<sup>2</sup>`, `100 cm<sup>2</sup>`],
+            correct: 2,
+            explanation: `Luas persegi panjang = 10 × 6 = 60 cm<sup>2</sup>. Luas segitiga = 1/2 × 10 × 4 = 20 cm<sup>2</sup>. Luas total = 60 + 20 = 80 cm<sup>2</sup>.`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Dua kebun memiliki keliling yang sama, yaitu 24 m. Kebun A berbentuk persegi, sedangkan Kebun B berbentuk persegi panjang dengan panjang 8 m dan lebar 4 m. Manakah pernyataan yang benar?`,
+            options: [
+              `Luas kedua kebun sama besar, yaitu 36 m<sup>2</sup>`,
+              `Luas Kebun A lebih besar 4 m<sup>2</sup> daripada Kebun B`,
+              `Luas Kebun B lebih besar 4 m<sup>2</sup> daripada Kebun A`,
+              `Luas Kebun A adalah 24 m<sup>2</sup> dan Kebun B 32 m<sup>2</sup>`
+            ],
+            correct: 1,
+            explanation: `Sisi persegi Kebun A = 24 ÷ 4 = 6 m, jadi Luas A = 6 × 6 = 36 m<sup>2</sup>. Luas Kebun B = 8 × 4 = 32 m<sup>2</sup>. Jadi Kebun A lebih luas 36 − 32 = 4 m<sup>2</sup>.`
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: `Sudut`,
+        desc: `Sudut siku-siku, bagian-bagian sudut, jenis-jenis sudut, dan mengukur besar sudut dengan busur derajat.`,
+        tags: [`Jenis Sudut`, `Busur Derajat`, `Jarum Jam`],
+        questions: [
+          {
+            difficulty: `mudah`,
+            prompt: `Sudut yang besarnya tepat 90° seperti pada gambar di bawah ini disebut sudut …`,
+            svg: `<svg viewBox="0 0 180 120" width="180" height="120" aria-hidden="true">
+              <polyline points="50,20 50,95 140,95" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="50" y="75" width="20" height="20" fill="none" stroke="var(--secondary)" stroke-width="2.5"/>
+              <text x="85" y="78" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-surface)">90°</text>
+            </svg>`,
+            options: [`Lancip`, `Siku-siku`, `Tumpul`, `Lurus`],
+            correct: 1,
+            explanation: `Sudut yang besarnya tepat 90° disebut sudut siku-siku.`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Alat ukur baku yang digunakan untuk mengukur besar sudut dalam satuan derajat adalah …`,
+            options: [`Penggaris`, `Jangka`, `Busur derajat`, `Meteran`],
+            correct: 2,
+            explanation: `Busur derajat adalah alat khusus untuk mengukur dan menggambar besar sudut dalam satuan derajat (°).`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Sudut yang besarnya lebih dari 0° dan kurang dari 90° disebut …`,
+            options: [`Sudut lancip`, `Sudut siku-siku`, `Sudut tumpul`, `Sudut lurus`],
+            correct: 0,
+            explanation: `Sudut lancip berukuran antara 0° sampai kurang dari 90°.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Perhatikan gambar sudut ∠PQR di bawah ini. Titik Q disebut sebagai …`,
+            svg: `<svg viewBox="0 0 210 120" width="210" height="120" aria-hidden="true">
+              <polyline points="155,25 55,90 170,90" fill="none" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="55" cy="90" r="6" fill="var(--primary)"/>
+              <text x="160" y="26" font-family="DM Sans, sans-serif" font-size="14" font-weight="800" fill="var(--on-surface)">P</text>
+              <text x="36" y="96" font-family="DM Sans, sans-serif" font-size="15" font-weight="900" fill="var(--primary)">Q</text>
+              <text x="176" y="95" font-family="DM Sans, sans-serif" font-size="14" font-weight="800" fill="var(--on-surface)">R</text>
+            </svg>`,
+            options: [`Kaki sudut`, `Daerah sudut`, `Titik sudut`, `Sisi miring`],
+            correct: 2,
+            explanation: `Titik pertemuan dua kaki sudut (QP dan QR) disebut titik sudut, yaitu titik Q.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Pada pukul 03.00 tepat, sudut terkecil yang dibentuk oleh jarum panjang dan jarum pendek jam dinding adalah …`,
+            svg: `<svg viewBox="0 0 130 130" width="130" height="130" aria-hidden="true">
+              <circle cx="65" cy="65" r="52" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="4"/>
+              <line x1="65" y1="65" x2="65" y2="26" stroke="var(--on-surface)" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="65" y1="65" x2="96" y2="65" stroke="var(--primary)" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="65" cy="65" r="4.5" fill="var(--primary)"/>
+              <text x="65" y="22" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" font-weight="800" fill="var(--on-surface)">12</text>
+              <text x="108" y="69" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" font-weight="800" fill="var(--on-surface)">3</text>
+            </svg>`,
+            options: [`45°`, `60°`, `90°`, `120°`],
+            correct: 2,
+            explanation: `Jarak 1 angka jam = 360° ÷ 12 = 30°. Dari angka 12 ke 3 berjarak 3 langkah: 3 × 30° = 90° (sudut siku-siku).`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Sebuah sudut diukur dengan busur derajat. Salah satu kaki sudutnya berada di angka 0° skala dalam (kanan) dan kaki lainnya menunjuk angka 130° skala dalam. Besar sudut tersebut adalah …`,
+            options: [`50°`, `120°`, `130°`, `140°`],
+            correct: 2,
+            explanation: `Jika dimulai dari 0° skala dalam, pembacaan akhir juga menggunakan skala dalam, sehingga besar sudutnya tepat 130° (sudut tumpul).`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Manakah kelompok besar sudut berikut yang semuanya termasuk sudut tumpul?`,
+            options: [
+              `45°, 90°, 120°`,
+              `95°, 125°, 160°`,
+              `100°, 140°, 180°`,
+              `75°, 110°, 135°`
+            ],
+            correct: 1,
+            explanation: `Sudut tumpul besarnya lebih dari 90° dan kurang dari 180°. Semua angka pada 95°, 125°, 160° memenuhi syarat tersebut (180° adalah sudut lurus).`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Pada pukul 04.00 tepat, besar sudut terkecil yang dibentuk oleh kedua jarum jam adalah …`,
+            options: [`90°`, `100°`, `120°`, `150°`],
+            correct: 2,
+            explanation: `Dari angka 12 ke angka 4 ada 4 langkah jam. Karena 1 langkah = 30°, maka besar sudut = 4 × 30° = 120°.`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Dua buah sudut saling bersebelahan dan membentuk sudut lurus (180°). Jika salah satu sudut besarnya 65°, maka besar dan jenis sudut yang satunya adalah …`,
+            svg: `<svg viewBox="0 0 230 110" width="230" height="110" aria-hidden="true">
+              <line x1="25" y1="85" x2="205" y2="85" stroke="var(--on-surface)" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="115" y1="85" x2="155" y2="25" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="115" cy="85" r="4" fill="var(--primary)"/>
+              <text x="150" y="75" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="var(--primary)">65°</text>
+              <text x="82" y="65" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="var(--secondary)">?</text>
+            </svg>`,
+            options: [
+              `25°, sudut lancip`,
+              `115°, sudut tumpul`,
+              `125°, sudut tumpul`,
+              `105°, sudut tumpul`
+            ],
+            correct: 1,
+            explanation: `Sudut lurus = 180°. Sudut pasangannya = 180° − 65° = 115°. Karena antara 90° dan 180°, sudut tersebut adalah sudut tumpul.`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Jumlah ketiga sudut pada setiap segitiga adalah 180°. Jika sebuah segitiga siku-siku memiliki satu sudut lancip sebesar 35°, berapakah besar sudut lancip yang lainnya?`,
+            options: [`45°`, `55°`, `65°`, `145°`],
+            correct: 1,
+            explanation: `Segitiga siku-siku memiliki satu sudut 90°. Sudut ketiganya = 180° − 90° − 35° = 55°.`
+          }
+        ]
+      },
+      {
+        id: 7,
+        title: `Membandingkan Ciri-Ciri Bangun Datar`,
+        desc: `Mengidentifikasi sifat sisi, sudut, dan diagonal pada berbagai jenis segitiga dan segi empat.`,
+        tags: [`Sifat Segitiga`, `Sifat Segi Empat`, `Diagonal`],
+        questions: [
+          {
+            difficulty: `mudah`,
+            prompt: `Bangun datar segi empat yang memiliki empat sisi sama panjang dan empat sudut siku-siku adalah …`,
+            options: [`Persegi panjang`, `Belah ketupat`, `Persegi`, `Jajargenjang`],
+            correct: 2,
+            explanation: `Hanya persegi yang memiliki keempat sisi sama panjang sekaligus keempat sudutnya siku-siku (90°).`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Segitiga yang ketiga sisinya sama panjang dan ketiga sudutnya sama besar (60°) disebut …`,
+            svg: `<svg viewBox="0 0 180 120" width="180" height="120" aria-hidden="true">
+              <polygon points="90,15 35,105 145,105" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="3" stroke-linejoin="round"/>
+              <line x1="56" y1="56" x2="68" y2="63" stroke="var(--primary)" stroke-width="2.5"/>
+              <line x1="124" y1="56" x2="112" y2="63" stroke="var(--primary)" stroke-width="2.5"/>
+              <line x1="90" y1="98" x2="90" y2="112" stroke="var(--primary)" stroke-width="2.5"/>
+            </svg>`,
+            options: [`Segitiga sama kaki`, `Segitiga siku-siku`, `Segitiga sama sisi`, `Segitiga sembarang`],
+            correct: 2,
+            explanation: `Tanda garis sama pada ketiga sisi menunjukkan panjang ketiganya sama, yaitu ciri khas segitiga sama sisi.`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Bangun datar segi empat yang hanya memiliki tepat satu pasang sisi yang sejajar adalah …`,
+            options: [`Persegi`, `Jajargenjang`, `Trapesium`, `Belah ketupat`],
+            correct: 2,
+            explanation: `Trapesium memiliki tepat sepasang sisi yang sejajar, sedangkan persegi, jajargenjang, dan belah ketupat memiliki dua pasang sisi sejajar.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Persamaan sifat antara persegi dan belah ketupat adalah …`,
+            options: [
+              `Keempat sudutnya selalu siku-siku`,
+              `Keempat sisinya sama panjang`,
+              `Kedua diagonalnya selalu sama panjang`,
+              `Hanya memiliki satu pasang sisi sejajar`
+            ],
+            correct: 1,
+            explanation: `Baik persegi maupun belah ketupat sama-sama memiliki 4 sisi yang sama panjang (namun sudut belah ketupat tidak harus 90°).`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Perbedaan utama antara persegi panjang dan jajargenjang terletak pada …`,
+            options: [
+              `Banyaknya sisi`,
+              `Kesejajaran sisi berhadapan`,
+              `Besar keempat sudutnya (persegi panjang semuanya 90°, jajargenjang tidak harus 90°)`,
+              `Panjang sisi yang berhadapan`
+            ],
+            correct: 2,
+            explanation: `Keduanya memiliki 2 pasang sisi berhadapan sejajar dan sama panjang. Bedanya, keempat sudut persegi panjang wajib siku-siku (90°).`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Bangun segi empat yang memiliki dua pasang sisi berdekatan sama panjang, sepasang sudut berhadapan sama besar, dan diagonal berpotongan tegak lurus adalah …`,
+            svg: `<svg viewBox="0 0 180 130" width="180" height="130" aria-hidden="true">
+              <polygon points="90,12 140,48 90,118 40,48" fill="var(--primary-container)" fill-opacity="0.45" stroke="var(--primary)" stroke-width="3" stroke-linejoin="round"/>
+              <line x1="90" y1="12" x2="90" y2="118" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="4,3"/>
+              <line x1="40" y1="48" x2="140" y2="48" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="4,3"/>
+            </svg>`,
+            options: [`Jajargenjang`, `Trapesium siku-siku`, `Layang-layang`, `Persegi panjang`],
+            correct: 2,
+            explanation: `Ciri-ciri tersebut adalah sifat layang-layang: dua pasang sisi berdekatan sama panjang dan diagonalnya saling tegak lurus.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Sebuah segitiga memiliki panjang sisi 7 cm, 7 cm, dan 10 cm. Berdasarkan panjang sisinya, segitiga tersebut termasuk …`,
+            options: [`Segitiga sama sisi`, `Segitiga sama kaki`, `Segitiga sembarang`, `Segitiga siku-siku`],
+            correct: 1,
+            explanation: `Karena memiliki dua sisi yang sama panjang (7 cm dan 7 cm), segitiga tersebut disebut segitiga sama kaki.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Bangun datar segi empat yang kedua diagonalnya sama panjang sekaligus saling berpotongan tegak lurus adalah …`,
+            options: [`Persegi panjang`, `Belah ketupat`, `Persegi`, `Layang-layang`],
+            correct: 2,
+            explanation: `Persegi memiliki diagonal yang sama panjang (seperti persegi panjang) sekaligus berpotongan tegak lurus (seperti belah ketupat).`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Diketahui ciri bangun datar: (1) Sisi berhadapan sejajar & sama panjang, (2) Keempat sisinya sama panjang, (3) Sudut berhadapan sama besar tetapi tidak harus 90°, (4) Diagonal berpotongan tegak lurus. Bangun yang dimaksud adalah …`,
+            options: [`Persegi panjang`, `Jajargenjang`, `Belah ketupat`, `Layang-layang`],
+            correct: 2,
+            explanation: `Keempat sisi sama panjang dengan sisi berhadapan sejajar serta diagonal tegak lurus dan sudut tidak harus 90° adalah sifat lengkap belah ketupat.`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Yohana berkata: "Semua persegi adalah persegi panjang, tetapi tidak semua persegi panjang adalah persegi." Mengapa pernyataan Yohana benar?`,
+            options: [
+              `Karena persegi panjang punya 4 sisi, sedangkan persegi punya 3 sisi`,
+              `Karena persegi memenuhi semua syarat persegi panjang (2 pasang sisi sejajar & 4 sudut 90°), ditambah keempat sisinya sama panjang`,
+              `Karena persegi panjang memiliki 4 sisi sama panjang, sedangkan persegi tidak`,
+              `Karena sudut persegi lebih besar dari sudut persegi panjang`
+            ],
+            correct: 1,
+            explanation: `Persegi memiliki 2 pasang sisi sejajar dan 4 sudut siku-siku sehingga termasuk keluarga persegi panjang. Namun persegi panjang biasa tidak wajib memiliki 4 sisi sama panjang.`
+          }
+        ]
+      },
+      {
+        id: 8,
+        title: `Data`,
+        desc: `Membaca dan mengolah data pada tabel frekuensi, turus, diagram gambar (piktogram), serta diagram batang.`,
+        tags: [`Tabel Frekuensi`, `Piktogram`, `Diagram Batang`],
+        questions: [
+          {
+            difficulty: `mudah`,
+            prompt: `Perhatikan penulisan turus (tally) di bawah ini! Berapakah nilai frekuensi yang ditunjukkan?`,
+            svg: `<svg viewBox="0 0 220 80" width="220" height="80" aria-hidden="true">
+              <rect x="20" y="12" width="180" height="56" rx="14" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+              <g stroke="var(--primary)" stroke-width="4" stroke-linecap="round">
+                <line x1="55" y1="24" x2="55" y2="56"/>
+                <line x1="68" y1="24" x2="68" y2="56"/>
+                <line x1="81" y1="24" x2="81" y2="56"/>
+                <line x1="94" y1="24" x2="94" y2="56"/>
+                <line x1="48" y1="50" x2="102" y2="30" stroke="var(--secondary)"/>
+                <line x1="135" y1="24" x2="135" y2="56"/>
+                <line x1="150" y1="24" x2="150" y2="56"/>
+              </g>
+            </svg>`,
+            options: [`5`, `6`, `7`, `8`],
+            correct: 2,
+            explanation: `Satu ikat turus (4 garis tegak + 1 garis miring) bernilai 5. Ditambah 2 garis tegak menjadi 5 + 2 = 7.`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Perhatikan data sayuran favorit siswa kelas V pada tabel berikut. Sayuran yang paling banyak disukai siswa adalah …`,
+            htmlExtra: `<table class="mini-table"><thead><tr><th>Nama Sayuran</th><th>Frekuensi (Siswa)</th></tr></thead><tbody><tr><td>Bayam</td><td>7</td></tr><tr><td>Kangkung</td><td>6</td></tr><tr><td>Wortel</td><td>8</td></tr><tr><td>Tomat</td><td>9</td></tr><tr><td>Sawi</td><td>4</td></tr></tbody></table>`,
+            options: [`Bayam`, `Kangkung`, `Wortel`, `Tomat`],
+            correct: 3,
+            explanation: `Frekuensi tertinggi pada tabel adalah Tomat sebanyak 9 siswa.`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Dari tabel buah kesukaan siswa (Apel = 5, Mangga = 8, Jeruk = 6, Pisang = 4), buah yang paling sedikit disukai adalah …`,
+            options: [`Apel`, `Mangga`, `Jeruk`, `Pisang`],
+            correct: 3,
+            explanation: `Pisang memiliki frekuensi paling kecil, yaitu 4 siswa.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Perhatikan diagram batang pengunjung perpustakaan berikut! Berapakah selisih pengunjung pada hari Jumat dan hari Kamis?`,
+            svg: `<svg viewBox="0 0 360 175" width="360" height="175" aria-hidden="true">
+              <line x1="45" y1="20" x2="45" y2="140" stroke="var(--outline)" stroke-width="2"/>
+              <line x1="45" y1="140" x2="340" y2="140" stroke="var(--outline)" stroke-width="2"/>
+              <line x1="45" y1="100" x2="340" y2="100" stroke="var(--outline-variant)" stroke-dasharray="4,4"/>
+              <line x1="45" y1="60" x2="340" y2="60" stroke="var(--outline-variant)" stroke-dasharray="4,4"/>
+              <line x1="45" y1="20" x2="340" y2="20" stroke="var(--outline-variant)" stroke-dasharray="4,4"/>
+              <text x="36" y="144" text-anchor="end" font-family="DM Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">0</text>
+              <text x="36" y="104" text-anchor="end" font-family="DM Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">10</text>
+              <text x="36" y="64" text-anchor="end" font-family="DM Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">20</text>
+              <text x="36" y="24" text-anchor="end" font-family="DM Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">30</text>
+              <rect x="65" y="80" width="34" height="60" rx="8" fill="var(--data-1)"/>
+              <text x="82" y="74" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="800" fill="var(--on-surface)">15</text>
+              <text x="82" y="158" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Sen</text>
+              <rect x="122" y="60" width="34" height="80" rx="8" fill="var(--data-2)"/>
+              <text x="139" y="54" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="800" fill="var(--on-surface)">20</text>
+              <text x="139" y="158" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Sel</text>
+              <rect x="179" y="40" width="34" height="100" rx="8" fill="var(--data-3)"/>
+              <text x="196" y="34" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="800" fill="var(--on-surface)">25</text>
+              <text x="196" y="158" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Rab</text>
+              <rect x="236" y="100" width="34" height="40" rx="8" fill="var(--data-4)"/>
+              <text x="253" y="94" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="800" fill="var(--on-surface)">10</text>
+              <text x="253" y="158" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Kam</text>
+              <rect x="293" y="20" width="34" height="120" rx="8" fill="var(--data-1)"/>
+              <text x="310" y="14" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="800" fill="var(--on-surface)">30</text>
+              <text x="310" y="158" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Jum</text>
+            </svg>`,
+            options: [`10 orang`, `15 orang`, `20 orang`, `40 orang`],
+            correct: 2,
+            explanation: `Pengunjung Jumat = 30 orang, Kamis = 10 orang. Selisihnya = 30 − 10 = 20 orang.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Berdasarkan data pengunjung perpustakaan (Senin 15, Selasa 20, Rabu 25, Kamis 10, Jumat 30), berapakah jumlah seluruh pengunjung dari Senin sampai Jumat?`,
+            options: [`80 orang`, `90 orang`, `100 orang`, `110 orang`],
+            correct: 2,
+            explanation: `Jumlah seluruh pengunjung = 15 + 20 + 25 + 10 + 30 = 100 orang.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Pada sebuah diagram gambar (piktogram), 1 gambar buku mewakili 4 buku. Jika Nisa digambarkan memiliki 5 ikon buku, berapa banyak buku yang dibaca Nisa?`,
+            options: [`5 buku`, `9 buku`, `16 buku`, `20 buku`],
+            correct: 3,
+            explanation: `Banyak buku = 5 ikon × 4 buku = 20 buku.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Berikut data nilai ulangan 10 siswa: 80, 75, 90, 80, 85, 70, 80, 95, 75, 85. Berapa banyak siswa yang mendapat nilai 80?`,
+            options: [`2 siswa`, `3 siswa`, `4 siswa`, `5 siswa`],
+            correct: 1,
+            explanation: `Jika dihitung satu per satu, nilai 80 muncul sebanyak 3 kali.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Dari data nilai yang sama (80, 75, 90, 80, 85, 70, 80, 95, 75, 85), jika nilai minimal tuntas adalah 80, berapa siswa yang nilainya di bawah 80?`,
+            options: [`1 siswa`, `2 siswa`, `3 siswa`, `4 siswa`],
+            correct: 2,
+            explanation: `Nilai di bawah 80 adalah 75, 70, dan 75. Jadi ada 3 siswa.`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Dari 32 siswa kelas V, tercatat hobi olahraga: Sepak Bola = 10 siswa, Renang = 7 siswa, Bulu Tangkis = 6 siswa, dan sisanya menyukai Basket. Berapa siswa yang menyukai Basket dan selisihnya dengan penyuka Sepak Bola?`,
+            options: [
+              `Basket 8 siswa, selisih 2 siswa`,
+              `Basket 9 siswa, selisih 1 siswa`,
+              `Basket 9 siswa, selisih 2 siswa`,
+              `Basket 11 siswa, selisih 1 siswa`
+            ],
+            correct: 1,
+            explanation: `Penyuka Basket = 32 − (10 + 7 + 6) = 32 − 23 = 9 siswa. Selisih dengan Sepak Bola = 10 − 9 = 1 siswa.`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Perhatikan data panen mangga Desa Sukamaju: 2021 = 40 kg, 2022 = 55 kg, 2023 = 50 kg, 2024 = 75 kg. Kenaikan hasil panen tertinggi terjadi pada tahun … dan besar kenaikannya adalah …`,
+            svg: `<svg viewBox="0 0 320 165" width="320" height="165" aria-hidden="true">
+              <line x1="45" y1="20" x2="45" y2="135" stroke="var(--outline)" stroke-width="2"/>
+              <line x1="45" y1="135" x2="300" y2="135" stroke="var(--outline)" stroke-width="2"/>
+              <rect x="65" y="75" width="38" height="60" rx="8" fill="var(--data-2)"/>
+              <text x="84" y="68" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="800" fill="var(--on-surface)">40 kg</text>
+              <text x="84" y="152" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">2021</text>
+              <rect x="125" y="52" width="38" height="83" rx="8" fill="var(--data-3)"/>
+              <text x="144" y="45" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="800" fill="var(--on-surface)">55 kg</text>
+              <text x="144" y="152" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">2022</text>
+              <rect x="185" y="60" width="38" height="75" rx="8" fill="var(--data-4)"/>
+              <text x="204" y="53" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="800" fill="var(--on-surface)">50 kg</text>
+              <text x="204" y="152" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">2023</text>
+              <rect x="245" y="22" width="38" height="113" rx="8" fill="var(--data-1)"/>
+              <text x="264" y="15" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="800" fill="var(--on-surface)">75 kg</text>
+              <text x="264" y="152" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">2024</text>
+            </svg>`,
+            options: [
+              `Tahun 2022, naik 15 kg`,
+              `Tahun 2023, naik 5 kg`,
+              `Tahun 2024, naik 20 kg`,
+              `Tahun 2024, naik 25 kg`
+            ],
+            correct: 3,
+            explanation: `Tahun 2022 naik 15 kg (55−40), tahun 2023 turun 5 kg (50−55), dan tahun 2024 naik 25 kg (75−50). Jadi kenaikan tertinggi pada tahun 2024 sebesar 25 kg.`
+          }
+        ]
+      },
+      {
+        id: 9,
+        title: `Bilangan Cacah Sampai 1.000.000`,
+        desc: `Membaca, menulis, menentukan nilai tempat ratus ribuan, membandingkan, dan komposisi bilangan hingga 1.000.000.`,
+        tags: [`Ratus Ribuan`, `Urutkan`, `Komposisi & Dekomposisi`],
+        questions: [
+          {
+            difficulty: `mudah`,
+            prompt: `Bilangan 720.736 dibaca sebagai …`,
+            options: [
+              `Tujuh ratus dua puluh ribu tujuh ratus tiga puluh enam`,
+              `Tujuh ratus dua ribu tujuh ratus tiga puluh enam`,
+              `Tujuh puluh dua ribu tujuh ratus tiga puluh enam`,
+              `Tujuh ratus dua puluh ribu tiga ratus tujuh puluh enam`
+            ],
+            correct: 0,
+            explanation: `720 pada kelompok ribuan dibaca "tujuh ratus dua puluh ribu", dan 736 dibaca "tujuh ratus tiga puluh enam".`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Lambang bilangan dari "empat ratus lima puluh tiga ribu delapan ratus dua" adalah …`,
+            options: [`453.820`, `453.802`, `453.082`, `405.382`],
+            correct: 1,
+            explanation: `Empat ratus lima puluh tiga ribu = 453.000, delapan ratus dua = 802. Gabungannya adalah 453.802.`
+          },
+          {
+            difficulty: `mudah`,
+            prompt: `Pada bilangan 849.215, angka yang menempati nilai tempat ratus ribuan adalah …`,
+            options: [`2`, `4`, `8`, `9`],
+            correct: 2,
+            explanation: `Angka paling kiri pada bilangan 6 angka menempati nilai tempat ratus ribuan, yaitu angka 8 (nilainya 800.000).`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Nilai angka 6 pada bilangan 564.310 adalah …`,
+            options: [`600`, `6.000`, `60.000`, `600.000`],
+            correct: 2,
+            explanation: `Angka 6 menempati posisi puluh ribuan, sehingga nilai angkanya adalah 60.000.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Tanda perbandingan yang tepat untuk mengisi titik-titik pada 599.198 … 599.047 adalah …`,
+            options: [`<`, `>`, `=`, `≤`],
+            correct: 1,
+            explanation: `Angka 599 ribuannya sama. Pada nilai tempat ratusan, 1 lebih besar dari 0, sehingga 599.198 > 599.047.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Komposisi bilangan yang dibentuk dari 400.000 + 70.000 + 5.000 + 30 + 9 adalah …`,
+            options: [`475.309`, `475.039`, `475.390`, `470.539`],
+            correct: 1,
+            explanation: `Karena nilai tempat ratusan tidak ada (0), maka 475.000 + 39 = 475.039.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Dekomposisi yang benar dari bilangan 308.450 adalah …`,
+            options: [
+              `300.000 + 80.000 + 400 + 50`,
+              `300.000 + 8.000 + 400 + 50`,
+              `300.000 + 8.000 + 40 + 5`,
+              `30.000 + 8.000 + 400 + 50`
+            ],
+            correct: 1,
+            explanation: `308.450 terdiri dari 3 ratus ribuan (300.000), 0 puluh ribuan, 8 ribuan (8.000), 4 ratusan (400), 5 puluhan (50), dan 0 satuan.`
+          },
+          {
+            difficulty: `sedang`,
+            prompt: `Urutan jumlah penduduk kota berikut dari yang terbesar ke terkecil adalah … (Kota A: 645.200, Kota B: 654.100, Kota C: 645.090, Kota D: 650.900)`,
+            options: [
+              `Kota B, Kota D, Kota A, Kota C`,
+              `Kota B, Kota A, Kota D, Kota C`,
+              `Kota C, Kota A, Kota D, Kota B`,
+              `Kota D, Kota B, Kota A, Kota C`
+            ],
+            correct: 0,
+            explanation: `Urutan dari yang paling besar: 654.100 (Kota B) > 650.900 (Kota D) > 645.200 (Kota A) > 645.090 (Kota C).`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Disediakan enam kartu angka: 2, 0, 7, 5, 9, 4. Jika disusun menjadi bilangan ganjil terbesar yang terdiri atas 6 angka berbeda, bilangan yang terbentuk adalah …`,
+            options: [`975.420`, `974.205`, `975.204`, `974.025`],
+            correct: 1,
+            explanation: `Agar ganjil, angka terakhir harus ganjil (5, 7, atau 9). Supaya nilainya paling besar, letakkan angka ganjil terkecil (5) di satuan, dan susun sisa angka dari terbesar ke kiri: 974.205.`
+          },
+          {
+            difficulty: `sulit`,
+            prompt: `Penduduk laki-laki di Kabupaten Maju berjumlah 485.300 jiwa, sedangkan penduduk perempuannya 14.700 jiwa lebih banyak daripada penduduk laki-laki. Berapakah jumlah seluruh penduduk di Kabupaten Maju?`,
+            options: [`500.000 jiwa`, `970.600 jiwa`, `985.300 jiwa`, `995.300 jiwa`],
+            correct: 2,
+            explanation: `Jumlah perempuan = 485.300 + 14.700 = 500.000 jiwa. Jumlah seluruh penduduk = 485.300 + 500.000 = 985.300 jiwa.`
+          }
+        ]
+      }
+    ];
+
+    let appState = {
+      studentName: ``,
+      chapters: {}
+    };
+
+    let activeChapterId = null;
+    let activeQuestionIdx = 0;
+
+    function createEmptyChapterState() {
+      return {
+        answers: Array(10).fill(null),
+        completed: false,
+        bestScore: 0
+      };
+    }
+
+    function getChapterState(chapId) {
+      if (!appState.chapters[chapId]) {
+        appState.chapters[chapId] = createEmptyChapterState();
+      }
+      return appState.chapters[chapId];
+    }
+
+    function calculateChapterScore(chap, cState) {
+      let correctCount = 0;
+      let answeredCount = 0;
+      for (let i = 0; i < chap.questions.length; i++) {
+        const ans = cState.answers[i];
+        if (ans !== null && ans !== undefined) {
+          answeredCount++;
+          if (ans === chap.questions[i].correct) {
+            correctCount++;
+          }
+        }
+      }
+      return {
+        correctCount,
+        answeredCount,
+        score: correctCount * 10
+      };
+    }
+
+    function getStarsForScore(score) {
+      if (score >= 90) return 3;
+      if (score >= 70) return 2;
+      if (score >= 40) return 1;
+      return 0;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        console.warn(`Gagal menyimpan progres:`, err);
+      }
+    }
+
+    function updateHeaderStats() {
+      let completedCount = 0;
+      let totalBestScore = 0;
+      let totalStars = 0;
+
+      for (const chap of CHAPTERS) {
+        const st = getChapterState(chap.id);
+        const { answeredCount, score } = calculateChapterScore(chap, st);
+        const effectiveBest = Math.max(st.bestScore || 0, answeredCount === 10 ? score : 0);
+        if (st.completed || answeredCount === 10) {
+          completedCount++;
+          totalBestScore += effectiveBest;
+          totalStars += getStarsForScore(effectiveBest);
+        }
+      }
+
+      const elDone = document.getElementById('stat-chapters-done');
+      const elAvg = document.getElementById('stat-avg-score');
+      const elStars = document.getElementById('stat-stars');
+
+      if (elDone) elDone.textContent = `${completedCount} / 9`;
+      if (elAvg) elAvg.textContent = completedCount > 0 ? Math.round(totalBestScore / completedCount) : `0`;
+      if (elStars) elStars.textContent = `${totalStars} / 27`;
+    }
+
+    function renderChapterGrid() {
+      const grid = document.getElementById('chapter-grid');
+      if (!grid) return;
+
+      grid.innerHTML = CHAPTERS.map(chap => {
+        const st = getChapterState(chap.id);
+        const { answeredCount, score } = calculateChapterScore(chap, st);
+        const pct = Math.round((answeredCount / 10) * 100);
+        const best = Math.max(st.bestScore || 0, answeredCount === 10 ? score : 0);
+
+        let statusText = `Belum dikerjakan`;
+        let statusClass = `chapter-score-pill`;
+        let btnLabel = `Mulai Kuis`;
+
+        if (answeredCount === 10 || st.completed) {
+          const stars = getStarsForScore(best);
+          statusText = `Skor Terbaik: ${best} ${`★`.repeat(stars)}`;
+          statusClass = `chapter-score-pill done`;
+          btnLabel = `Buka / Ulangi`;
+        } else if (answeredCount > 0) {
+          statusText = `Berjalan (${answeredCount}/10)`;
+          btnLabel = `Lanjutkan`;
+        }
+
+        const tagsHtml = chap.tags.map(t => `<span class="tag-outline">${t}</span>`).join('');
+
+        return `
+          <article class="chapter-card">
+            <div>
+              <div class="chapter-top">
+                <span class="chapter-num">Bab ${chap.id}</span>
+                <span class="${statusClass}">${statusText}</span>
+              </div>
+              <h3 class="chapter-title">${chap.title}</h3>
+              <p class="chapter-desc">${chap.desc}</p>
+            </div>
+
+            <div style="display: grid; gap: var(--space-sm);">
+              <div class="chapter-tags">${tagsHtml}</div>
+              <div class="progress-track" aria-label="Progres Bab ${chap.id}: ${pct}%">
+                <div class="progress-fill" style="width: ${pct}%;"></div>
+              </div>
+              <div class="chapter-footer">
+                <span class="progress-caption">${answeredCount}/10 soal · 30/50/20%</span>
+                <button type="button" class="btn btn-primary" onclick="startChapter(${chap.id})">
+                  ${btnLabel}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      updateHeaderStats();
+    }
+
+    function switchView(viewName) {
+      const menu = document.getElementById('view-menu');
+      const quiz = document.getElementById('view-quiz');
+      const result = document.getElementById('view-result');
+
+      if (menu) menu.classList.toggle('hidden', viewName !== 'menu');
+      if (quiz) quiz.classList.toggle('hidden', viewName !== 'quiz');
+      if (result) result.classList.toggle('hidden', viewName !== 'result');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startChapter(chapId) {
+      activeChapterId = chapId;
+      const chap = CHAPTERS.find(c => c.id === chapId);
+      if (!chap) return;
+      const st = getChapterState(chapId);
+
+      // Jump to first unanswered question, or 0 if all answered
+      const firstUnanswered = st.answers.findIndex(a => a === null || a === undefined);
+      activeQuestionIdx = firstUnanswered !== -1 ? firstUnanswered : 0;
+
+      switchView('quiz');
+      renderActiveQuestion();
+    }
+
+    function backToMenu() {
+      switchView('menu');
+      renderChapterGrid();
+    }
+
+    function jumpToQuestion(idx) {
+      activeQuestionIdx = idx;
+      renderActiveQuestion();
+    }
+
+    function prevQuestion() {
+      if (activeQuestionIdx > 0) {
+        activeQuestionIdx--;
+        renderActiveQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (activeQuestionIdx < 9) {
+        activeQuestionIdx++;
+        renderActiveQuestion();
+      } else {
+        showResultView();
+      }
+    }
+
+    function renderActiveQuestion() {
+      const chap = CHAPTERS.find(c => c.id === activeChapterId);
+      if (!chap) return;
+      const st = getChapterState(chap.id);
+      const q = chap.questions[activeQuestionIdx];
+      const { answeredCount, score } = calculateChapterScore(chap, st);
+
+      const kicker = document.getElementById('quiz-kicker');
+      const titleEl = document.getElementById('quiz-chapter-title');
+      const answeredPill = document.getElementById('quiz-answered-pill');
+      const scorePill = document.getElementById('quiz-score-pill');
+      const progText = document.getElementById('quiz-progress-text');
+      const progFill = document.getElementById('quiz-progress-fill');
+
+      if (kicker) kicker.textContent = `Bab ${chap.id} · Matematika Kelas 5`;
+      if (titleEl) titleEl.textContent = chap.title;
+      if (answeredPill) answeredPill.textContent = `${answeredCount} / 10 Dijawab`;
+      if (scorePill) scorePill.textContent = `Skor: ${score}`;
+
+      const pct = Math.round((answeredCount / 10) * 100);
+      if (progText) progText.textContent = `Progres: ${pct}%`;
+      if (progFill) progFill.style.width = `${pct}%`;
+
+      // Render dots
+      const dotsRow = document.getElementById('q-dots-row');
+      if (dotsRow) {
+        dotsRow.innerHTML = chap.questions.map((item, idx) => {
+          const ans = st.answers[idx];
+          let cls = `q-dot-btn`;
+          if (idx === activeQuestionIdx) cls += ` current`;
+          if (ans !== null && ans !== undefined) {
+            cls += ans === item.correct ? ` correct` : ` wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="jumpToQuestion(${idx})" aria-label="Soal nomor ${idx + 1}">${idx + 1}</button>`;
+        }).join('');
+      }
+
+      // Render Question card
+      const qCounter = document.getElementById('q-counter');
+      const diffBadge = document.getElementById('q-difficulty-badge');
+      const qPrompt = document.getElementById('q-prompt');
+      const visualWell = document.getElementById('q-visual-well');
+      const optionsGrid = document.getElementById('options-grid');
+      const feedbackBox = document.getElementById('feedback-box');
+      const feedbackTitle = document.getElementById('feedback-title');
+      const feedbackBody = document.getElementById('feedback-body');
+      const btnPrev = document.getElementById('btn-prev-q');
+      const btnNext = document.getElementById('btn-next-q');
+      const btnFinish = document.getElementById('btn-finish-quiz');
+
+      if (qCounter) qCounter.textContent = `Soal ${activeQuestionIdx + 1} dari 10`;
+
+      if (diffBadge) {
+        diffBadge.className = `badge badge-${q.difficulty}`;
+        const labelMap = { mudah: `Mudah`, sedang: `Sedang`, sulit: `Sulit` };
+        diffBadge.textContent = labelMap[q.difficulty] || `Sedang`;
+      }
+
+      if (qPrompt) qPrompt.innerHTML = q.prompt;
+
+      if (visualWell) {
+        if (q.svg || q.htmlExtra) {
+          visualWell.innerHTML = q.svg || q.htmlExtra;
+          visualWell.classList.remove('hidden');
+        } else {
+          visualWell.innerHTML = ``;
+          visualWell.classList.add('hidden');
+        }
+      }
+
+      const selected = st.answers[activeQuestionIdx];
+      const isAnswered = selected !== null && selected !== undefined;
+      const letters = [`A`, `B`, `C`, `D`];
+
+      if (optionsGrid) {
+        optionsGrid.innerHTML = q.options.map((opt, idx) => {
+          let cls = `option-btn`;
+          if (isAnswered) {
+            if (idx === q.correct) {
+              cls += ` is-correct`;
+            } else if (idx === selected) {
+              cls += ` is-wrong`;
+            } else {
+              cls += ` is-dimmed`;
+            }
+          }
+          return `
+            <button
+              type="button"
+              class="${cls}"
+              ${isAnswered ? `disabled` : ``}
+              onclick="selectAnswer(${idx})"
+            >
+              <span class="option-letter">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (feedbackBox && feedbackTitle && feedbackBody) {
+        if (isAnswered) {
+          const isCorrect = selected === q.correct;
+          feedbackBox.className = `feedback-box ${isCorrect ? `correct` : `wrong`}`;
+          feedbackTitle.textContent = isCorrect
+            ? `Hebat! Jawabanmu Benar (+10 Poin)`
+            : `Kurang Tepat — Jawaban benar adalah ${letters[q.correct]}`;
+          feedbackBody.innerHTML = q.explanation;
+        } else {
+          feedbackBox.className = `feedback-box hidden`;
+          feedbackTitle.textContent = ``;
+          feedbackBody.textContent = ``;
+        }
+      }
+
+      if (btnPrev) btnPrev.disabled = activeQuestionIdx === 0;
+      if (btnNext) {
+        btnNext.textContent = activeQuestionIdx === 9 ? `Selesai & Lihat Skor →` : `Berikutnya →`;
+      }
+      if (btnFinish) {
+        btnFinish.classList.toggle('hidden', answeredCount < 10 || activeQuestionIdx === 9);
+      }
+    }
+
+    async function selectAnswer(optionIdx) {
+      const chap = CHAPTERS.find(c => c.id === activeChapterId);
+      if (!chap) return;
+      const st = getChapterState(chap.id);
+      if (st.answers[activeQuestionIdx] !== null && st.answers[activeQuestionIdx] !== undefined) {
+        return;
+      }
+
+      st.answers[activeQuestionIdx] = optionIdx;
+      const { answeredCount, score } = calculateChapterScore(chap, st);
+      if (answeredCount === 10) {
+        st.completed = true;
+        st.bestScore = Math.max(st.bestScore || 0, score);
+      }
+
+      renderActiveQuestion();
+      updateHeaderStats();
+      await persistState();
+    }
+
+    function showResultView() {
+      const chap = CHAPTERS.find(c => c.id === activeChapterId);
+      if (!chap) return;
+      const st = getChapterState(chap.id);
+      const { correctCount, answeredCount, score } = calculateChapterScore(chap, st);
+
+      if (answeredCount === 10) {
+        st.completed = true;
+        st.bestScore = Math.max(st.bestScore || 0, score);
+        persistState();
+      }
+
+      switchView('result');
+
+      const kicker = document.getElementById('result-kicker');
+      const headline = document.getElementById('result-headline');
+      const subtext = document.getElementById('result-subtext');
+      const scoreBig = document.getElementById('result-score-big');
+      const starsRow = document.getElementById('result-stars-row');
+      const btnNextChap = document.getElementById('btn-next-chapter');
+
+      const namePrefix = appState.studentName ? `${appState.studentName}, ` : ``;
+      let titleMsg = `Terus Semangat Berlatih!`;
+      if (score >= 90) titleMsg = `Luar Biasa Hebat!`;
+      else if (score >= 70) titleMsg = `Bagus Sekali!`;
+      else if (score >= 50) titleMsg = `Cukup Baik!`;
+
+      if (kicker) kicker.textContent = `Hasil Kuis Bab ${chap.id}: ${chap.title}`;
+      if (headline) headline.textContent = titleMsg;
+      if (subtext) {
+        subtext.textContent = `${namePrefix}kamu menjawab benar ${correctCount} dari 10 soal (${answeredCount} soal telah dikerjakan).`;
+      }
+      if (scoreBig) scoreBig.textContent = `${score}`;
+
+      const stars = getStarsForScore(score);
+      if (starsRow) {
+        let starsHtml = ``;
+        for (let i = 1; i <= 3; i++) {
+          const filled = i <= stars;
+          starsHtml += `
+            <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                fill="${filled ? `var(--primary)` : `var(--surface-container-high)`}"
+                stroke="${filled ? `var(--primary)` : `var(--outline-variant)`}"
+                stroke-width="1.5"
+              />
+            </svg>
+          `;
+        }
+        starsRow.innerHTML = starsHtml;
+      }
+
+      // Breakdown by difficulty
+      const counts = { mudah: 0, sedang: 0, sulit: 0 };
+      for (let i = 0; i < chap.questions.length; i++) {
+        const q = chap.questions[i];
+        if (st.answers[i] === q.correct) {
+          counts[q.difficulty]++;
+        }
+      }
+      const resMudah = document.getElementById('res-mudah');
+      const resSedang = document.getElementById('res-sedang');
+      const resSulit = document.getElementById('res-sulit');
+      if (resMudah) resMudah.textContent = `${counts.mudah} / 3`;
+      if (resSedang) resSedang.textContent = `${counts.sedang} / 5`;
+      if (resSulit) resSulit.textContent = `${counts.sulit} / 2`;
+
+      if (btnNextChap) {
+        btnNextChap.classList.toggle('hidden', chap.id >= 9);
+      }
+
+      // Review list
+      const reviewList = document.getElementById('review-list');
+      const letters = [`A`, `B`, `C`, `D`];
+      if (reviewList) {
+        reviewList.innerHTML = chap.questions.map((q, idx) => {
+          const ans = st.answers[idx];
+          const isUnanswered = ans === null || ans === undefined;
+          const isRight = ans === q.correct;
+          const statusBadge = isUnanswered
+            ? `<span class="badge badge-grape">Belum Dijawab</span>`
+            : isRight
+              ? `<span class="badge badge-mudah">Benar</span>`
+              : `<span class="badge badge-sulit">Salah</span>`;
+
+          const userAnsText = isUnanswered ? `-` : `${letters[ans]}. ${q.options[ans]}`;
+          const rightAnsText = `${letters[q.correct]}. ${q.options[q.correct]}`;
+
+          return `
+            <article class="review-item">
+              <div class="review-item-head">
+                <span class="q-counter">Soal ${idx + 1} · ${q.difficulty.toUpperCase()}</span>
+                ${statusBadge}
+              </div>
+              <p style="margin: 0; font-weight: 700;">${q.prompt}</p>
+              <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+                Jawabanmu: <strong>${userAnsText}</strong> · Kunci: <strong>${rightAnsText}</strong>
+              </p>
+              <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface);">
+                Pembahasan: ${q.explanation}
+              </p>
+            </article>
+          `;
+        }).join('');
+      }
+
+      updateHeaderStats();
+    }
+
+    async function retryCurrentChapter() {
+      if (!activeChapterId) return;
+      const prevBest = getChapterState(activeChapterId).bestScore || 0;
+      appState.chapters[activeChapterId] = {
+        answers: Array(10).fill(null),
+        completed: false,
+        bestScore: prevBest
+      };
+      activeQuestionIdx = 0;
+      await persistState();
+      switchView('quiz');
+      renderActiveQuestion();
+    }
+
+    function goToNextChapter() {
+      if (activeChapterId && activeChapterId < 9) {
+        startChapter(activeChapterId + 1);
+      }
+    }
+
+    async function updateStudentName(val) {
+      appState.studentName = val.trim();
+      await persistState();
+    }
+
+    async function handleResetAll(btn) {
+      const statusEl = document.getElementById('reset-status');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik Sekali Lagi untuk Konfirmasi Reset`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Reset Semua Progres`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset Semua Progres`;
+      appState.chapters = {};
+      await persistState();
+      renderChapterGrid();
+      if (statusEl) {
+        statusEl.textContent = `Semua progres berhasil direset.`;
+        statusEl.classList.remove('hidden');
+        setTimeout(() => statusEl.classList.add('hidden'), 3000);
+      }
+    }
+
+    async function initApp() {
+      try {
+        const saved = window.notebookAppApi ? await window.notebookAppApi.getAppState() : null;
+        if (saved && typeof saved === 'object') {
+          if (typeof saved.studentName === 'string') appState.studentName = saved.studentName;
+          if (saved.chapters && typeof saved.chapters === 'object') appState.chapters = saved.chapters;
+        }
+      } catch (err) {
+        console.warn(`Gagal memuat state:`, err);
+      }
+
+      const nameInput = document.getElementById('student-name-input');
+      if (nameInput && appState.studentName) {
+        nameInput.value = appState.studentName;
+      }
+
+      renderChapterGrid();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
