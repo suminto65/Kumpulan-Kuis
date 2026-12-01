@@ -1,0 +1,2834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Kuis Matematika SD Kelas 4 — BBM-Suminto</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --primary-soft: #fde8f4;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-soft: #f0e8fa;
+      --tertiary: #0096cc;
+      --tertiary-soft: #e0f4fc;
+      --error: #c53030;
+      --error-bg: #fdecec;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #197a4f;
+      --positive-bg: #e4f7ee;
+      --warning: #b35900;
+      --warning-bg: #fff2e0;
+      --gold: #d98200;
+      --gold-bg: #fff7dc;
+
+      /* Focus ring */
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.6rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.05rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 26px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-positive: 0 4px 14px rgb(25 122 79 / 0.2);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      animation: popEnter var(--dur-long) var(--ease-bounce) both;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-xs);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .brand-logo-svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    .grade-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 56ch;
+    }
+
+    /* Summary Stats Panel inside Hero */
+    .summary-rack {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stat-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stat-tile:nth-child(1) { box-shadow: var(--shadow-pink); }
+    .stat-tile:nth-child(2) { box-shadow: var(--shadow-sky); }
+    .stat-tile:nth-child(3) { box-shadow: var(--shadow-grape); }
+
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+
+    .stat-value.accent { color: var(--primary); }
+
+    .stat-caption {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+    }
+
+    .summary-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .composition-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: none;
+      cursor: pointer;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: var(--body-size);
+      line-height: 1.2;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      font-size: 0.88rem;
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--primary-soft);
+    }
+    .btn-quiet.armed {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Chapter Navigation Grid */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-hint {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .chapter-card {
+      text-align: left;
+      border: none;
+      cursor: pointer;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-height: 44px;
+      position: relative;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      animation: popEnter var(--dur-long) var(--ease-bounce) both;
+    }
+
+    .chapter-card:nth-child(3n+1) { box-shadow: var(--shadow-pink); }
+    .chapter-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .chapter-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .chapter-card:hover {
+      transform: var(--lift);
+    }
+    .chapter-card:active {
+      transform: scale(0.98);
+    }
+
+    .chapter-card.is-active {
+      background: var(--primary-soft);
+      outline: 3px solid var(--primary);
+      outline-offset: -3px;
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .chapter-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+
+    .chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    .chapter-card.is-active .chapter-pill {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .chapter-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chapter-status-pill.done {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .chapter-status-pill.progress {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .chapter-name {
+      font-weight: 800;
+      font-size: 1.05rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .chapter-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .mini-track {
+      flex: 1;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .stars-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      color: var(--outline-variant);
+    }
+
+    .star-lit {
+      color: var(--gold);
+    }
+
+    /* Active Quiz Stage */
+    .quiz-stage {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .stage-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .stage-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stage-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    .stage-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .stage-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .hud-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-chip.score-chip {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .hud-chip.streak-chip {
+      background: var(--gold-bg);
+      color: var(--warning);
+    }
+
+    /* Progress Bar (Lollipop / Pill style) */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+      min-width: 10px;
+    }
+
+    /* Question Body Layout */
+    .question-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .question-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .diff-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .diff-mudah {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .diff-sedang {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .diff-sulit {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .topic-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      outline: 1.5px solid var(--secondary);
+      outline-offset: -1.5px;
+    }
+
+    .question-main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .question-main-grid.has-visual {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    }
+
+    @container (max-width: 720px) {
+      .question-main-grid.has-visual {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .visual-well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .visual-well svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+    }
+
+    .visual-caption {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-align: center;
+      margin: 0;
+    }
+
+    .question-prompt-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .question-text {
+      font-size: clamp(1.1rem, 1rem + 0.45vw, 1.32rem);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    @container (max-width: 560px) {
+      .options-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 56px;
+      padding: var(--space-md) var(--space-lg);
+      border: none;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      font-size: var(--body-size);
+      font-weight: 600;
+      line-height: 1.35;
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-grape);
+    }
+
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      color: var(--on-surface);
+      outline: 3px solid var(--positive);
+      outline-offset: -3px;
+      box-shadow: var(--shadow-positive);
+    }
+
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      color: var(--on-surface);
+      outline: 3px solid var(--error);
+      outline-offset: -3px;
+      box-shadow: var(--shadow-pink);
+    }
+
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.62;
+    }
+
+    /* Immediate Feedback Card */
+    .feedback-panel {
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: popEnter var(--dur-short) var(--ease-bounce) both;
+    }
+
+    .feedback-panel.correct {
+      background: var(--positive-bg);
+      box-shadow: var(--shadow-positive);
+    }
+
+    .feedback-panel.wrong {
+      background: var(--error-bg);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .feedback-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .feedback-title {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin: 0;
+    }
+
+    .feedback-panel.correct .feedback-title { color: var(--positive); }
+    .feedback-panel.wrong .feedback-title { color: var(--error); }
+
+    .feedback-body {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+
+    .feedback-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Question Step Dots */
+    .question-dots {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    .dots-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .q-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 800;
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+
+    .q-dot:hover { transform: var(--pop-scale); }
+
+    .q-dot.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .q-dot.correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+      outline: 2px solid var(--positive);
+      outline-offset: -2px;
+    }
+
+    .q-dot.wrong {
+      background: var(--error-bg);
+      color: var(--error);
+      outline: 2px solid var(--error);
+      outline-offset: -2px;
+    }
+
+    /* Results View */
+    .results-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: popEnter var(--dur-long) var(--ease-bounce) both;
+    }
+
+    .results-hero {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-pink);
+    }
+
+    @container (max-width: 640px) {
+      .results-hero {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: left;
+      }
+    }
+
+    .trophy-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .trophy-badge {
+      width: 112px;
+      height: 112px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-pink-deep);
+      animation: badgePop 650ms var(--ease-bounce) both;
+    }
+
+    .stars-big {
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    .stars-big svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .results-score-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    .results-score-big {
+      font-size: clamp(2.5rem, 2rem + 2vw, 3.6rem);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--primary);
+      margin: var(--space-xs) 0;
+    }
+
+    .results-rank {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .results-msg {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 52ch;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    @container (max-width: 600px) {
+      .breakdown-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .breakdown-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .breakdown-card:nth-child(1) { box-shadow: var(--shadow-positive); }
+    .breakdown-card:nth-child(2) { box-shadow: var(--shadow-sky); }
+    .breakdown-card:nth-child(3) { box-shadow: var(--shadow-pink); }
+
+    .breakdown-num {
+      font-size: 1.5rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .results-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    /* Full Review Accordion/List */
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .review-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .review-item.ok { box-shadow: var(--shadow-positive); }
+    .review-item.no { box-shadow: var(--shadow-pink); }
+
+    .review-q {
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .review-a {
+      font-size: 0.92rem;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: left;
+      padding: var(--space-md) var(--space-lg) var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Confetti Sparkles (CSS only, one-shot < 1.5s) */
+    .confetti-burst {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .confetti-dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      opacity: 0;
+      animation: confettiFly 1100ms var(--ease-out) forwards;
+    }
+
+    /* SVG token utility classes */
+    .svg-primary { fill: var(--primary); }
+    .svg-secondary { fill: var(--secondary); }
+    .svg-tertiary { fill: var(--tertiary); }
+    .svg-tangerine { fill: var(--data-4); }
+    .svg-positive { fill: var(--positive); }
+    .svg-ink { fill: var(--on-surface); }
+    .svg-muted { fill: var(--on-surface-variant); }
+    .svg-paper { fill: var(--surface-container-low); }
+    .svg-well { fill: var(--surface-container-high); }
+    .svg-stroke-ink { stroke: var(--on-surface); stroke-width: 2; }
+    .svg-stroke-outline { stroke: var(--outline); stroke-width: 1.5; }
+    .svg-grid-line { stroke: var(--outline-variant); stroke-width: 1.5; stroke-dasharray: 4 3; }
+
+    /* Keyframes */
+    @keyframes popEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(0.6); opacity: 0; }
+      70% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes confettiFly {
+      0% { transform: translateY(20px) scale(0.4); opacity: 0; }
+      25% { opacity: 0.95; }
+      100% { transform: translateY(-70px) scale(1); opacity: 0; }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-panel {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-lg);
+      }
+      .summary-rack {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .quiz-stage {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+
+    @media (max-width: 440px) {
+      .summary-rack {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero Header -->
+    <header class="hero-panel">
+      <div>
+        <div class="brand-row">
+          <div class="brand-logo-wrap" aria-label="Logo BBM-Suminto">
+            <img src="https://raw.githubusercontent.com/suminto65/Kumpulan-Kuis/refs/heads/main/logo.png" alt="Logo BBM-Suminto" style="max-height: 80px; width: auto; display: block; margin: 0 auto;"/>
+            <div class="brand-text-group">
+              <span class="brand-name">BBM-Suminto</span>
+              <span class="brand-sub">Kreator Kuis Interaktif</span>
+            </div>
+          </div>
+          <span class="grade-pill">SD Kelas 4 · 6 Bab</span>
+        </div>
+
+        <h1 class="display">Jelajah Kuis <em>Matematika</em> Kelas 4</h1>
+        <p class="hero-lede">
+          Pilih bab materi di bawah ini, jawab 10 soal pilihan ganda dengan gambar bantu, dan baca penjelasan seru di setiap langkahnya!
+        </p>
+      </div>
+
+      <div class="summary-rack" aria-label="Ringkasan Progres Belajar">
+        <div class="stat-tile">
+          <span class="stat-label">Bab Selesai</span>
+          <span class="stat-value accent" id="stat-chapters-done">0/6</span>
+          <span class="stat-caption">Semua bab siap dicoba</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Total Bintang</span>
+          <span class="stat-value" id="stat-stars-total">0/18</span>
+          <span class="stat-caption">Raih 3 bintang tiap bab</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Rata-rata Skor</span>
+          <span class="stat-value" id="stat-avg-score">0</span>
+          <span class="stat-caption">Skala nilai 0–100</span>
+        </div>
+        <div class="summary-actions">
+          <span class="composition-badge">Komposisi Soal: 30% Mudah · 50% Sedang · 20% Sulit</span>
+          <button type="button" class="btn btn-quiet" id="btn-reset-all" onclick="handleResetAll(this)">
+            Reset Semua Progres
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Chapter Navigation Menu -->
+    <section aria-label="Menu Navigasi Bab">
+      <div class="section-head">
+        <h2 class="section-title">Pilih Bab Kuis</h2>
+        <p class="section-hint">Klik kartu bab mana saja untuk langsung mulai berlatih</p>
+      </div>
+      <nav class="chapter-grid" id="chapter-nav" aria-label="Daftar 6 Bab Matematika Kelas 4"></nav>
+    </section>
+
+    <!-- Interactive Quiz Stage -->
+    <main class="quiz-stage" id="quiz-stage" aria-live="polite">
+      <div class="stage-topbar">
+        <div class="stage-title-group">
+          <span class="stage-kicker" id="stage-kicker">Bab 1 · 10 Soal</span>
+          <h2 class="stage-heading" id="stage-title">Bilangan Cacah sampai 10.000</h2>
+        </div>
+        <div class="stage-hud">
+          <span class="hud-chip" id="hud-progress-count">Soal 1 / 10</span>
+          <span class="hud-chip score-chip" id="hud-score">Skor: 0</span>
+          <span class="hud-chip streak-chip" id="hud-streak">Beruntun: 0</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-labels">
+          <span id="progress-label-left">Progres Kuis Bab Ini</span>
+          <span id="progress-label-right">0% Terjawab</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progressbar">
+          <div class="progress-fill" id="quiz-progress-fill" style="width: 8%;"></div>
+        </div>
+      </div>
+
+      <!-- Dynamic Quiz or Results Content -->
+      <div id="quiz-body"></div>
+
+      <!-- Question Step Dots -->
+      <div class="question-dots" id="question-dots-bar">
+        <div class="dots-list" id="question-dots" aria-label="Navigasi Nomor Soal"></div>
+        <button type="button" class="btn btn-quiet" id="btn-restart-chapter" onclick="handleRestartChapter(this)">
+          Ulangi Bab Ini
+        </button>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Pembuat Kuis: <strong>BBM-Suminto</strong> · Aplikasi Kuis Interaktif Matematika SD Kelas 4</span>
+      <span>Progresmu tersimpan otomatis selama sesi belajar berlangsung.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA KUIS: 6 BAB x 10 SOAL (3 Mudah = 30%, 5 Sedang = 50%, 2 Sulit = 20%)
+    // =========================================================================
+    const CHAPTERS = [
+      {
+        id: 1,
+        shortLabel: `Bab 1`,
+        title: `Bilangan Cacah sampai 10.000`,
+        desc: `Nilai tempat, membaca bilangan, serta operasi hitung`,
+        questions: [
+          {
+            diff: `Mudah`,
+            topic: `Membaca & Menulis Bilangan`,
+            prompt: `Lambang bilangan dari "tujuh ribu tiga puluh empat" adalah …`,
+            visualType: `placeValue`,
+            visualData: { thousands: `?`, hundreds: `?`, tens: `?`, ones: `?`, label: `Tujuh ribu tiga puluh empat` },
+            options: [`7.340`, `7.034`, `7.304`, `70.034`],
+            answer: 1,
+            explanation: `Angka ribuan adalah 7 (7.000), ratusannya tidak ada sehingga ditulis 0, puluhannya 3 (30), dan satuannya 4. Jadi ditulis 7.034.`
+          },
+          {
+            diff: `Mudah`,
+            topic: `Nilai Tempat`,
+            prompt: `Perhatikan tabel nilai tempat untuk bilangan 4.523. Nilai tempat dari angka 5 adalah …`,
+            visualType: `placeValue`,
+            visualData: { thousands: `4`, hundreds: `5`, tens: `2`, ones: `3`, highlight: `hundreds`, label: `Bilangan 4.523` },
+            options: [`Ribuan`, `Ratusan`, `Puluhan`, `Satuan`],
+            answer: 1,
+            explanation: `Pada bilangan 4.523, angka 4 menempati ribuan, angka 5 menempati ratusan (bernilai 500), angka 2 puluhan, dan angka 3 satuan.`
+          },
+          {
+            diff: `Mudah`,
+            topic: `Penjumlahan`,
+            prompt: `Hasil penjumlahan dari 134 + 764 adalah …`,
+            options: [`888`, `896`, `898`, `998`],
+            answer: 2,
+            explanation: `Jumlahkan dari belakang: satuan 4 + 4 = 8, puluhan 3 + 6 = 9, ratusan 1 + 7 = 8. Hasilnya adalah 898.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Nama Bilangan`,
+            prompt: `Cara membaca bilangan 8.032 yang paling tepat adalah …`,
+            visualType: `placeValue`,
+            visualData: { thousands: `8`, hundreds: `0`, tens: `3`, ones: `2`, label: `Bilangan 8.032` },
+            options: [
+              `Delapan ribu tiga ratus dua`,
+              `Delapan ribu tiga puluh`,
+              `Delapan ribu tiga puluh dua`,
+              `Delapan puluh tiga ribu dua`
+            ],
+            answer: 2,
+            explanation: `Angka 8 di tempat ribuan dibaca "delapan ribu", angka 0 di ratusan tidak dibaca, dan 32 dibaca "tiga puluh dua".`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Penjumlahan Menyimpan`,
+            prompt: `Tentukan hasil penjumlahan 222 + 519!`,
+            options: [`731`, `741`, `749`, `641`],
+            answer: 1,
+            explanation: `Satuan: 2 + 9 = 11 (tulis 1, simpan 1 ke puluhan). Puluhan: 1 + 2 + 1 = 4. Ratusan: 2 + 5 = 7. Jadi hasilnya 741.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Pengurangan Meminjam`,
+            prompt: `Hasil pengurangan 712 − 324 adalah …`,
+            options: [`382`, `388`, `398`, `412`],
+            answer: 1,
+            explanation: `Karena 2 tidak bisa dikurangi 4, pinjam 1 puluhan menjadi 12 − 4 = 8. Sisa puluhan 0 pinjam 1 ratusan menjadi 10 − 2 = 8. Ratusan tersisa 6 − 3 = 3. Hasilnya 388.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Perkalian`,
+            prompt: `Tentukan hasil perkalian dari 22 × 6!`,
+            options: [`122`, `126`, `132`, `142`],
+            answer: 2,
+            explanation: `Uraikan 22 menjadi 20 + 2. Lalu kalikan: (20 × 6) + (2 × 6) = 120 + 12 = 132.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Pembagian`,
+            prompt: `Ibu membagikan 96 kue sama rata ke dalam 3 kotak. Banyak kue di setiap kotak adalah …`,
+            options: [`23 kue`, `31 kue`, `32 kue`, `33 kue`],
+            answer: 2,
+            explanation: `Bagi 96 dengan 3: puluhan 90 : 3 = 30, dan satuan 6 : 3 = 2. Jadi 30 + 2 = 32 kue di setiap kotak.`
+          },
+          {
+            diff: `Sulit`,
+            topic: `Soal Cerita Campuran`,
+            prompt: `Di perpustakaan terdapat 612 buku cerita. Sebanyak 389 buku dipinjam siswa hari Senin, lalu hari Selasa dikembalikan 125 buku. Banyak buku cerita di perpustakaan sekarang adalah …`,
+            options: [`223 buku`, `348 buku`, `358 buku`, `448 buku`],
+            answer: 1,
+            explanation: `Langkah 1: Sisa setelah dipinjam = 612 − 389 = 223 buku. Langkah 2: Ditambah yang kembali = 223 + 125 = 348 buku.`
+          },
+          {
+            diff: `Sulit`,
+            topic: `Teka-Teki Bilangan`,
+            prompt: `Sebuah bilangan 4 angka terdiri atas 7 ribuan, 9 ratusan, 0 puluhan, dan 5 satuan. Jika bilangan itu ditambah hasil dari 48 : 2, maka hasilnya menjadi …`,
+            options: [`7.924`, `7.929`, `7.953`, `7.973`],
+            answer: 1,
+            explanation: `Bilangan 4 angka tersebut adalah 7.905. Hasil dari 48 : 2 = 24. Maka 7.905 + 24 = 7.929.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortLabel: `Bab 2`,
+        title: `Pecahan`,
+        desc: `Mengenal pecahan, membandingkan, dan pecahan senilai`,
+        questions: [
+          {
+            diff: `Mudah`,
+            topic: `Unsur Pecahan`,
+            prompt: `Pada pecahan 1/4, angka 1 yang berada di bagian atas disebut sebagai …`,
+            options: [`Penyebut`, `Pembilang`, `Pembagi`, `Pengali`],
+            answer: 1,
+            explanation: `Angka di bagian atas pecahan disebut pembilang (menunjukkan bagian yang dipilih), sedangkan angka di bawah disebut penyebut.`
+          },
+          {
+            diff: `Mudah`,
+            topic: `Membaca Gambar Pecahan`,
+            prompt: `Perhatikan gambar lingkaran yang dibagi sama besar. Bentuk pecahan dari bagian yang diarsir adalah …`,
+            visualType: `fractionCircle`,
+            visualData: { parts: 4, shaded: 1, label: `1 dari 4 bagian sama besar diarsir` },
+            options: [`1/3`, `1/4`, `3/4`, `4/1`],
+            answer: 1,
+            explanation: `Ada 1 bagian yang diarsir dari keseluruhan 4 bagian yang sama besar, sehingga ditulis 1/4.`
+          },
+          {
+            diff: `Mudah`,
+            topic: `Pecahan dari Gambar`,
+            prompt: `Tuliskan bentuk pecahan yang menyatakan daerah berwarna pada batang berikut!`,
+            visualType: `fractionBar`,
+            visualData: { parts: 6, shaded: 4, label: `Batang dibagi menjadi 6 kotak sama besar` },
+            options: [`2/6`, `4/5`, `4/6`, `6/4`],
+            answer: 2,
+            explanation: `Terdapat 4 kotak yang diwarnai dari seluruhnya 6 kotak sama besar. Jadi bentuk pecahannya adalah 4/6.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Membandingkan Pembilang Satu`,
+            prompt: `Amati kedua pita pecahan di samping. Tanda perbandingan yang tepat untuk mengisi 1/2 … 1/4 adalah …`,
+            visualType: `fractionCompare`,
+            visualData: { aNum: 1, aDen: 2, bNum: 1, bDen: 4, label: `Bandingkan panjang arsir 1/2 dan 1/4` },
+            options: [`< (kurang dari)`, `> (lebih dari)`, `= (sama dengan)`, `≠ (tidak sama)`],
+            answer: 1,
+            explanation: `Daerah arsir 1/2 lebih besar daripada daerah arsir 1/4. Jadi 1/2 > 1/4.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Pecahan Berpenyebut Sama`,
+            prompt: `Manakah pernyataan perbandingan pecahan berikut yang benar?`,
+            options: [`2/4 > 3/4`, `3/8 > 2/8`, `5/10 < 2/10`, `11/13 > 12/13`],
+            answer: 1,
+            explanation: `Jika penyebutnya sama, cukup bandingkan pembilangnya. Karena 3 lebih besar dari 2, maka 3/8 > 2/8 adalah pernyataan yang benar.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Soal Cerita Perbandingan`,
+            prompt: `Asep mempunyai tongkat sepanjang 3/6 meter. Azizah mempunyai tongkat sepanjang 2/6 meter. Tongkat siapakah yang lebih panjang?`,
+            visualType: `fractionCompare`,
+            visualData: { aNum: 3, aDen: 6, bNum: 2, bDen: 6, labelA: `Tongkat Asep (3/6 m)`, labelB: `Tongkat Azizah (2/6 m)`, label: `Perbandingan panjang tongkat` },
+            options: [`Asep`, `Azizah`, `Panjang keduanya sama`, `Tidak dapat dibandingkan`],
+            answer: 0,
+            explanation: `Penyebut keduanya sama-sama 6. Pembilang milik Asep (3) lebih besar dari Azizah (2), jadi tongkat Asep lebih panjang.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Pecahan Senilai`,
+            prompt: `Perhatikan kedua pita pecahan yang sama panjang. Pecahan yang senilai dengan 1/2 adalah …`,
+            visualType: `fractionCompare`,
+            visualData: { aNum: 1, aDen: 2, bNum: 2, bDen: 4, label: `Bagian arsir 1/2 tepat sama panjang dengan 2/4` },
+            options: [`1/4`, `2/3`, `2/4`, `3/4`],
+            answer: 2,
+            explanation: `Jika pembilang dan penyebut 1/2 sama-sama dikalikan 2, diperoleh (1×2)/(2×2) = 2/4. Daerah arsirnya pun sama luas!`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Mengurutkan Pecahan`,
+            prompt: `Urutkan pecahan berikut dari yang paling kecil ke yang paling besar: 1/6, 1/2, 1/4.`,
+            options: [
+              `1/2, 1/4, 1/6`,
+              `1/4, 1/6, 1/2`,
+              `1/6, 1/4, 1/2`,
+              `1/2, 1/6, 1/4`
+            ],
+            answer: 2,
+            explanation: `Untuk pecahan pembilang 1, semakin besar penyebutnya maka potongan semakin kecil. Jadi urutannya dari terkecil adalah 1/6, 1/4, 1/2.`
+          },
+          {
+            diff: `Sulit`,
+            topic: `Masalah Bagian Kue`,
+            prompt: `Ibu memotong kue bolu menjadi 8 potong sama besar. Edo makan 3 potong, sedangkan Lani makan 2/8 bagian kue. Pernyataan manakah yang paling tepat?`,
+            visualType: `fractionCircle`,
+            visualData: { parts: 8, shaded: 5, label: `3 bagian (Edo) + 2 bagian (Lani) = 5 dari 8 potong dimakan` },
+            options: [
+              `Lani makan lebih banyak karena 2/8 > 3/8`,
+              `Edo makan lebih banyak dan sisa kue masih 3/8 bagian`,
+              `Edo dan Lani makan sama banyak`,
+              `Sisa kue yang belum dimakan adalah 5/8 bagian`
+            ],
+            answer: 1,
+            explanation: `Edo makan 3/8 dan Lani 2/8, jadi Edo makan lebih banyak. Jumlah yang dimakan 3/8 + 2/8 = 5/8, sehingga sisanya 8/8 − 5/8 = 3/8 bagian.`
+          },
+          {
+            diff: `Sulit`,
+            topic: `Membuat Pecahan Senilai`,
+            prompt: `Ani melipat kertas menjadi 4 bagian sama besar dan mewarnai 1 bagian (1/4). Budi melipat kertas yang sama besar menjadi 12 bagian. Berapa bagian yang harus diwarnai Budi agar nilainya senilai dengan milik Ani?`,
+            options: [`2 bagian`, `3 bagian`, `4 bagian`, `6 bagian`],
+            answer: 1,
+            explanation: `Penyebut berubah dari 4 menjadi 12 (dikali 3). Maka pembilangnya juga dikali 3: 1 × 3 = 3 bagian, menjadi 3/12.`
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortLabel: `Bab 3`,
+        title: `Pola Gambar dan Pola Bilangan`,
+        desc: `Menemukan dan melanjutkan pola membesar serta mengecil`,
+        questions: [
+          {
+            diff: `Mudah`,
+            topic: `Pola Gambar Membesar`,
+            prompt: `Perhatikan susunan bintang pada Kumpulan-1, Kumpulan-2, dan Kumpulan-3. Banyak bintang yang dibutuhkan untuk Kumpulan ke-4 adalah …`,
+            visualType: `patternDots`,
+            visualData: { counts: [2, 4, 6], shape: `star`, label: `Pola bintang membesar tiap kumpulan` },
+            options: [`7 bintang`, `8 bintang`, `9 bintang`, `10 bintang`],
+            answer: 1,
+            explanation: `Banyak bintang selalu bertambah 2 pada setiap kumpulan (2, 4, 6). Maka kumpulan ke-4 adalah 6 + 2 = 8 bintang.`
+          },
+          {
+            diff: `Mudah`,
+            topic: `Aturan Pola Bilangan`,
+            prompt: `Pola bilangan 5, 10, 15, 20, … dibentuk dengan aturan …`,
+            options: [`Ditambah 4`, `Ditambah 5`, `Dikurangi 5`, `Ditambah 10`],
+            answer: 1,
+            explanation: `Dari 5 ke 10 bertambah 5, dari 10 ke 15 bertambah 5, dan seterusnya. Jadi aturannya adalah ditambah 5.`
+          },
+          {
+            diff: `Mudah`,
+            topic: `Pola Bilangan Mengecil`,
+            prompt: `Lanjutkan pola bilangan mengecil berikut: 24, 20, 16, 12, …`,
+            options: [`6`, `8`, `9`, `10`],
+            answer: 1,
+            explanation: `Setiap langkah bilangan berkurang 4 (24 − 4 = 20, 20 − 4 = 16, 16 − 4 = 12). Maka berikutnya 12 − 4 = 8.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Selisih Pola Gambar`,
+            prompt: `Amati pola kotak pada Kumpulan-1 sampai Kumpulan-3. Berapa selisih tiap kumpulan dan banyak kotak pada Kumpulan ke-4?`,
+            visualType: `patternDots`,
+            visualData: { counts: [1, 4, 7], shape: `square`, label: `Susunan kotak Kumpulan 1, 2, dan 3` },
+            options: [
+              `Selisih 2, Kumpulan ke-4 ada 9 kotak`,
+              `Selisih 3, Kumpulan ke-4 ada 10 kotak`,
+              `Selisih 3, Kumpulan ke-4 ada 11 kotak`,
+              `Selisih 4, Kumpulan ke-4 ada 11 kotak`
+            ],
+            answer: 1,
+            explanation: `Banyak kotak adalah 1, 4, 7. Selisihnya tetap yaitu 4 − 1 = 3 dan 7 − 4 = 3. Jadi kumpulan ke-4 memiliki 7 + 3 = 10 kotak.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Pola Gambar Mengecil`,
+            prompt: `Susunan lingkaran berikut semakin mengecil: 15, 12, 9, … Berapa banyak lingkaran pada kumpulan ke-4?`,
+            visualType: `patternDots`,
+            visualData: { counts: [15, 12, 9], shape: `circle`, label: `Pola lingkaran mengecil` },
+            options: [`3 lingkaran`, `5 lingkaran`, `6 lingkaran`, `7 lingkaran`],
+            answer: 2,
+            explanation: `Dari 15 ke 12 berkurang 3, dari 12 ke 9 berkurang 3. Jadi kumpulan ke-4 adalah 9 − 3 = 6 lingkaran.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Bilangan yang Hilang`,
+            prompt: `Bilangan yang tepat untuk melengkapi pola 7, 13, 19, …, 31 adalah …`,
+            options: [`23`, `24`, `25`, `26`],
+            answer: 2,
+            explanation: `Selisih tiap bilangan adalah +6 (7 + 6 = 13, 13 + 6 = 19). Maka 19 + 6 = 25, dan cocok karena 25 + 6 = 31.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Pola Mengecil`,
+            prompt: `Lengkapi pola bilangan mengecil berikut: 50, 42, …, 26, 18.`,
+            options: [`32`, `34`, `35`, `36`],
+            answer: 1,
+            explanation: `Dari 50 ke 42 berkurang 8. Maka bilangan berikutnya adalah 42 − 8 = 34 (cocok karena 34 − 8 = 26).`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Aplikasi Pola Baris Kursi`,
+            prompt: `Di aula sekolah, baris ke-1 terdapat 12 kursi, baris ke-2 ada 16 kursi, dan baris ke-3 ada 20 kursi. Banyak kursi pada baris ke-5 adalah …`,
+            options: [`24 kursi`, `26 kursi`, `28 kursi`, `32 kursi`],
+            answer: 2,
+            explanation: `Setiap baris bertambah 4 kursi: baris ke-3 = 20, baris ke-4 = 24, dan baris ke-5 = 28 kursi.`
+          },
+          {
+            diff: `Sulit`,
+            topic: `Pola Bertingkat`,
+            prompt: `Amati pola titik segitiga berikut: 1, 3, 6, 10, … Penambahannya naik 1 tiap langkah (+2, +3, +4, …). Berapa banyak titik pada Kumpulan ke-6?`,
+            visualType: `patternDots`,
+            visualData: { counts: [1, 3, 6, 10], shape: `circle`, label: `Pola titik segitiga: 1, 3, 6, 10` },
+            options: [`15 titik`, `18 titik`, `21 titik`, `25 titik`],
+            answer: 2,
+            explanation: `Kumpulan ke-4 = 10. Kumpulan ke-5 = 10 + 5 = 15. Lalu Kumpulan ke-6 = 15 + 6 = 21 titik.`
+          },
+          {
+            diff: `Sulit`,
+            topic: `Jumlah Total Pola`,
+            prompt: `Rina menabung mengikuti pola tetap: minggu ke-1 Rp4.000, minggu ke-2 Rp7.000, minggu ke-3 Rp10.000. Berapa jumlah seluruh tabungan Rina setelah 4 minggu?`,
+            options: [`Rp13.000`, `Rp21.000`, `Rp31.000`, `Rp34.000`],
+            answer: 3,
+            explanation: `Tabungan selalu naik Rp3.000 tiap minggu, sehingga minggu ke-4 adalah Rp13.000. Total 4 minggu = 4.000 + 7.000 + 10.000 + 13.000 = Rp34.000.`
+          }
+        ]
+      },
+      {
+        id: 4,
+        shortLabel: `Bab 4`,
+        title: `Pengukuran Luas dan Volume`,
+        desc: `Satuan tidak baku & baku untuk luas serta volume`,
+        questions: [
+          {
+            diff: `Mudah`,
+            topic: `Luas Petak Satuan`,
+            prompt: `Hitunglah luas daerah yang diwarnai pada gambar petak satuan berikut!`,
+            visualType: `areaGrid`,
+            visualData: { cols: 4, rows: 3, label: `Setiap kotak bernilai 1 persegi satuan` },
+            options: [`7 persegi satuan`, `10 persegi satuan`, `12 persegi satuan`, `14 persegi satuan`],
+            answer: 2,
+            explanation: `Terdapat 3 baris yang masing-masing berisi 4 kotak: 3 × 4 = 12 persegi satuan.`
+          },
+          {
+            diff: `Mudah`,
+            topic: `Satuan Baku Volume`,
+            prompt: `Manakah pasangan satuan berikut yang merupakan satuan baku untuk mengukur volume zat cair?`,
+            options: [`Gayung dan gelas`, `Jengkal dan depa`, `Liter dan mililiter`, `Ember dan cangkir`],
+            answer: 2,
+            explanation: `Liter (L) dan mililiter (mL) adalah satuan baku karena ukurannya selalu sama di mana pun digunakan.`
+          },
+          {
+            diff: `Mudah`,
+            topic: `Volume Kubus Satuan`,
+            prompt: `Sebuah kotak mainan terisi rapat tanpa celah oleh tepat 8 kubus satuan. Volume kotak tersebut adalah …`,
+            options: [`4 kubus satuan`, `6 kubus satuan`, `8 kubus satuan`, `16 kubus satuan`],
+            answer: 2,
+            explanation: `Volume menunjukkan banyaknya kubus satuan yang dapat mengisi ruang kotak tersebut secara rapat, yaitu 8 kubus satuan.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Luas Bangun Gabungan`,
+            prompt: `Berapakah luas daerah berbentuk huruf L yang menutupi petak satuan berikut?`,
+            visualType: `areaLShape`,
+            visualData: { label: `Hitung semua petak yang diwarnai` },
+            options: [`8 persegi satuan`, `9 persegi satuan`, `10 persegi satuan`, `12 persegi satuan`],
+            answer: 2,
+            explanation: `Bagian tegak memiliki 6 kotak (3 × 2) dan bagian mendatar di kanan memiliki 4 kotak (2 × 2). Totalnya 6 + 4 = 10 persegi satuan.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Luas Persegi Panjang`,
+            prompt: `Taman sekolah berbentuk persegi panjang dengan panjang 8 m dan lebar 5 m. Berapakah luas taman tersebut?`,
+            options: [`13 m²`, `26 m²`, `35 m²`, `40 m²`],
+            answer: 3,
+            explanation: `Luas persegi panjang = panjang × lebar = 8 m × 5 m = 40 m².`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Menghitung Kubus Satuan`,
+            prompt: `Amati susunan balok yang terbuat dari kubus satuan di samping. Banyak seluruh kubus satuan penyusunnya adalah …`,
+            visualType: `cubeStack`,
+            visualData: { w: 3, d: 2, h: 2, label: `3 kubus ke samping, 2 ke belakang, 2 tingkat ke atas` },
+            options: [`6 kubus satuan`, `8 kubus satuan`, `10 kubus satuan`, `12 kubus satuan`],
+            answer: 3,
+            explanation: `Lapisan bawah berisi 3 × 2 = 6 kubus. Karena ada 2 tingkat yang sama, total kubusnya 6 × 2 = 12 kubus satuan.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Konversi Liter & Mililiter`,
+            prompt: `Sebuah botol berisi 1 liter sirup (1 liter = 1.000 mL). Jika sebanyak 350 mL dituangkan ke gelas, sisa sirup di botol adalah …`,
+            options: [`550 mL`, `600 mL`, `650 mL`, `750 mL`],
+            answer: 2,
+            explanation: `Ubah 1 liter menjadi 1.000 mL terlebih dahulu. Lalu kurangi: 1.000 mL − 350 mL = 650 mL.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Luas Persegi`,
+            prompt: `Kertas lipat berbentuk persegi memiliki panjang sisi 9 cm. Luas kertas lipat tersebut adalah …`,
+            options: [`18 cm²`, `36 cm²`, `72 cm²`, `81 cm²`],
+            answer: 3,
+            explanation: `Luas persegi = sisi × sisi = 9 cm × 9 cm = 81 cm².`
+          },
+          {
+            diff: `Sulit`,
+            topic: `Mencari Panjang dari Luas`,
+            prompt: `Sebuah meja belajar berbentuk persegi panjang mempunyai luas 48 dm². Jika lebar meja tersebut 6 dm, maka panjang meja adalah …`,
+            options: [`6 dm`, `7 dm`, `8 dm`, `9 dm`],
+            answer: 2,
+            explanation: `Karena luas = panjang × lebar, maka panjang = luas : lebar = 48 : 6 = 8 dm.`
+          },
+          {
+            diff: `Sulit`,
+            topic: `Luas dengan Setengah Petak`,
+            prompt: `Amati daerah yang diarsir: ada 4 petak penuh dan 4 bagian segitiga setengah petak. Berapakah luas seluruh daerah yang diarsir?`,
+            visualType: `areaHalfGrid`,
+            visualData: { label: `2 buah setengah petak bergabung menjadi 1 petak penuh` },
+            options: [`4 persegi satuan`, `5 persegi satuan`, `6 persegi satuan`, `8 persegi satuan`],
+            answer: 2,
+            explanation: `Dua buah segitiga setengah petak sama dengan 1 petak penuh. Jadi 4 setengah petak = 2 petak penuh. Total luas = 4 + 2 = 6 persegi satuan.`
+          }
+        ]
+      },
+      {
+        id: 5,
+        shortLabel: `Bab 5`,
+        title: `Bangun Datar`,
+        desc: `Ciri-ciri segitiga & segiempat, komposisi, dan dekomposisi`,
+        questions: [
+          {
+            diff: `Mudah`,
+            topic: `Pengertian Segitiga`,
+            prompt: `Bangun datar yang dibatasi oleh 3 sisi garis lurus dan memiliki 3 titik sudut disebut …`,
+            options: [`Segitiga`, `Segiempat`, `Lingkaran`, `Segilima`],
+            answer: 0,
+            explanation: `Segitiga selalu memiliki 3 buah sisi dan 3 buah titik sudut.`
+          },
+          {
+            diff: `Mudah`,
+            topic: `Ciri Persegi Panjang`,
+            prompt: `Manakah ciri-ciri yang benar untuk bangun datar persegi panjang?`,
+            visualType: `shapeRect`,
+            visualData: { label: `Persegi panjang` },
+            options: [
+              `Keempat sisinya selalu sama panjang`,
+              `Memiliki 2 pasang sisi berhadapan sama panjang dan 4 sudut siku-siku`,
+              `Hanya memiliki 2 sudut siku-siku`,
+              `Memiliki 3 sisi dan 3 titik sudut`
+            ],
+            answer: 1,
+            explanation: `Persegi panjang memiliki 4 sisi dengan pasangan sisi berhadapan sejajar dan sama panjang, serta 4 sudut siku-siku.`
+          },
+          {
+            diff: `Mudah`,
+            topic: `Mengenal Tangram`,
+            prompt: `Permainan susun bangun datar yang terdiri atas 5 segitiga, 1 persegi, dan 1 jajargenjang disebut …`,
+            visualType: `tangram`,
+            visualData: { label: `7 keping bangun datar penyusun tangram` },
+            options: [`Origami`, `Tangram`, `Sudoku`, `Semikubus`],
+            answer: 1,
+            explanation: `Tangram adalah permainan puzzle bangun datar klasik yang berisi 7 keping: 5 segitiga, 1 persegi, dan 1 jajargenjang.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Persegi vs Persegi Panjang`,
+            prompt: `Ciri apa yang dimiliki oleh persegi, tetapi tidak selalu dimiliki oleh persegi panjang?`,
+            options: [
+              `Memiliki 4 titik sudut`,
+              `Memiliki 4 sudut siku-siku`,
+              `Keempat sisinya sama panjang`,
+              `Sisi yang berhadapan sejajar`
+            ],
+            answer: 2,
+            explanation: `Baik persegi maupun persegi panjang punya 4 sudut siku-siku, tetapi hanya persegi yang keempat sisinya wajib sama panjang.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Belah Ketupat vs Layang-Layang`,
+            prompt: `Perbedaan utama yang dimiliki oleh belah ketupat, tetapi tidak dimiliki oleh layang-layang pada umumnya adalah …`,
+            visualType: `rhombusVsKite`,
+            visualData: { label: `Bandingkan panjang sisi belah ketupat dan layang-layang` },
+            options: [
+              `Memiliki 4 buah sisi`,
+              `Keempat sisinya sama panjang`,
+              `Memiliki dua buah diagonal`,
+              `Diagonalnya berpotongan tegak lurus`
+            ],
+            answer: 1,
+            explanation: `Pada belah ketupat semua (4) sisinya sama panjang, sedangkan layang-layang hanya memiliki 2 pasang sisi berdekatan yang sama panjang.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Komposisi Bangun Datar`,
+            prompt: `Kegiatan menggabungkan beberapa bangun datar sederhana menjadi satu bangun baru yang lebih besar disebut …`,
+            options: [
+              `Dekomposisi bangun datar`,
+              `Komposisi bangun datar`,
+              `Pengukuran sudut`,
+              `Pencerminan bangun`
+            ],
+            answer: 1,
+            explanation: `Komposisi berarti menyusun atau menggabungkan beberapa bangun datar menjadi bentuk bangun datar baru.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Jenis Segitiga`,
+            prompt: `Sebuah segitiga mempunyai tepat 2 sisi yang sama panjang dan 2 sudut yang sama besar. Segitiga itu disebut …`,
+            options: [`Segitiga sama sisi`, `Segitiga sama kaki`, `Segitiga sembarang`, `Segitiga tumpul`],
+            answer: 1,
+            explanation: `Segitiga sama kaki memiliki sepasang sisi (kaki) yang sama panjang dan dua sudut di kakinya juga sama besar.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Persamaan Persegi & Belah Ketupat`,
+            prompt: `Apa persamaan ciri yang dimiliki oleh persegi dan belah ketupat?`,
+            options: [
+              `Keempat sisinya sama panjang dan diagonalnya berpotongan tegak lurus`,
+              `Semua sudutnya harus selalu siku-siku`,
+              `Hanya memiliki satu pasang sisi sejajar`,
+              `Memiliki 3 buah titik sudut`
+            ],
+            answer: 0,
+            explanation: `Persegi dan belah ketupat sama-sama memiliki 4 sisi yang sama panjang serta dua diagonal yang berpotongan tegak lurus.`
+          },
+          {
+            diff: `Sulit`,
+            topic: `Dekomposisi Bangun Datar`,
+            prompt: `Perhatikan gambar trapesium siku-siku yang diuraikan menjadi 1 persegi dan 1 segitiga siku-siku. Kegiatan mengurai bangun seperti ini disebut …`,
+            visualType: `trapezoidDecomp`,
+            visualData: { label: `1 trapesium diurai menjadi persegi + segitiga` },
+            options: [
+              `Komposisi bangun datar`,
+              `Dekomposisi bangun datar`,
+              `Simetri putar`,
+              `Keliling gabungan`
+            ],
+            answer: 1,
+            explanation: `Dekomposisi berarti menguraikan atau memisahkan satu bangun datar menjadi beberapa bangun datar yang lebih sederhana.`
+          },
+          {
+            diff: `Sulit`,
+            topic: `Merangkai Keping Tangram`,
+            prompt: `Jika kamu mengambil 2 segitiga siku-siku sama kaki yang sama besar dari tangram lalu menempelkan sisi miringnya seperti gambar, bangun segiempat apa yang terbentuk?`,
+            visualType: `twoTrianglesSquare`,
+            visualData: { label: `2 segitiga siku-siku sama kaki digabung di sisi miring` },
+            options: [`Persegi`, `Segitiga sama sisi`, `Segilima`, `Trapesium`],
+            answer: 0,
+            explanation: `Dua segitiga siku-siku sama kaki yang digabung pada sisi miringnya akan membentuk bangun persegi dengan 4 sisi sama panjang dan 4 sudut siku-siku.`
+          }
+        ]
+      },
+      {
+        id: 6,
+        shortLabel: `Bab 6`,
+        title: `Piktogram dan Diagram Batang`,
+        desc: `Menyajikan dan menafsirkan diagram gambar serta batang`,
+        questions: [
+          {
+            diff: `Mudah`,
+            topic: `Mengenal Piktogram`,
+            prompt: `Diagram yang menyajikan data menggunakan gambar atau simbol untuk mewakili banyak benda sesungguhnya disebut …`,
+            options: [`Piktogram`, `Diagram batang`, `Diagram garis`, `Tabel nilai tempat`],
+            answer: 0,
+            explanation: `Piktogram atau diagram gambar menggunakan gambar/ikon benda untuk menampilkan jumlah data agar mudah dibaca.`
+          },
+          {
+            diff: `Mudah`,
+            topic: `Membaca Diagram Batang`,
+            prompt: `Amati diagram batang peserta lomba siswa kelas IV. Lomba apakah yang paling banyak diikuti siswa?`,
+            visualType: `barChartLomba`,
+            visualData: { label: `Data Banyak Siswa Kelas IV yang Mengikuti Lomba` },
+            options: [`IPA`, `Matematika`, `Bahasa Inggris`, `Puisi`],
+            answer: 1,
+            explanation: `Batang paling tinggi berada pada lomba Matematika dengan jumlah 12 siswa.`
+          },
+          {
+            diff: `Mudah`,
+            topic: `Membaca Nilai Batang`,
+            prompt: `Berdasarkan diagram batang lomba yang sama, lomba apakah yang diikuti tepat oleh 3 siswa kelas IV?`,
+            visualType: `barChartLomba`,
+            visualData: { label: `Perhatikan tinggi batang di antara angka 2 dan 4` },
+            options: [`IPA`, `Bahasa Inggris`, `Puisi`, `Pengetahuan Umum`],
+            answer: 2,
+            explanation: `Tinggi batang lomba Puisi berada tepat di tengah antara 2 dan 4, yaitu 3 siswa.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Menjumlahkan Data Batang`,
+            prompt: `Berapa banyak seluruh siswa yang mengikuti lomba IPA dan Pengetahuan Umum pada diagram batang tersebut?`,
+            visualType: `barChartLomba`,
+            visualData: { label: `Gabungkan banyak siswa IPA dan Pengetahuan Umum` },
+            options: [`10 siswa`, `11 siswa`, `12 siswa`, `14 siswa`],
+            answer: 2,
+            explanation: `Peserta lomba IPA ada 8 siswa dan Pengetahuan Umum ada 4 siswa. Jumlah keduanya adalah 8 + 4 = 12 siswa.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Diagram Batang Mendatar`,
+            prompt: `Pada diagram batang bentuk mendatar untuk data benda di atas meja guru, panjang persegi panjang ke arah kanan menunjukkan …`,
+            visualType: `horizontalBarMeja`,
+            visualData: { label: `Diagram batang bentuk mendatar: Benda di Meja Guru` },
+            options: [
+              `Nama benda di meja`,
+              `Banyaknya setiap benda`,
+              `Urutan abjad nama benda`,
+              `Harga benda di toko`
+            ],
+            answer: 1,
+            explanation: `Pada diagram batang mendatar, panjang/lebar batang ke kanan sejajar dengan sumbu mendatar untuk menunjukkan banyaknya data.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Membaca Piktogram`,
+            prompt: `Amati piktogram transportasi siswa ke sekolah. Jika 1 ikon mewakili 2 siswa, berapa banyak siswa yang naik sepeda?`,
+            visualType: `pictogramTransport`,
+            visualData: { label: `Keterangan: 1 gambar = 2 siswa` },
+            options: [`3 siswa`, `5 siswa`, `6 siswa`, `8 siswa`],
+            answer: 2,
+            explanation: `Pada baris Sepeda terdapat 3 ikon. Karena 1 ikon = 2 siswa, maka 3 × 2 = 6 siswa.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Selisih Data Piktogram`,
+            prompt: `Dari piktogram transportasi yang sama (1 ikon = 2 siswa), berapa selisih siswa yang diantar orang tua dengan yang naik angkutan umum?`,
+            visualType: `pictogramTransport`,
+            visualData: { label: `Diantar = 5 ikon, Angkutan = 2 ikon` },
+            options: [`3 siswa`, `4 siswa`, `6 siswa`, `8 siswa`],
+            answer: 2,
+            explanation: `Diantar orang tua = 5 × 2 = 10 siswa. Angkutan umum = 2 × 2 = 4 siswa. Selisihnya adalah 10 − 4 = 6 siswa.`
+          },
+          {
+            diff: `Sedang`,
+            topic: `Membandingkan Frekuensi`,
+            prompt: `Berdasarkan diagram batang benda di atas meja guru, dua benda yang jumlahnya sama banyak adalah …`,
+            visualType: `horizontalBarMeja`,
+            visualData: { label: `Cari dua batang yang panjangnya sama` },
+            options: [
+              `Buku dan Spidol`,
+              `Pulpen dan Spidol`,
+              `Taplak meja dan Penghapus`,
+              `Buku dan Pulpen`
+            ],
+            answer: 2,
+            explanation: `Taplak meja berjumlah 1 dan Penghapus juga berjumlah 1, sehingga panjang batangnya sama.`
+          },
+          {
+            diff: `Sulit`,
+            topic: `Analisis Total & Selisih`,
+            prompt: `Amati diagram batang peminjaman buku selama 5 hari. Berapakah total seluruh buku yang dipinjam dan selisih hari paling ramai dengan hari paling sepi?`,
+            visualType: `barChartLibrary`,
+            visualData: { label: `Peminjaman Buku Perpustakaan Senin–Jumat` },
+            options: [
+              `Total 58 buku, selisih 6 buku`,
+              `Total 60 buku, selisih 6 buku`,
+              `Total 60 buku, selisih 8 buku`,
+              `Total 56 buku, selisih 8 buku`
+            ],
+            answer: 2,
+            explanation: `Total buku = 10 + 14 + 8 + 12 + 16 = 60 buku. Hari paling ramai Jumat (16) dan paling sepi Rabu (8), selisihnya 16 − 8 = 8 buku.`
+          },
+          {
+            diff: `Sulit`,
+            topic: `Piktogram Setengah Gambar`,
+            prompt: `Dalam piktogram buah favorit, baris apel memiliki 4 gambar apel utuh dan 1 gambar setengah apel. Jika 1 apel utuh mewakili 4 siswa, berapa banyak penyuka apel seluruhnya?`,
+            visualType: `pictogramHalfApple`,
+            visualData: { label: `1 apel utuh = 4 siswa, setengah apel = 2 siswa` },
+            options: [`16 siswa`, `17 siswa`, `18 siswa`, `20 siswa`],
+            answer: 2,
+            explanation: `Empat apel utuh = 4 × 4 = 16 siswa. Satu gambar setengah apel bernilai setengah dari 4, yaitu 2 siswa. Total = 16 + 2 = 18 siswa.`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (with window.notebookAppApi persistence)
+    // =========================================================================
+    const LETTERS = [`A`, `B`, `C`, `D`];
+
+    function createEmptyChapterState() {
+      return {
+        currentIdx: 0,
+        answers: Array(10).fill(null),
+        completed: false,
+        showReview: false
+      };
+    }
+
+    let appState = {
+      activeChapterId: 1,
+      chapters: {
+        1: createEmptyChapterState(),
+        2: createEmptyChapterState(),
+        3: createEmptyChapterState(),
+        4: createEmptyChapterState(),
+        5: createEmptyChapterState(),
+        6: createEmptyChapterState()
+      }
+    };
+
+    function sanitizeLoadedState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (typeof saved.activeChapterId === `number` && saved.activeChapterId >= 1 && saved.activeChapterId <= 6) {
+        appState.activeChapterId = saved.activeChapterId;
+      }
+      if (saved.chapters && typeof saved.chapters === `object`) {
+        for (let id = 1; id <= 6; id++) {
+          const ch = saved.chapters[id];
+          if (ch && typeof ch === `object`) {
+            const safeAnswers = Array.isArray(ch.answers) && ch.answers.length === 10
+              ? ch.answers.map(v => (typeof v === `number` && v >= 0 && v <= 3 ? v : null))
+              : Array(10).fill(null);
+            appState.chapters[id] = {
+              currentIdx: typeof ch.currentIdx === `number` && ch.currentIdx >= 0 && ch.currentIdx < 10 ? ch.currentIdx : 0,
+              answers: safeAnswers,
+              completed: Boolean(ch.completed),
+              showReview: Boolean(ch.showReview)
+            };
+          }
+        }
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silent fail if outside host
+      }
+    }
+
+    // =========================================================================
+    // SCORE & METRICS COMPUTATION
+    // =========================================================================
+    function computeChapterMetrics(chapterId) {
+      const chDef = CHAPTERS.find(c => c.id === chapterId);
+      const chState = appState.chapters[chapterId];
+      let answeredCount = 0;
+      let correctCount = 0;
+      let streak = 0;
+      let maxStreak = 0;
+      const byDiff = {
+        Mudah: { total: 0, correct: 0 },
+        Sedang: { total: 0, correct: 0 },
+        Sulit: { total: 0, correct: 0 }
+      };
+
+      chDef.questions.forEach((q, idx) => {
+        byDiff[q.diff].total += 1;
+        const chosen = chState.answers[idx];
+        if (chosen !== null) {
+          answeredCount += 1;
+          if (chosen === q.answer) {
+            correctCount += 1;
+            byDiff[q.diff].correct += 1;
+            streak += 1;
+            if (streak > maxStreak) maxStreak = streak;
+          } else {
+            streak = 0;
+          }
+        } else {
+          streak = 0;
+        }
+      });
+
+      const score = correctCount * 10;
+      let stars = 0;
+      if (chState.completed || answeredCount === 10) {
+        if (score >= 80) stars = 3;
+        else if (score >= 60) stars = 2;
+        else if (score >= 20) stars = 1;
+      }
+
+      return { answeredCount, correctCount, score, currentStreak: streak, maxStreak, stars, byDiff };
+    }
+
+    // =========================================================================
+    // INLINE SVG MATH VISUAL RENDERERS
+    // =========================================================================
+    function renderVisualSVG(q) {
+      if (!q.visualType) return ``;
+      const d = q.visualData || {};
+      let svg = ``;
+
+      if (q.visualType === `placeValue`) {
+        const hl = d.highlight || ``;
+        svg = `<svg viewBox="0 0 360 118" aria-hidden="true">
+          <rect x="4" y="4" width="352" height="110" rx="16" class="svg-paper"/>
+          <g font-family="DM Sans, sans-serif" text-anchor="middle">
+            <rect x="14" y="14" width="78" height="32" rx="10" class="svg-primary"/>
+            <text x="53" y="35" font-size="13" font-weight="700" fill="var(--on-primary)">Ribuan</text>
+            <rect x="98" y="14" width="78" height="32" rx="10" class="${hl === `hundreds` ? `svg-primary` : `svg-secondary`}"/>
+            <text x="137" y="35" font-size="13" font-weight="700" fill="var(--on-primary)">Ratusan</text>
+            <rect x="182" y="14" width="78" height="32" rx="10" class="svg-tertiary"/>
+            <text x="221" y="35" font-size="13" font-weight="700" fill="var(--on-primary)">Puluhan</text>
+            <rect x="266" y="14" width="80" height="32" rx="10" class="svg-tangerine"/>
+            <text x="306" y="35" font-size="13" font-weight="700" fill="var(--on-primary)">Satuan</text>
+
+            <rect x="14" y="54" width="78" height="48" rx="12" class="svg-well"/>
+            <text x="53" y="87" font-size="24" font-weight="900" class="svg-ink">${d.thousands}</text>
+            <rect x="98" y="54" width="78" height="48" rx="12" fill="${hl === `hundreds` ? `var(--primary-soft)` : `var(--surface-container-high)`}" stroke="${hl === `hundreds` ? `var(--primary)` : `none`}" stroke-width="3"/>
+            <text x="137" y="87" font-size="24" font-weight="900" fill="${hl === `hundreds` ? `var(--primary)` : `var(--on-surface)`}">${d.hundreds}</text>
+            <rect x="182" y="54" width="78" height="48" rx="12" class="svg-well"/>
+            <text x="221" y="87" font-size="24" font-weight="900" class="svg-ink">${d.tens}</text>
+            <rect x="266" y="54" width="80" height="48" rx="12" class="svg-well"/>
+            <text x="306" y="87" font-size="24" font-weight="900" class="svg-ink">${d.ones}</text>
+          </g>
+        </svg>`;
+      } else if (q.visualType === `fractionCircle`) {
+        const parts = d.parts || 4;
+        const shaded = d.shaded || 1;
+        const cx = 110, cy = 75, r = 58;
+        let slices = ``;
+        for (let i = 0; i < parts; i++) {
+          const a1 = (i * 2 * Math.PI) / parts - Math.PI / 2;
+          const a2 = ((i + 1) * 2 * Math.PI) / parts - Math.PI / 2;
+          const x1 = cx + r * Math.cos(a1);
+          const y1 = cy + r * Math.sin(a1);
+          const x2 = cx + r * Math.cos(a2);
+          const y2 = cy + r * Math.sin(a2);
+          const largeArc = (a2 - a1) > Math.PI ? 1 : 0;
+          let fillClass = `svg-paper`;
+          if (parts === 8 && i < 3) fillClass = `svg-primary`;
+          else if (parts === 8 && i >= 3 && i < 5) fillClass = `svg-tertiary`;
+          else if (i < shaded) fillClass = `svg-primary`;
+          slices += `<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" class="${fillClass} svg-stroke-ink"/>`;
+        }
+        const legend = parts === 8
+          ? `<rect x="190" y="45" width="16" height="16" rx="4" class="svg-primary"/><text x="214" y="58" font-size="13" font-weight="700" class="svg-ink">Edo (3)</text>
+             <rect x="190" y="75" width="16" height="16" rx="4" class="svg-tertiary"/><text x="214" y="88" font-size="13" font-weight="700" class="svg-ink">Lani (2)</text>
+             <rect x="190" y="105" width="16" height="16" rx="4" class="svg-paper svg-stroke-ink"/><text x="214" y="118" font-size="13" font-weight="700" class="svg-ink">Sisa (?)</text>`
+          : ``;
+        const vbW = parts === 8 ? 300 : 220;
+        const shiftedSlices = parts === 8 ? slices : slices;
+        svg = `<svg viewBox="0 0 ${vbW} 150" aria-hidden="true">${shiftedSlices}${legend}</svg>`;
+      } else if (q.visualType === `fractionBar`) {
+        const parts = d.parts || 6;
+        const shaded = d.shaded || 4;
+        const w = 320 / parts;
+        let rects = ``;
+        for (let i = 0; i < parts; i++) {
+          rects += `<rect x="${20 + i * w}" y="30" width="${w}" height="52" class="${i < shaded ? `svg-secondary` : `svg-paper`} svg-stroke-ink"/>`;
+        }
+        svg = `<svg viewBox="0 0 360 110" aria-hidden="true">${rects}</svg>`;
+      } else if (q.visualType === `fractionCompare`) {
+        const drawStrip = (y, num, den, cls, lbl) => {
+          const totalW = 280;
+          const cellW = totalW / den;
+          let out = `<text x="20" y="${y - 8}" font-size="13" font-weight="700" class="svg-ink" font-family="DM Sans, sans-serif">${lbl}</text>`;
+          for (let i = 0; i < den; i++) {
+            out += `<rect x="${20 + i * cellW}" y="${y}" width="${cellW}" height="34" class="${i < num ? cls : `svg-paper`} svg-stroke-ink"/>`;
+          }
+          return out;
+        };
+        const lblA = d.labelA || `Pecahan ${d.aNum}/${d.aDen}`;
+        const lblB = d.labelB || `Pecahan ${d.bNum}/${d.bDen}`;
+        svg = `<svg viewBox="0 0 320 150" aria-hidden="true">
+          ${drawStrip(32, d.aNum, d.aDen, `svg-primary`, lblA)}
+          ${drawStrip(100, d.bNum, d.bDen, `svg-tertiary`, lblB)}
+        </svg>`;
+      } else if (q.visualType === `patternDots`) {
+        const counts = d.counts || [2, 4, 6];
+        const shape = d.shape || `circle`;
+        const colW = 340 / counts.length;
+        let groups = ``;
+        counts.forEach((cnt, idx) => {
+          const gx = 10 + idx * colW;
+          groups += `<rect x="${gx + 4}" y="12" width="${colW - 8}" height="128" rx="14" class="svg-paper"/>`;
+          groups += `<text x="${gx + colW / 2}" y="130" text-anchor="middle" font-size="11" font-weight="700" class="svg-muted" font-family="DM Sans, sans-serif">Ke-${idx + 1} (${cnt})</text>`;
+          const cols = cnt <= 4 ? 2 : cnt <= 9 ? 3 : 4;
+          const gap = cnt > 10 ? 15 : 22;
+          const startX = gx + colW / 2 - ((Math.min(cnt, cols) - 1) * gap) / 2;
+          for (let i = 0; i < cnt; i++) {
+            const r = Math.floor(i / cols);
+            const c = i % cols;
+            const px = startX + c * gap;
+            const py = 32 + r * gap;
+            if (shape === `square`) {
+              groups += `<rect x="${px - 7}" y="${py - 7}" width="14" height="14" rx="3" class="svg-secondary"/>`;
+            } else if (shape === `star`) {
+              groups += `<polygon points="${px},${py - 8} ${px + 2.5},${py - 2.5} ${px + 8},${py - 2.5} ${px + 3.5},${py + 1.5} ${px + 5},${py + 7.5} ${px},${py + 4} ${px - 5},${py + 7.5} ${px - 3.5},${py + 1.5} ${px - 8},${py - 2.5} ${px - 2.5},${py - 2.5}" class="svg-tangerine"/>`;
+            } else {
+              const radius = cnt > 10 ? 5.5 : 7.5;
+              groups += `<circle cx="${px}" cy="${py}" r="${radius}" class="svg-primary"/>`;
+            }
+          }
+        });
+        svg = `<svg viewBox="0 0 360 150" aria-hidden="true">${groups}</svg>`;
+      } else if (q.visualType === `areaGrid`) {
+        const cols = d.cols || 4, rows = d.rows || 3;
+        const size = 36;
+        const ox = (320 - cols * size) / 2, oy = 18;
+        let cells = ``;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            cells += `<rect x="${ox + c * size}" y="${oy + r * size}" width="${size}" height="${size}" class="svg-tertiary svg-stroke-ink"/>`;
+          }
+        }
+        svg = `<svg viewBox="0 0 320 148" aria-hidden="true">${cells}</svg>`;
+      } else if (q.visualType === `areaLShape`) {
+        const size = 32;
+        const ox = 80, oy = 16;
+        // 3 rows x 2 cols on left + 2 rows x 2 cols on bottom-right = 10 squares
+        const coords = [
+          [0, 0], [1, 0],
+          [0, 1], [1, 1], [2, 1], [3, 1],
+          [0, 2], [1, 2], [2, 2], [3, 2]
+        ];
+        let cells = ``;
+        coords.forEach(([c, r]) => {
+          cells += `<rect x="${ox + c * size}" y="${oy + r * size}" width="${size}" height="${size}" class="svg-primary svg-stroke-ink"/>`;
+        });
+        svg = `<svg viewBox="0 0 290 132" aria-hidden="true">${cells}</svg>`;
+      } else if (q.visualType === `areaHalfGrid`) {
+        const size = 38;
+        const ox = 64, oy = 18;
+        let shapes = ``;
+        // 4 full squares (2x2 in center) + 4 half triangles on sides
+        for (let r = 0; r < 2; r++) {
+          for (let c = 1; c < 3; c++) {
+            shapes += `<rect x="${ox + c * size}" y="${oy + r * size}" width="${size}" height="${size}" class="svg-secondary svg-stroke-ink"/>`;
+          }
+        }
+        // 2 left triangles + 2 right triangles
+        shapes += `<polygon points="${ox + size},${oy} ${ox},${oy + size} ${ox + size},${oy + size}" class="svg-tertiary svg-stroke-ink"/>`;
+        shapes += `<polygon points="${ox + size},${oy + size} ${ox},${oy + size} ${ox + size},${oy + 2 * size}" class="svg-tertiary svg-stroke-ink"/>`;
+        shapes += `<polygon points="${ox + 3 * size},${oy} ${ox + 4 * size},${oy + size} ${ox + 3 * size},${oy + size}" class="svg-tertiary svg-stroke-ink"/>`;
+        shapes += `<polygon points="${ox + 3 * size},${oy + size} ${ox + 4 * size},${oy + size} ${ox + 3 * size},${oy + 2 * size}" class="svg-tertiary svg-stroke-ink"/>`;
+        svg = `<svg viewBox="0 0 280 116" aria-hidden="true">${shapes}</svg>`;
+      } else if (q.visualType === `cubeStack`) {
+        // Draw 3x2x2 isometric-style unit cubes cleanly back-to-front, bottom-to-top
+        const drawCube = (x, y) => {
+          const w = 26, h = 13, z = 26;
+          return `<g>
+            <polygon points="${x},${y} ${x + w},${y - h} ${x + 2 * w},${y} ${x + w},${y + h}" class="svg-tertiary svg-stroke-ink"/>
+            <polygon points="${x},${y} ${x + w},${y + h} ${x + w},${y + h + z} ${x},${y + z}" class="svg-secondary svg-stroke-ink"/>
+            <polygon points="${x + w},${y + h} ${x + 2 * w},${y} ${x + 2 * w},${y + z} ${x + w},${y + h + z}" class="svg-primary svg-stroke-ink"/>
+          </g>`;
+        };
+        let cubes = ``;
+        // depth back (d=0) then front (d=1), height bottom (k=0) then top (k=1)
+        for (let k = 0; k < 2; k++) {
+          for (let dp = 0; dp < 2; dp++) {
+            for (let col = 0; col < 3; col++) {
+              const cx = 62 + col * 26 + dp * 26;
+              const cy = 94 - k * 26 + dp * 13 - col * 13;
+              cubes += drawCube(cx, cy);
+            }
+          }
+        }
+        svg = `<svg viewBox="0 0 280 165" aria-hidden="true">${cubes}</svg>`;
+      } else if (q.visualType === `shapeRect`) {
+        svg = `<svg viewBox="0 0 280 130" aria-hidden="true">
+          <rect x="45" y="25" width="190" height="80" rx="4" class="svg-tertiary svg-stroke-ink"/>
+          <polyline points="45,41 61,41 61,25" fill="none" class="svg-stroke-ink"/>
+          <polyline points="219,25 219,41 235,41" fill="none" class="svg-stroke-ink"/>
+          <polyline points="45,89 61,89 61,105" fill="none" class="svg-stroke-ink"/>
+          <polyline points="219,105 219,89 235,89" fill="none" class="svg-stroke-ink"/>
+        </svg>`;
+      } else if (q.visualType === `tangram`) {
+        svg = `<svg viewBox="0 0 200 160" aria-hidden="true">
+          <g transform="translate(30, 10)">
+            <polygon points="0,0 140,0 70,70" class="svg-primary svg-stroke-ink"/>
+            <polygon points="0,0 70,70 0,140" class="svg-tertiary svg-stroke-ink"/>
+            <polygon points="140,0 140,70 105,35" class="svg-secondary svg-stroke-ink"/>
+            <polygon points="70,70 105,35 140,70 105,105" class="svg-tangerine svg-stroke-ink"/>
+            <polygon points="70,70 105,105 35,105" class="svg-positive svg-stroke-ink"/>
+            <polygon points="0,140 35,105 105,105 70,140" class="svg-primary svg-stroke-ink"/>
+            <polygon points="140,70 140,140 70,140" class="svg-tertiary svg-stroke-ink"/>
+          </g>
+        </svg>`;
+      } else if (q.visualType === `rhombusVsKite`) {
+        svg = `<svg viewBox="0 0 320 140" aria-hidden="true">
+          <polygon points="85,18 135,68 85,118 35,68" class="svg-primary svg-stroke-ink"/>
+          <text x="85" y="135" text-anchor="middle" font-size="12" font-weight="700" class="svg-ink" font-family="DM Sans, sans-serif">Belah Ketupat</text>
+          <polygon points="230,14 275,52 230,118 185,52" class="svg-tertiary svg-stroke-ink"/>
+          <text x="230" y="135" text-anchor="middle" font-size="12" font-weight="700" class="svg-ink" font-family="DM Sans, sans-serif">Layang-Layang</text>
+        </svg>`;
+      } else if (q.visualType === `trapezoidDecomp`) {
+        svg = `<svg viewBox="0 0 280 130" aria-hidden="true">
+          <rect x="65" y="25" width="80" height="80" class="svg-secondary svg-stroke-ink"/>
+          <polygon points="145,25 215,105 145,105" class="svg-tangerine svg-stroke-ink"/>
+          <line x1="145" y1="25" x2="145" y2="105" stroke="var(--on-primary)" stroke-width="2.5" stroke-dasharray="5 4"/>
+        </svg>`;
+      } else if (q.visualType === `twoTrianglesSquare`) {
+        svg = `<svg viewBox="0 0 260 130" aria-hidden="true">
+          <polygon points="80,20 170,20 80,110" class="svg-primary svg-stroke-ink"/>
+          <polygon points="170,20 170,110 80,110" class="svg-tertiary svg-stroke-ink"/>
+        </svg>`;
+      } else if (q.visualType === `barChartLomba`) {
+        const items = [
+          { name: `Matematika`, val: 12, cls: `svg-primary` },
+          { name: `IPA`, val: 8, cls: `svg-secondary` },
+          { name: `B. Inggris`, val: 6, cls: `svg-tertiary` },
+          { name: `Puisi`, val: 3, cls: `svg-tangerine` },
+          { name: `P. Umum`, val: 4, cls: `svg-positive` }
+        ];
+        const maxVal = 14;
+        const chartH = 110, baseY = 132, x0 = 42, barW = 36, gap = 22;
+        let grid = ``;
+        for (let v = 0; v <= maxVal; v += 2) {
+          const y = baseY - (v / maxVal) * chartH;
+          grid += `<line x1="${x0}" y1="${y}" x2="345" y2="${y}" class="svg-grid-line"/>`;
+          grid += `<text x="${x0 - 8}" y="${y + 4}" text-anchor="end" font-size="10" font-weight="600" class="svg-muted" font-family="DM Sans, sans-serif">${v}</text>`;
+        }
+        let bars = ``;
+        items.forEach((it, idx) => {
+          const h = (it.val / maxVal) * chartH;
+          const x = x0 + 14 + idx * (barW + gap);
+          const y = baseY - h;
+          bars += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="8" class="${it.cls}"/>`;
+          bars += `<text x="${x + barW / 2}" y="${baseY + 16}" text-anchor="middle" font-size="10" font-weight="700" class="svg-ink" font-family="DM Sans, sans-serif">${it.name}</text>`;
+        });
+        svg = `<svg viewBox="0 0 360 162" aria-hidden="true">${grid}${bars}</svg>`;
+      } else if (q.visualType === `horizontalBarMeja`) {
+        const items = [
+          { name: `Buku`, val: 4, cls: `svg-primary` },
+          { name: `Taplak`, val: 1, cls: `svg-secondary` },
+          { name: `Spidol`, val: 3, cls: `svg-tertiary` },
+          { name: `Penghapus`, val: 1, cls: `svg-tangerine` },
+          { name: `Pulpen`, val: 2, cls: `svg-positive` }
+        ];
+        const x0 = 82, maxW = 220, maxVal = 5;
+        let grid = ``;
+        for (let v = 0; v <= maxVal; v++) {
+          const x = x0 + (v / maxVal) * maxW;
+          grid += `<line x1="${x}" y1="12" x2="${x}" y2="146" class="svg-grid-line"/>`;
+          grid += `<text x="${x}" y="160" text-anchor="middle" font-size="10" font-weight="600" class="svg-muted" font-family="DM Sans, sans-serif">${v}</text>`;
+        }
+        let bars = ``;
+        items.forEach((it, idx) => {
+          const y = 18 + idx * 26;
+          const w = (it.val / maxVal) * maxW;
+          bars += `<text x="${x0 - 8}" y="${y + 13}" text-anchor="end" font-size="11" font-weight="700" class="svg-ink" font-family="DM Sans, sans-serif">${it.name}</text>`;
+          bars += `<rect x="${x0}" y="${y}" width="${w}" height="18" rx="9" class="${it.cls}"/>`;
+        });
+        svg = `<svg viewBox="0 0 330 170" aria-hidden="true">${grid}${bars}</svg>`;
+      } else if (q.visualType === `pictogramTransport`) {
+        const rows = [
+          { name: `Jalan Kaki`, count: 4, cls: `svg-primary` },
+          { name: `Sepeda`, count: 3, cls: `svg-tertiary` },
+          { name: `Diantar`, count: 5, cls: `svg-secondary` },
+          { name: `Angkutan`, count: 2, cls: `svg-tangerine` }
+        ];
+        let content = ``;
+        rows.forEach((r, idx) => {
+          const y = 24 + idx * 32;
+          content += `<text x="12" y="${y + 6}" font-size="12" font-weight="700" class="svg-ink" font-family="DM Sans, sans-serif">${r.name}</text>`;
+          for (let i = 0; i < r.count; i++) {
+            const cx = 115 + i * 32;
+            content += `<circle cx="${cx}" cy="${y - 4}" r="5" class="${r.cls}"/>`;
+            content += `<path d="M ${cx - 8} ${y + 10} C ${cx - 8} ${y + 2}, ${cx + 8} ${y + 2}, ${cx + 8} ${y + 10} Z" class="${r.cls}"/>`;
+          }
+        });
+        svg = `<svg viewBox="0 0 300 150" aria-hidden="true">${content}</svg>`;
+      } else if (q.visualType === `barChartLibrary`) {
+        const items = [
+          { name: `Senin`, val: 10, cls: `svg-secondary` },
+          { name: `Selasa`, val: 14, cls: `svg-tertiary` },
+          { name: `Rabu`, val: 8, cls: `svg-tangerine` },
+          { name: `Kamis`, val: 12, cls: `svg-positive` },
+          { name: `Jumat`, val: 16, cls: `svg-primary` }
+        ];
+        const maxVal = 16, chartH = 110, baseY = 132, x0 = 40, barW = 36, gap = 22;
+        let grid = ``;
+        for (let v = 0; v <= maxVal; v += 4) {
+          const y = baseY - (v / maxVal) * chartH;
+          grid += `<line x1="${x0}" y1="${y}" x2="345" y2="${y}" class="svg-grid-line"/>`;
+          grid += `<text x="${x0 - 8}" y="${y + 4}" text-anchor="end" font-size="10" font-weight="600" class="svg-muted" font-family="DM Sans, sans-serif">${v}</text>`;
+        }
+        let bars = ``;
+        items.forEach((it, idx) => {
+          const h = (it.val / maxVal) * chartH;
+          const x = x0 + 14 + idx * (barW + gap);
+          const y = baseY - h;
+          bars += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="8" class="${it.cls}"/>`;
+          bars += `<text x="${x + barW / 2}" y="${baseY + 16}" text-anchor="middle" font-size="11" font-weight="700" class="svg-ink" font-family="DM Sans, sans-serif">${it.name}</text>`;
+        });
+        svg = `<svg viewBox="0 0 360 162" aria-hidden="true">${grid}${bars}</svg>`;
+      } else if (q.visualType === `pictogramHalfApple`) {
+        let icons = `<text x="16" y="54" font-size="13" font-weight="700" class="svg-ink" font-family="DM Sans, sans-serif">Apel</text>`;
+        for (let i = 0; i < 4; i++) {
+          const cx = 86 + i * 44;
+          icons += `<circle cx="${cx}" cy="50" r="14" class="svg-primary"/>`;
+          icons += `<rect x="${cx - 1.5}" y="30" width="3" height="8" rx="1.5" class="svg-positive"/>`;
+        }
+        // Half apple
+        const hx = 86 + 4 * 44;
+        icons += `<path d="M ${hx} 36 A 14 14 0 0 0 ${hx} 64 Z" class="svg-primary"/>`;
+        icons += `<rect x="${hx - 2}" y="30" width="2.5" height="8" rx="1" class="svg-positive"/>`;
+        svg = `<svg viewBox="0 0 310 92" aria-hidden="true">${icons}</svg>`;
+      }
+
+      return `<div class="visual-well">${svg}<p class="visual-caption">${d.label || ``}</p></div>`;
+    }
+
+    function renderStarRow(litCount, size) {
+      let html = ``;
+      for (let i = 1; i <= 3; i++) {
+        const cls = i <= litCount ? `star-lit` : ``;
+        html += `<svg width="${size}" height="${size}" viewBox="0 0 24 24" class="${cls}" aria-hidden="true">
+          <polygon points="12,2 15.1,8.3 22,9.3 17,14.2 18.2,21 12,17.8 5.8,21 7,14.2 2,9.3 8.9,8.3" fill="currentColor"/>
+        </svg>`;
+      }
+      return html;
+    }
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+    function renderSummaryHeader() {
+      let doneCount = 0;
+      let totalStars = 0;
+      let totalScoreSum = 0;
+
+      for (let id = 1; id <= 6; id++) {
+        const m = computeChapterMetrics(id);
+        if (appState.chapters[id].completed || m.answeredCount === 10) {
+          doneCount += 1;
+          totalStars += m.stars;
+          totalScoreSum += m.score;
+        }
+      }
+
+      const avg = doneCount > 0 ? Math.round(totalScoreSum / doneCount) : 0;
+
+      const elDone = document.getElementById(`stat-chapters-done`);
+      const elStars = document.getElementById(`stat-stars-total`);
+      const elAvg = document.getElementById(`stat-avg-score`);
+
+      if (elDone) elDone.textContent = `${doneCount}/6`;
+      if (elStars) elStars.textContent = `${totalStars}/18`;
+      if (elAvg) elAvg.textContent = `${avg}`;
+    }
+
+    function renderChapterNav() {
+      const nav = document.getElementById(`chapter-nav`);
+      if (!nav) return;
+
+      nav.innerHTML = CHAPTERS.map(ch => {
+        const chState = appState.chapters[ch.id];
+        const m = computeChapterMetrics(ch.id);
+        const isActive = appState.activeChapterId === ch.id;
+        let statusText = `Belum dimulai`;
+        let statusCls = ``;
+        if (chState.completed || m.answeredCount === 10) {
+          statusText = `Skor ${m.score}`;
+          statusCls = `done`;
+        } else if (m.answeredCount > 0) {
+          statusText = `${m.answeredCount}/10 soal`;
+          statusCls = `progress`;
+        }
+        const pct = Math.round((m.answeredCount / 10) * 100);
+
+        return `<button type="button" class="chapter-card ${isActive ? `is-active` : ``}" onclick="selectChapter(${ch.id})">
+          <div class="chapter-card-top">
+            <span class="chapter-pill">${ch.shortLabel}</span>
+            <span class="chapter-status-pill ${statusCls}">${statusText}</span>
+          </div>
+          <h3 class="chapter-name">${ch.title}</h3>
+          <div class="chapter-meta">
+            <div class="mini-track" aria-hidden="true">
+              <div class="mini-fill" style="width: ${pct}%;"></div>
+            </div>
+            <span class="stars-inline" aria-label="${m.stars} dari 3 bintang">${renderStarRow(m.stars, 16)}</span>
+          </div>
+        </button>`;
+      }).join(``);
+    }
+
+    function renderQuizStage() {
+      const chDef = CHAPTERS.find(c => c.id === appState.activeChapterId);
+      const chState = appState.chapters[appState.activeChapterId];
+      const m = computeChapterMetrics(appState.activeChapterId);
+      if (!chDef || !chState) return;
+
+      const elKicker = document.getElementById(`stage-kicker`);
+      const elTitle = document.getElementById(`stage-title`);
+      const elHudCount = document.getElementById(`hud-progress-count`);
+      const elHudScore = document.getElementById(`hud-score`);
+      const elHudStreak = document.getElementById(`hud-streak`);
+      const elProgRight = document.getElementById(`progress-label-right`);
+      const elProgBar = document.getElementById(`quiz-progressbar`);
+      const elProgFill = document.getElementById(`quiz-progress-fill`);
+      const elBody = document.getElementById(`quiz-body`);
+      const elDotsBar = document.getElementById(`question-dots-bar`);
+      const elDots = document.getElementById(`question-dots`);
+
+      if (elKicker) elKicker.textContent = `${chDef.shortLabel} · ${chDef.desc}`;
+      if (elTitle) elTitle.textContent = chDef.title;
+      if (elHudScore) elHudScore.textContent = `Skor: ${m.score}`;
+      if (elHudStreak) elHudStreak.textContent = `Beruntun: ${m.currentStreak}`;
+
+      const pct = Math.round((m.answeredCount / 10) * 100);
+      if (elProgRight) elProgRight.textContent = `${pct}% Terjawab`;
+      if (elProgBar) elProgBar.setAttribute(`aria-valuenow`, String(pct));
+      if (elProgFill) elProgFill.style.width = `${Math.max(8, pct)}%`;
+
+      // Show Results Screen if completed
+      if (chState.completed) {
+        if (elHudCount) elHudCount.textContent = `Selesai 10 / 10`;
+        if (elDotsBar) elDotsBar.style.display = `none`;
+        if (elBody) elBody.innerHTML = renderResultsView(chDef, chState, m);
+        animateScoreCounter(m.score);
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+
+      // Active Question Screen
+      if (elDotsBar) elDotsBar.style.display = `flex`;
+      const qIdx = chState.currentIdx;
+      const q = chDef.questions[qIdx];
+      const chosen = chState.answers[qIdx];
+      const isAnswered = chosen !== null;
+      const isCorrect = chosen === q.answer;
+
+      if (elHudCount) elHudCount.textContent = `Soal ${qIdx + 1} / 10`;
+
+      const diffClass = q.diff === `Mudah` ? `diff-mudah` : q.diff === `Sedang` ? `diff-sedang` : `diff-sulit`;
+      const visualHTML = renderVisualSVG(q);
+      const hasVisualClass = visualHTML ? `has-visual` : ``;
+
+      const optionsHTML = q.options.map((opt, idx) => {
+        let stateCls = ``;
+        if (isAnswered) {
+          if (idx === q.answer) stateCls = `is-correct`;
+          else if (idx === chosen) stateCls = `is-wrong`;
+          else stateCls = `is-dimmed`;
+        }
+        return `<button type="button" class="option-btn ${stateCls}" ${isAnswered ? `disabled` : ``} onclick="selectOption(${idx})">
+          <span class="option-letter">${LETTERS[idx]}</span>
+          <span>${opt}</span>
+        </button>`;
+      }).join(``);
+
+      let feedbackHTML = ``;
+      if (isAnswered) {
+        const nextBtnLabel = qIdx === 9
+          ? `Lihat Hasil Kuis`
+          : `Soal Berikutnya`;
+        const nextAction = qIdx === 9 ? `finishChapter()` : `goToQuestion(${qIdx + 1})`;
+        feedbackHTML = `<div class="feedback-panel ${isCorrect ? `correct` : `wrong`}">
+          <div class="feedback-head">
+            <h3 class="feedback-title">
+              <i data-lucide="${isCorrect ? `check-circle-2` : `lightbulb`}" aria-hidden="true"></i>
+              ${isCorrect ? `Hebat! Jawabanmu Benar (+10 poin)` : `Belum Tepat, Ayo Belajar Bersama!`}
+            </h3>
+            <span class="topic-tag">Jawaban Benar: ${LETTERS[q.answer]}</span>
+          </div>
+          <p class="feedback-body"><strong>Penjelasan Ramah Anak:</strong> ${q.explanation}</p>
+          <div class="feedback-footer">
+            <span>${qIdx < 9 ? `Siap lanjut ke soal nomor ${qIdx + 2}?` : `Semua 10 soal sudah terjawab!`}</span>
+            <button type="button" class="btn btn-primary" onclick="${nextAction}">
+              ${nextBtnLabel}
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>`;
+      }
+
+      if (elBody) {
+        elBody.innerHTML = `<div class="question-layout">
+          <div class="question-meta-row">
+            <span class="diff-badge ${diffClass}">Tingkat: ${q.diff}</span>
+            <span class="topic-tag">${q.topic}</span>
+          </div>
+
+          <div class="question-main-grid ${hasVisualClass}">
+            ${visualHTML}
+            <div class="question-prompt-box">
+              <p class="question-text">${qIdx + 1}. ${q.prompt}</p>
+              <div class="options-grid" role="group" aria-label="Pilihan Jawaban">${optionsHTML}</div>
+            </div>
+          </div>
+
+          ${feedbackHTML}
+        </div>`;
+      }
+
+      // Render Question Step Dots
+      if (elDots) {
+        elDots.innerHTML = chDef.questions.map((item, idx) => {
+          const ans = chState.answers[idx];
+          let cls = ``;
+          if (idx === qIdx) cls = `active`;
+          else if (ans !== null) cls = ans === item.answer ? `correct` : `wrong`;
+          return `<button type="button" class="q-dot ${cls}" aria-label="Buka soal ${idx + 1}" onclick="goToQuestion(${idx})">${idx + 1}</button>`;
+        }).join(``);
+      }
+
+      // Reset arm state on chapter restart button
+      const restartBtn = document.getElementById(`btn-restart-chapter`);
+      if (restartBtn) {
+        restartBtn.dataset.armed = `false`;
+        restartBtn.textContent = `Ulangi Bab Ini`;
+        restartBtn.classList.remove(`armed`);
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderResultsView(chDef, chState, m) {
+      let rank = `Terus Berlatih, Kamu Pasti Bisa!`;
+      let msg = `Jangan menyerah! Baca kembali penjelasan tiap soal untuk memahami langkahnya dengan lebih mudah.`;
+      if (m.score >= 90) {
+        rank = `Juara Matematika Kelas 4!`;
+        msg = `Luar biasa! Kamu menguasai materi ${chDef.title} dengan sangat mantap dan teliti.`;
+      } else if (m.score >= 70) {
+        rank = `Bintang Hebat!`;
+        msg = `Bagus sekali! Sebagian besar soal ${chDef.title} berhasil kamu jawab dengan tepat.`;
+      } else if (m.score >= 50) {
+        rank = `Semangat Belajar!`;
+        msg = `Langkah yang bagus! Coba lihat kembali soal yang belum tepat supaya skormu makin tinggi.`;
+      }
+
+      const nextChapterBtn = chDef.id < 6
+        ? `<button type="button" class="btn btn-primary" onclick="selectChapter(${chDef.id + 1})">
+            Lanjut ke Bab ${chDef.id + 1}
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>`
+        : `<button type="button" class="btn btn-primary" onclick="selectChapter(1)">
+            Kembali ke Bab 1
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          </button>`;
+
+      const confettiDots = m.score >= 60 ? `
+        <div class="confetti-burst" aria-hidden="true">
+          <span class="confetti-dot" style="left: 12%; top: 70%; background: var(--primary); animation-delay: 40ms;"></span>
+          <span class="confetti-dot" style="left: 24%; top: 80%; background: var(--tertiary); animation-delay: 140ms;"></span>
+          <span class="confetti-dot" style="left: 38%; top: 75%; background: var(--secondary); animation-delay: 90ms;"></span>
+          <span class="confetti-dot" style="left: 56%; top: 78%; background: var(--data-4); animation-delay: 180ms;"></span>
+          <span class="confetti-dot" style="left: 72%; top: 72%; background: var(--primary); animation-delay: 110ms;"></span>
+          <span class="confetti-dot" style="left: 86%; top: 76%; background: var(--tertiary); animation-delay: 220ms;"></span>
+        </div>` : ``;
+
+      const reviewHTML = chState.showReview ? `
+        <div class="review-list" aria-label="Pembahasan Semua Soal">
+          ${chDef.questions.map((q, idx) => {
+            const chosen = chState.answers[idx];
+            const ok = chosen === q.answer;
+            return `<div class="review-item ${ok ? `ok` : `no`}">
+              <p class="review-q">${idx + 1}. [${q.diff}] ${q.prompt}</p>
+              <p class="review-a">
+                Jawabanmu: <strong>${chosen !== null ? `${LETTERS[chosen]}. ${q.options[chosen]}` : `-`}</strong> ·
+                Jawaban Benar: <strong>${LETTERS[q.answer]}. ${q.options[q.answer]}</strong>
+              </p>
+              <p class="review-a">${q.explanation}</p>
+            </div>`;
+          }).join(``)}
+        </div>` : ``;
+
+      return `<div class="results-card">
+        <div class="results-hero">
+          ${confettiDots}
+          <div class="trophy-stage">
+            <div class="trophy-badge">
+              <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M18 14 H46 V28 C46 37 40 43 32 43 C24 43 18 37 18 28 Z" class="svg-primary"/>
+                <path d="M18 18 H10 C10 28 14 32 18 32" fill="none" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M46 18 H54 C54 28 50 32 46 32" fill="none" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round"/>
+                <rect x="28" y="43" width="8" height="9" class="svg-secondary"/>
+                <rect x="20" y="51" width="24" height="6" rx="3" class="svg-tertiary"/>
+                <polygon points="32,20 34.5,25.5 40.5,26.3 36,30.5 37.2,36.5 32,33.5 26.8,36.5 28,30.5 23.5,26.3 29.5,25.5" fill="var(--on-primary)"/>
+              </svg>
+            </div>
+            <div class="stars-big" aria-label="Meraih ${m.stars} dari 3 bintang">${renderStarRow(m.stars, 28)}</div>
+          </div>
+
+          <div>
+            <span class="results-score-label">Hasil Kuis ${chDef.shortLabel}</span>
+            <div class="results-score-big" id="animated-score-num">${m.score}</div>
+            <h3 class="results-rank">${rank}</h3>
+            <p class="results-msg">${msg} Kamu menjawab benar <strong>${m.correctCount} dari 10 soal</strong> (beruntun terbaik: ${m.maxStreak} soal).</p>
+          </div>
+        </div>
+
+        <div class="breakdown-grid">
+          <div class="breakdown-card">
+            <span class="diff-badge diff-mudah">Mudah (30%)</span>
+            <span class="breakdown-num">${m.byDiff.Mudah.correct} / ${m.byDiff.Mudah.total} Benar</span>
+            <span class="stat-caption">Soal dasar konsep bab</span>
+          </div>
+          <div class="breakdown-card">
+            <span class="diff-badge diff-sedang">Sedang (50%)</span>
+            <span class="breakdown-num">${m.byDiff.Sedang.correct} / ${m.byDiff.Sedang.total} Benar</span>
+            <span class="stat-caption">Soal latihan penerapan</span>
+          </div>
+          <div class="breakdown-card">
+            <span class="diff-badge diff-sulit">Sulit (20%)</span>
+            <span class="breakdown-num">${m.byDiff.Sulit.correct} / ${m.byDiff.Sulit.total} Benar</span>
+            <span class="stat-caption">Soal tantangan penalaran</span>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          ${nextChapterBtn}
+          <button type="button" class="btn btn-secondary" onclick="restartCurrentChapter()">
+            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+            Ulangi ${chDef.shortLabel}
+          </button>
+          <button type="button" class="btn btn-soft" onclick="toggleReview()">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            ${chState.showReview ? `Tutup Pembahasan` : `Lihat Pembahasan Semua Soal`}
+          </button>
+        </div>
+
+        ${reviewHTML}
+      </div>`;
+    }
+
+    function animateScoreCounter(target) {
+      const el = document.getElementById(`animated-score-num`);
+      if (!el) return;
+      const prefersReduced = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      if (prefersReduced || target === 0) {
+        el.textContent = String(target);
+        return;
+      }
+      const start = performance.now();
+      const duration = 420;
+      function tick(now) {
+        const t = Math.min(1, (now - start) / duration);
+        el.textContent = String(Math.round(target * t));
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function renderAll() {
+      renderSummaryHeader();
+      renderChapterNav();
+      renderQuizStage();
+    }
+
+    // =========================================================================
+    // INTERACTION HANDLERS (Hoisted function declarations)
+    // =========================================================================
+    function selectChapter(chapterId) {
+      appState.activeChapterId = chapterId;
+      renderAll();
+      persistState();
+    }
+
+    function selectOption(optionIdx) {
+      const chState = appState.chapters[appState.activeChapterId];
+      if (!chState || chState.completed) return;
+      const qIdx = chState.currentIdx;
+      if (chState.answers[qIdx] !== null) return;
+
+      chState.answers[qIdx] = optionIdx;
+      renderAll();
+      persistState();
+    }
+
+    function goToQuestion(idx) {
+      const chState = appState.chapters[appState.activeChapterId];
+      if (!chState || idx < 0 || idx >= 10) return;
+      chState.currentIdx = idx;
+      renderQuizStage();
+      persistState();
+    }
+
+    function finishChapter() {
+      const chState = appState.chapters[appState.activeChapterId];
+      if (!chState) return;
+      chState.completed = true;
+      renderAll();
+      persistState();
+    }
+
+    function restartCurrentChapter() {
+      appState.chapters[appState.activeChapterId] = createEmptyChapterState();
+      renderAll();
+      persistState();
+    }
+
+    function toggleReview() {
+      const chState = appState.chapters[appState.activeChapterId];
+      if (!chState) return;
+      chState.showReview = !chState.showReview;
+      renderQuizStage();
+      persistState();
+    }
+
+    function handleRestartChapter(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk mengulang bab`;
+        btn.classList.add(`armed`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Ulangi Bab Ini`;
+      btn.classList.remove(`armed`);
+      restartCurrentChapter();
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk hapus semua progres`;
+        btn.classList.add(`armed`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Semua Progres`;
+      btn.classList.remove(`armed`);
+      for (let id = 1; id <= 6; id++) {
+        appState.chapters[id] = createEmptyChapterState();
+      }
+      appState.activeChapterId = 1;
+      renderAll();
+      persistState();
+    }
+
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          sanitizeLoadedState(saved);
+        }
+      } catch (e) {
+        // Fallback to clean state
+      }
+
+      renderAll();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore if outside host
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
