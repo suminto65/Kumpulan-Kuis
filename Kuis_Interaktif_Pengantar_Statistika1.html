@@ -1,0 +1,3007 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Kuis Komprehensif Pengantar Statistika — Modul 1–3</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-hover: #2e3034;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-bg: #eaf2f5;
+      --secondary-border: #b3cfd9;
+      --tertiary: #785008;
+      --tertiary-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fceeed;
+      --error-border: #f0b8b3;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #ebf5f0;
+      --positive-border: #b5dac8;
+      --warning: #8f5c00;
+      --warning-bg: #fdf5e0;
+      --warning-border: #e9c97a;
+
+      /* Focus ring */
+      --focus: var(--secondary);
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+      --modal-backdrop: rgba(23, 24, 26, 0.52);
+      --seg-shadow: 0 1px 2px rgba(23, 24, 26, 0.08);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header */
+    .dossier-header {
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 68ch;
+      line-height: 1.4;
+    }
+
+    /* Command Toolbar */
+    .command-bar {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .segmented-control {
+      display: inline-flex;
+      background: var(--surface-container);
+      padding: 3px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      gap: 3px;
+    }
+    .seg-btn {
+      min-height: 40px;
+      padding: 0 var(--space-md);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover { color: var(--on-surface); }
+    .seg-btn.active {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--seg-shadow);
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .timer-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .timer-readout {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .timer-readout.is-urgent {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+
+    /* Select input */
+    .select-control {
+      min-height: 44px;
+      padding: 0 2.25rem 0 var(--space-md);
+      border: 1px solid var(--button-border);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--button-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-accent {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--error-border);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-bg);
+    }
+    .btn-flag {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border-color: var(--button-border);
+    }
+    .btn-flag:hover:not(:disabled) {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-flag.is-flagged {
+      background: var(--warning-bg);
+      color: var(--tertiary);
+      border-color: var(--warning-border);
+    }
+
+    /* Inline Notice Banner */
+    .inline-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: 1px solid var(--secondary-border);
+      background: var(--secondary-bg);
+      color: var(--secondary);
+    }
+    .inline-banner.visible { display: flex; }
+    .inline-banner.is-warning {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--tertiary);
+    }
+    .inline-banner.is-error {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+
+    /* Main Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Figure Card */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Question Header */
+    .question-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+      margin-bottom: var(--space-lg);
+    }
+    .question-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      background: var(--secondary-bg);
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+    .topic-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+    .diff-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+    .diff-mudah { background: var(--positive-bg); color: var(--positive); }
+    .diff-sedang { background: var(--tertiary-bg); color: var(--tertiary); }
+    .diff-sulit { background: var(--error-bg); color: var(--error); }
+
+    /* Question Prompt */
+    .question-stem {
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      max-width: 68ch;
+      margin-bottom: var(--space-lg);
+    }
+    .question-stem p { margin: 0 0 var(--space-sm) 0; }
+    .question-stem p:last-child { margin-bottom: 0; }
+
+    .data-pill-row {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-md) 0;
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      overflow-x: auto;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--space-md) 0;
+      font-size: 0.875rem;
+      background: var(--surface-container-low);
+    }
+    .mini-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: var(--space-sm);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    .mini-table td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-table td.num, .mini-table th.num { text-align: right; font-family: var(--font-label); }
+
+    .question-visual {
+      margin: var(--space-md) 0;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .visual-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Options List */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--button-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      align-items: start;
+      gap: var(--space-md);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-key {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--outline-variant);
+      flex-shrink: 0;
+    }
+    .option-text {
+      line-height: 1.5;
+      padding-top: 3px;
+    }
+    .option-btn.is-selected {
+      background: var(--secondary-bg);
+      border-color: var(--secondary);
+      box-shadow: inset 3px 0 0 var(--secondary);
+    }
+    .option-btn.is-selected .option-key {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+    .option-btn.is-correct .option-key {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .option-btn.is-incorrect {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+    .option-btn.is-incorrect .option-key {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .option-status-icon {
+      display: inline-flex;
+      align-items: center;
+      padding-top: 4px;
+    }
+
+    /* Question Footer Actions */
+    .question-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .nav-pair {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Feedback & Solution Analysis Panel */
+    .feedback-panel {
+      margin-top: var(--space-lg);
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .feedback-verdict {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+      border: 1px solid transparent;
+    }
+    .feedback-verdict.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive-border);
+      color: var(--positive);
+    }
+    .feedback-verdict.is-incorrect {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+    .feedback-verdict.is-unanswered {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--tertiary);
+    }
+    .verdict-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 2px 0;
+    }
+    .verdict-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .solution-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .solution-block {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .solution-block.is-analysis {
+      border-left-color: var(--primary-container);
+      background: var(--background);
+      border-top: var(--card-border);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+    }
+    .solution-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .solution-block.is-analysis .solution-heading {
+      color: var(--tertiary);
+    }
+    .solution-body {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+    .solution-body p { margin: 0 0 var(--space-xs) 0; }
+    .solution-body p:last-child { margin-bottom: 0; }
+    .solution-body ul { margin: var(--space-xs) 0; padding-left: 1.25rem; }
+
+    /* Sidebar Navigator */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-left: var(--card-border);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .aside-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .aside-title {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .status-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .status-mini-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+    .status-mini-val {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .status-mini-lbl {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .nav-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-chip {
+      min-height: 34px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .nav-num-btn {
+      position: relative;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-num-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .nav-num-btn.is-answered {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .nav-num-btn.is-correct {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .nav-num-btn.is-incorrect {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .nav-num-btn.is-flagged {
+      box-shadow: inset 0 0 0 2px var(--primary-container);
+    }
+    .nav-num-btn.is-flagged::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary-container);
+      border: 1px solid var(--on-surface);
+    }
+    .nav-num-btn.is-current {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .legend-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      border: 1px solid var(--button-border);
+      background: var(--surface-container-low);
+      flex-shrink: 0;
+    }
+    .legend-swatch.sw-ans { background: var(--secondary); border-color: var(--secondary); }
+    .legend-swatch.sw-flag { background: var(--primary-container); border-color: var(--on-surface); }
+    .legend-swatch.sw-ok { background: var(--positive); border-color: var(--positive); }
+    .legend-swatch.sw-err { background: var(--error); border-color: var(--error); }
+
+    /* Evaluation Report View */
+    .report-section {
+      display: none;
+      gap: var(--space-lg);
+    }
+    .report-section.visible {
+      display: grid;
+    }
+
+    .report-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .score-display-value {
+      font-family: var(--font-headline);
+      font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .mastery-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--badge-radius);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .mastery-excellent { background: var(--positive-bg); color: var(--positive); }
+    .mastery-good { background: var(--secondary-bg); color: var(--secondary); }
+    .mastery-fair { background: var(--tertiary-bg); color: var(--tertiary); }
+    .mastery-poor { background: var(--error-bg); color: var(--error); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .kpi-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-lbl {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    .report-two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .chart-wrap {
+      min-height: 280px;
+      width: 100%;
+    }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .report-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: var(--space-sm);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface-variant);
+    }
+    .report-table td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .report-table td.num, .report-table th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Formula & Summary Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 50;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-dialog {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      width: 100%;
+      max-width: 900px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .modal-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+    }
+    .modal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--background);
+      border-bottom: var(--card-border);
+    }
+    .modal-tab-btn {
+      min-height: 38px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .modal-tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .modal-body {
+      padding: var(--space-lg);
+      overflow-y: auto;
+      line-height: 1.65;
+    }
+    .formula-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 3px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .formula-card h4 {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .formula-card p, .formula-card ul {
+      margin: var(--space-xs) 0 0 0;
+      font-size: 0.9375rem;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .mobile-jump-btn { display: none; }
+
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .report-hero {
+        grid-template-columns: 1fr;
+      }
+      .mobile-jump-btn { display: inline-flex; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .command-bar {
+        padding: var(--space-md);
+      }
+      .nav-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Dossier Header -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Kuis Komprehensif</span>
+          <span class="dossier-meta">Modul 1–3 Pengantar Statistika &middot; 30 Butir Soal &middot; Mudah 30% / Sedang 50% / Sulit 20%</span>
+        </div>
+        <span class="dossier-meta" id="header-progress-meta">Progres: 0 / 30 Terjawab</span>
+      </div>
+
+	<div style="overflow: hidden;">
+  <img src="https://raw.githubusercontent.com/suminto65/Kumpulan-Kuis/refs/heads/main/logo.png" alt="Logo BBM-Suminto" style="float: left; width: 130px; margin-right: 16px; margin-bottom: 10px;">
+	
+
+      <h1 class="title">Evaluasi Interaktif Pengantar Statistika</h1>
+      <p class="standfirst">
+        Latihan terpandu dan simulasi ujian berwaktu mencakup konsep dasar, teknik sampling, skala pengukuran, penyajian data, ukuran pemusatan &amp; penyebaran, hingga sebaran normal dan notasi sigma.
+      </p>
+</div>
+    </header>
+
+    <!-- Command Toolbar -->
+    <section class="command-bar" aria-label="Pengaturan mode kuis dan rangkuman">
+      <div class="control-group">
+        <span class="control-label">Mode Pengerjaan</span>
+        <div class="segmented-control" role="group" aria-label="Pilih mode pengerjaan">
+          <button type="button" class="seg-btn active" id="btn-mode-practice" onclick="switchMode('practice')">
+            <i data-lucide="book-open-check" aria-hidden="true"></i>
+            <span>Mode Latihan</span>
+          </button>
+          <button type="button" class="seg-btn" id="btn-mode-exam" onclick="switchMode('exam')">
+            <i data-lucide="shield-check" aria-hidden="true"></i>
+            <span>Mode Ujian</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="control-group" id="exam-duration-group" style="display: none;">
+        <label class="control-label" for="exam-duration-select">Durasi Ujian</label>
+        <select id="exam-duration-select" class="select-control" onchange="changeExamDuration(this.value)">
+          <option value="1800">30 Menit</option>
+          <option value="2700" selected>45 Menit (Standar)</option>
+          <option value="3600">60 Menit</option>
+        </select>
+      </div>
+
+      <div class="toolbar-right">
+        <div class="timer-box">
+          <span class="control-label" id="timer-label">Waktu Latihan</span>
+          <div class="timer-readout" id="timer-display" aria-live="off">
+            <i data-lucide="clock" aria-hidden="true"></i>
+            <span id="timer-text">00:00</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-secondary" onclick="openFormulaModal(0)">
+          <i data-lucide="sigma" aria-hidden="true"></i>
+          <span>Rangkuman &amp; Rumus</span>
+        </button>
+
+        <button type="button" class="btn btn-primary" id="btn-finish-quiz" onclick="requestFinishQuiz(this)">
+          <i data-lucide="bar-chart-3" aria-hidden="true"></i>
+          <span id="btn-finish-text">Selesaikan &amp; Nilai</span>
+        </button>
+
+        <button type="button" class="btn btn-danger-outline" id="btn-reset-quiz" onclick="requestResetQuiz(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>Reset</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Inline Notification Banner -->
+    <div id="inline-banner" class="inline-banner" role="status" aria-live="polite">
+      <span id="inline-banner-text"></span>
+      <button type="button" class="filter-chip" onclick="hideBanner()">Tutup</button>
+    </div>
+
+    <!-- Quiz Workspace -->
+    <main id="quiz-workspace" class="workspace-grid">
+      <!-- Active Question Canvas -->
+      <article class="figure-card" aria-label="Area soal aktif">
+        <div class="question-meta-row">
+          <div class="question-badges">
+            <span class="index-badge" id="q-index-badge">SOAL 01 / 30</span>
+            <span class="topic-tag" id="q-topic-badge">Topik 1</span>
+            <span class="diff-badge diff-mudah" id="q-diff-badge">Mudah</span>
+          </div>
+          <div class="nav-pair">
+            <button type="button" class="btn btn-secondary mobile-jump-btn" onclick="scrollToNavigator()">
+              <i data-lucide="grid" aria-hidden="true"></i>
+              <span>Peta Soal</span>
+            </button>
+            <button type="button" class="btn btn-flag" id="btn-flag-question" onclick="toggleFlagCurrent()">
+              <i data-lucide="flag" aria-hidden="true"></i>
+              <span id="btn-flag-text">Tandai Ragu-Ragu</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="q-stem" class="question-stem"></div>
+        <div id="q-visual-container"></div>
+        <div id="q-options" class="options-list" role="radiogroup" aria-label="Pilihan jawaban"></div>
+
+        <div class="question-actions">
+          <div class="nav-pair">
+            <button type="button" class="btn btn-secondary" id="btn-prev-q" onclick="navigateStep(-1)">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              <span>Sebelumnya</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-next-q" onclick="navigateStep(1)">
+              <span>Berikutnya</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <button type="button" class="btn btn-accent" id="btn-check-answer" onclick="checkCurrentAnswer()">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>Periksa Jawaban</span>
+          </button>
+        </div>
+
+        <!-- Feedback & Solution Analysis -->
+        <div id="q-feedback" class="feedback-panel" style="display: none;"></div>
+      </article>
+
+      <!-- Navigator Sidebar -->
+      <aside id="navigator-aside" class="aside-box" aria-label="Navigasi butir soal">
+        <div class="aside-title-row">
+          <h2 class="aside-title">Navigasi Butir Soal</h2>
+          <span class="dossier-meta" id="nav-mode-tag">Latihan</span>
+        </div>
+
+        <div class="status-summary-grid">
+          <div class="status-mini-tile">
+            <div class="status-mini-val" id="stat-answered">0</div>
+            <div class="status-mini-lbl">Terjawab</div>
+          </div>
+          <div class="status-mini-tile">
+            <div class="status-mini-val" id="stat-flagged">0</div>
+            <div class="status-mini-lbl">Ragu-Ragu</div>
+          </div>
+          <div class="status-mini-tile">
+            <div class="status-mini-val" id="stat-remaining">30</div>
+            <div class="status-mini-lbl">Kosong</div>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="nav-progress-fill" style="width: 0%;"></div>
+        </div>
+
+        <div class="nav-filter-row" role="group" aria-label="Filter peta soal">
+          <button type="button" class="filter-chip active" id="flt-all" onclick="setNavFilter('all')">Semua (30)</button>
+          <button type="button" class="filter-chip" id="flt-unanswered" onclick="setNavFilter('unanswered')">Kosong</button>
+          <button type="button" class="filter-chip" id="flt-flagged" onclick="setNavFilter('flagged')">Ragu-Ragu</button>
+        </div>
+
+        <div id="nav-grid" class="nav-grid"></div>
+
+        <div class="legend-list">
+          <span class="legend-item"><span class="legend-swatch"></span> Belum diisi</span>
+          <span class="legend-item"><span class="legend-swatch sw-ans"></span> Terjawab</span>
+          <span class="legend-item"><span class="legend-swatch sw-flag"></span> Ragu-ragu</span>
+          <span class="legend-item"><span class="legend-swatch sw-ok"></span> Benar</span>
+          <span class="legend-item"><span class="legend-swatch sw-err"></span> Salah</span>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Final Evaluation Report -->
+    <section id="report-section" class="report-section" aria-label="Laporan hasil evaluasi akhir">
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Laporan Evaluasi</span>
+            <span class="dossier-meta" id="report-meta-line">Selesai &middot; Evaluasi Komprehensif 30 Soal</span>
+          </div>
+          <div class="report-actions">
+            <button type="button" class="btn btn-secondary" onclick="backToQuiz('all')">
+              <i data-lucide="eye" aria-hidden="true"></i>
+              <span>Tinjau Semua Soal</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="backToQuiz('wrong')">
+              <i data-lucide="alert-circle" aria-hidden="true"></i>
+              <span>Tinjau Soal Salah</span>
+            </button>
+            <button type="button" class="btn btn-primary" onclick="downloadReport()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>Unduh Laporan (.txt)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="report-hero">
+          <div>
+            <span class="control-label">Skor Akhir Penguasaan</span>
+            <div class="score-display-value" id="rep-score">0,0</div>
+            <div id="rep-mastery-badge" class="mastery-pill mastery-fair">Cukup</div>
+            <p id="rep-recommendation" style="margin: var(--space-sm) 0 0 0; color: var(--on-surface-variant); max-width: 56ch;"></p>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-val" id="rep-correct-count">0 / 30</div>
+              <div class="kpi-lbl">Jawaban Tepat</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-val" id="rep-accuracy">0%</div>
+              <div class="kpi-lbl">Akurasi Keseluruhan</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-val" id="rep-duration">00:00</div>
+              <div class="kpi-lbl">Durasi Pengerjaan</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-val" id="rep-diff-summary">M: 0% · S: 0% · H: 0%</div>
+              <div class="kpi-lbl">Akurasi per Kesulitan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-two-col">
+        <div class="figure-card">
+          <h3 style="font-family: var(--font-headline); margin: 0 0 var(--space-xs) 0;">Profil Penguasaan per Topik</h3>
+          <p class="dossier-meta" style="margin: 0 0 var(--space-md) 0; text-transform: none;">Garis putus-putus menandai batas ketuntasan Modul 1 (80%)</p>
+          <div id="topic-chart-container" class="chart-wrap"></div>
+        </div>
+
+        <div class="figure-card">
+          <h3 style="font-family: var(--font-headline); margin: 0 0 var(--space-xs) 0;">Analisis Penguasaan &amp; Tindak Lanjut</h3>
+          <p class="dossier-meta" style="margin: 0 0 var(--space-md) 0; text-transform: none;">Rincian performa pada 6 topik utama</p>
+          <div style="overflow-x: auto;">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Topik Materi</th>
+                  <th class="num">Benar</th>
+                  <th class="num">Akurasi</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="rep-topic-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="source-footer">
+      <span>Sumber materi: Modul 1 Pengantar Statistika (MMPI5103), Pengantar Statistika (ESPA412302), dan Pengantar Statistika Pendidikan (MPDR5202).</span>
+      <span>Pintasan papan ketik: Panah Kiri/Kanan (Navigasi) &middot; A–D (Pilih) &middot; R (Ragu-ragu)</span>
+    </footer>
+  </div>
+
+  <!-- Formula & Summary Modal -->
+  <div id="formula-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="formula-modal-title" onclick="handleBackdropClick(event)">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="formula-modal-title">Rangkuman Konsep &amp; Rumus Pokok (Modul 1–3)</h2>
+        <button type="button" class="btn btn-secondary" onclick="closeFormulaModal()" aria-label="Tutup rangkuman">
+          <i data-lucide="x" aria-hidden="true"></i>
+          <span>Tutup</span>
+        </button>
+      </div>
+      <div id="formula-tabs" class="modal-tabs" role="tablist"></div>
+      <div id="formula-body" class="modal-body" role="tabpanel"></div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    const TOPICS = [
+      { id: 1, short: `Topik 1: Konsep Dasar`, name: `Konsep Dasar, Peran & Penggolongan Statistika` },
+      { id: 2, short: `Topik 2: Populasi & Sampling`, name: `Populasi, Sampel, Teknik Sampling & Sampling Error` },
+      { id: 3, short: `Topik 3: Data & Skala`, name: `Klasifikasi Data & Skala Pengukuran` },
+      { id: 4, short: `Topik 4: Penyajian Data`, name: `Tabel Frekuensi, Tabel Silang & Diagram` },
+      { id: 5, short: `Topik 5: Pemusatan & Sebaran`, name: `Ukuran Pemusatan & Ukuran Penyebaran Data` },
+      { id: 6, short: `Topik 6: Normal, Sigma & Bulat`, name: `Sebaran Normal, Aturan Empiris, Sigma & Pembulatan` }
+    ];
+
+    const QUESTIONS = [
+      // ================= TOPIK 1 (2 Mudah, 2 Sedang, 1 Sulit) =================
+      {
+        id: 1,
+        topicId: 1,
+        difficulty: `Mudah`,
+        stem: `<p>Dalam praktik sehari-hari, istilah <strong>statistika</strong> dan <strong>statistik</strong> kerap dianggap memiliki arti yang sama, padahal keduanya dibedakan secara tegas dalam literatur ilmiah. Manakah pernyataan yang paling tepat membedakan kedua istilah tersebut?</p>`,
+        options: [
+          `Statistik adalah ilmu murni mengenai teori peluang, sedangkan statistika adalah catatan angka kependudukan.`,
+          `Statistika adalah ilmu dan prosedur untuk mengumpulkan, menyajikan, menganalisis, serta menarik kesimpulan data; sedangkan statistik adalah kumpulan fakta angka atau ukuran karakteristik dari sampel.`,
+          `Statistika hanya digunakan untuk data kualitatif, sedangkan statistik khusus untuk data kuantitatif.`,
+          `Statistik selalu merujuk pada pengujian hipotesis populasi, sedangkan statistika hanya berisi tabel satu arah.`
+        ],
+        correct: 1,
+        explanation: `Berdasarkan Modul 1 (MMPI5103 & ESPA412302), kata <em>statistics</em> (statistika) dipandang sebagai ilmu pengetahuan dan prosedur sistematis berdasar kaidah ilmiah untuk mengumpulkan, mengolah, menganalisis, dan menafsirkan data guna mengambil keputusan. Sebaliknya, <em>statistic</em> (statistik) adalah deskripsi angka sederhana atau kumpulan fakta numerik (sering kali merupakan ukuran yang diperoleh dari sampel).`,
+        analysis: `<ul><li><strong>Mengapa B benar:</strong> Memisahkan secara tepat antara <em>metode/ilmu</em> (statistika) dan <em>kumpulan angka/ukuran sampel</em> (statistik).</li><li><strong>Kesalahan A &amp; D:</strong> Terbalik menempatkan definisi ilmu vs fakta angka.</li><li><strong>Kesalahan C:</strong> Statistika menangani baik data kualitatif maupun kuantitatif.</li></ul>`
+      },
+      {
+        id: 2,
+        topicId: 1,
+        difficulty: `Mudah`,
+        stem: `<p>Pada awal perkuliahan, seorang dosen ingin memetakan kemampuan awal matematika 45 mahasiswa di kelasnya. Ia memberikan kuis diagnostik lalu menghitung rata-rata, median, dan simpangan baku serta menyajikan hasilnya dalam bentuk histogram tanpa meramalkan kemampuan mahasiswa di perguruan tinggi lain. Aktivitas tersebut termasuk dalam kajian …</p>`,
+        options: [
+          `Statistika deskriptif`,
+          `Statistika inferensial`,
+          `Pendugaan parameter induktif`,
+          `Pengujian hipotesis populasi`
+        ],
+        correct: 0,
+        explanation: `Statistika deskriptif mencakup metode pencatatan, peringkasan, dan penyajian data (seperti tabel, grafik, rata-rata, median, dan simpangan baku) untuk menggambarkan karakteristik gugus data yang diamati tanpa menarik kesimpulan atau peramalan ke populasi yang lebih besar.`,
+        analysis: `<ul><li><strong>Mengapa A benar:</strong> Fokus dosen hanya menggambarkan 45 mahasiswa yang dites, tanpa generalisasi induktif ke luar kelompok tersebut.</li><li><strong>Kesalahan B, C, D:</strong> Ketiganya merupakan ciri statistika inferensial yang membuat generalisasi dari sampel ke populasi.</li></ul>`
+      },
+      {
+        id: 3,
+        topicId: 1,
+        difficulty: `Sedang`,
+        stem: `<p>Perhatikan laporan survei berikut: <em>“Dari 250 nelayan yang dipilih sebagai sampel di Pelabuhan A, diperoleh rata-rata hasil tangkapan harian sebesar $42{,}5\\text{ kg}$. Peneliti kemudian menduga bahwa rata-rata hasil tangkapan harian seluruh nelayan Pelabuhan A berada pada selang $40\\text{ kg}$ hingga $45\\text{ kg}$.”</em></p><p>Nilai $42{,}5\\text{ kg}$ dan nilai rata-rata sebenarnya dari seluruh nelayan Pelabuhan A secara berturut-turut dinamakan …</p>`,
+        options: [
+          `Parameter dan Statistik`,
+          `Statistik dan Parameter`,
+          `Variabel bebas dan Variabel terikat`,
+          `Data primer dan Data sekunder`
+        ],
+        correct: 1,
+        explanation: `Dalam hubungan populasi, sampel, dan statistika inferensial (Gambar 1.1 Modul 1 MMPI5103): ukuran ringkasan yang dihitung dari <strong>sampel</strong> disebut <strong>statistik</strong> ($42{,}5\\text{ kg}$), sedangkan ukuran karakteristik yang sebenarnya dimiliki oleh keseluruhan <strong>populasi</strong> disebut <strong>parameter</strong>.`,
+        analysis: `<ul><li><strong>Mengapa B benar:</strong> Statistik berasal dari Sampel (<em>S–S</em>), Parameter milik Populasi (<em>P–P</em>).</li><li><strong>Kesalahan A:</strong> Urutan terbalik.</li><li><strong>Kesalahan C &amp; D:</strong> Bukan istilah untuk ukuran ringkasan sampel vs populasi.</li></ul>`
+      },
+      {
+        id: 4,
+        topicId: 1,
+        difficulty: `Sedang`,
+        stem: `<p>Seorang peneliti hendak menguji perbedaan tingkat keasinan air laut di dua muara sungai yang diklasifikasikan ke dalam kategori: <em>tidak asin</em>, <em>cukup asin</em>, dan <em>sangat asin</em>. Kelompok metode statistika yang paling tepat digunakan beserta alasannya adalah …</p>`,
+        options: [
+          `Statistika parametrik, karena membandingkan dua kelompok pengamatan sekaligus.`,
+          `Statistika parametrik, karena data diambil langsung dari lingkungan alam.`,
+          `Statistika non-parametrik, karena datanya berupa kategori bertingkat (skala ordinal) dan tidak mensyaratkan distribusi normal.`,
+          `Statistika deskriptif saja, karena data kualitatif tidak dapat diuji perbedaannya.`
+        ],
+        correct: 2,
+        explanation: `Statistika parametrik menuntut data kuantitatif berskala tinggi (interval atau rasio) serta asumsi distribusi normal dan homogen (misalnya uji $Z$, $t$, atau $F$). Karena tingkat keasinan diukur dalam kategori bertingkat (skala ordinal), metode yang tepat adalah <strong>statistika non-parametrik</strong> yang bersifat bebas distribusi (<em>distribution-free</em>).`,
+        analysis: `<ul><li><strong>Mengapa C benar:</strong> Sesuai Tes Formatif 1 No. 5a Modul 1, data tidak asin–sangat asin berjenis ordinal sehingga dianalisis dengan statistika non-parametrik.</li><li><strong>Kesalahan A &amp; B:</strong> Syarat parametrik ditentukan oleh asumsi distribusi dan skala interval/rasio, bukan jumlah kelompok atau lokasi pengambilan data.</li><li><strong>Kesalahan D:</strong> Data kualitatif tetap dapat diuji hipotesisnya secara inferensial menggunakan uji non-parametrik.</li></ul>`
+      },
+      {
+        id: 5,
+        topicId: 1,
+        difficulty: `Sulit`,
+        stem: `<p>Dalam suatu riset pendidikan dari sampel siswa diperoleh koefisien korelasi $r = 0{,}87$ antara jam belajar dan skor ujian, lalu peneliti melakukan inferensi terhadap populasi pada taraf signifikansi tertentu. Mengacu pada pandangan <strong>Steel &amp; Torrie</strong> dan <strong>Kerlinger</strong> dalam Modul 1, manakah pernyataan yang paling akurat mengenai peran dan batasan statistika?</p>`,
+        options: [
+          `Apabila bukti sampel sangat kuat ($r > 0{,}80$), inferensi populasi bebas dari ketidakpastian sehingga teori peluang tidak lagi diperlukan.`,
+          `Statistika dapat menggantikan peneliti dalam menentukan makna kausalitas dan alasan teoretis ("mengapa") di balik fenomena yang diteliti.`,
+          `Statistika berperan sebagai alat objektif untuk meringkas data dan mengukur ketidakpastian inferensi induktif melalui teori peluang, namun tidak dapat berpikir menggantikan peneliti dalam menjelaskan substansi keilmuan.`,
+          `Statistika inferensial hanya sah digunakan apabila data berasal dari seluruh anggota populasi melalui metode sensus.`
+        ],
+        correct: 2,
+        explanation: `Steel &amp; Torrie (1995) dalam MPDR5202 Modul 1 menegaskan bahwa statistika adalah alat bantu untuk mengevaluasi data numerik secara objektif dan memperhitungkan ketidakpastian penarikan kesimpulan induktif dengan teori peluang. Namun, statistika tidak dapat berpikir menggantikan peneliti: bidang ilmunya sendirilah yang mengisi aspek “mengapa” suatu fenomena terjadi.`,
+        analysis: `<ul><li><strong>Mengapa C benar:</strong> Menangkap esensi peran objektif statistika sekaligus batasannya terhadap penalaran substantif peneliti.</li><li><strong>Kesalahan A:</strong> Setiap inferensi dari sampel selalu mengandung ketidakpastian yang diukur lewat peluang.</li><li><strong>Kesalahan B:</strong> Statistika tidak otomatis membuktikan sebab-akibat teoretis tanpa kerangka ilmu.</li><li><strong>Kesalahan D:</strong> Inferensi justru hadir karena kita mengamati sampel, bukan sensus.</li></ul>`
+      },
+
+      // ================= TOPIK 2 (1 Mudah, 3 Sedang, 1 Sulit) =================
+      {
+        id: 6,
+        topicId: 2,
+        difficulty: `Mudah`,
+        stem: `<p>Sebuah pabrik lampu hendak menguji berapa jam rata-rata daya tahan nyala lampu produksinya hingga putus. Mengapa pengujian ini wajib menggunakan metode <strong>sampling</strong> dan bukan <strong>sensus</strong>?</p>`,
+        options: [
+          `Karena jumlah lampu yang diproduksi bersifat data kualitatif.`,
+          `Karena pengujian bersifat merusak (efek samping destruktif), sehingga sensus akan memusnahkan seluruh produk yang ada.`,
+          `Karena metode sensus hanya sah untuk variabel berskala nominal.`,
+          `Karena teknik sampling selalu menjamin kesalahan sampel bernilai nol.`
+        ],
+        correct: 1,
+        explanation: `Berdasarkan ESPA412302 Modul 1 (Soal Tes Formatif &amp; alasan sampling), salah satu alasan utama penggunaan sampel adalah adanya <strong>efek samping / daya rusak</strong>. Menguji seluruh lampu hingga putus berarti tidak ada lagi lampu tersisa untuk dipasarkan.`,
+        analysis: `<ul><li><strong>Mengapa B benar:</strong> Sesuai alasan efek samping/daya rusak pada pengujian mutu produk atau uji tabrak kendaraan.</li><li><strong>Kesalahan A &amp; C:</strong> Daya tahan lampu (jam) justru merupakan data kuantitatif rasio.</li><li><strong>Kesalahan D:</strong> Sampling tetap mengandung <em>sampling error</em>.</li></ul>`
+      },
+      {
+        id: 7,
+        topicId: 2,
+        difficulty: `Sedang`,
+        stem: `<p>Untuk meneliti pengeluaran rumah tangga di sebuah kabupaten yang memiliki 7 kecamatan, peneliti memilih secara acak 3 kecamatan. Dari setiap kecamatan terpilih, dipilih lagi 2 kelurahan secara acak, kemudian <strong>seluruh keluarga</strong> yang tinggal di keenam kelurahan tersebut diobservasi. Teknik sampling yang digunakan adalah …</p>`,
+        options: [
+          `Stratified sample`,
+          `Systematic sample`,
+          `Cluster sample`,
+          `Convenience sample`
+        ],
+        correct: 2,
+        explanation: `<strong>Cluster sample</strong> (sampel klaster) mengelompokkan populasi berdasarkan wilayah geografis (kecamatan/kelurahan), memilih sebagian klaster secara acak, lalu mengobservasi <em>seluruh</em> elemen yang berada di dalam klaster terpilih tersebut.`,
+        analysis: `<ul><li><strong>Mengapa C benar:</strong> Mengikuti persis Contoh 1.21 ESPA412302 Modul 1 mengenai survei pengeluaran rumah tangga di tingkat kecamatan/kelurahan.</li><li><strong>Kesalahan A:</strong> <em>Stratified</em> mengambil sebagian sampel dari <em>tiap</em> strata homogen, bukan seluruh isi beberapa wilayah.</li><li><strong>Kesalahan B:</strong> <em>Systematic</em> menggunakan jarak urutan tetap (misal kelipatan ke-10).</li><li><strong>Kesalahan D:</strong> <em>Convenience</em> memilih siapa saja yang paling mudah dijangkau.</li></ul>`
+      },
+      {
+        id: 8,
+        topicId: 2,
+        difficulty: `Sedang`,
+        stem: `<p>Dari 1.000 orang populasi pegawai di suatu instansi yang telah diurutkan, Peneliti X memilih pegawai urutan ke-10, ke-20, ke-30, dan seterusnya hingga ke-1.000. Sementara itu, Peneliti Y mengelompokkan pegawai menurut tingkat pendidikan (SLTA, Diploma, S-1, S-2, S-3) lalu mengambil sampel acak dari tiap kelompok. Teknik yang digunakan Peneliti X dan Peneliti Y berturut-turut adalah …</p>`,
+        options: [
+          `Systematic sample dan Stratified sample`,
+          `Random sample dan Cluster sample`,
+          `Convenience sample dan Representative sample`,
+          `Cluster sample dan Systematic sample`
+        ],
+        correct: 0,
+        explanation: `Peneliti X menentukan anggota sampel berdasarkan urutan dengan jarak interval yang sama (setiap ke-10), yang disebut <strong>systematic sample</strong>. Peneliti Y membagi populasi ke dalam lapisan/strata pendidikan lalu mengambil sampel dari masing-masing strata, yang disebut <strong>stratified sample</strong>.`,
+        analysis: `<ul><li><strong>Mengapa A benar:</strong> Merupakan definisi langsung Contoh 1.19 dan Contoh 1.20 pada ESPA412302 Modul 1.</li><li><strong>Kesalahan B, C, D:</strong> Mencampuradukkan definisi sampling berdasarkan urutan tetap, strata karakteristik, dan wilayah geografis.</li></ul>`
+      },
+      {
+        id: 9,
+        topicId: 2,
+        difficulty: `Sedang`,
+        stem: `<p>Suatu laporan menyimpulkan bahwa <em>“kondisi ekonomi nelayan di wilayah pesisir tergolong tidak miskin”</em>. Namun setelah ditinjau, survei tersebut hanya mengambil responden dari kalangan pemilik kapal saja tanpa mewawancarai buruh nelayan. Kelemahan utama data tersebut adalah …</p>`,
+        options: [
+          `Data tidak bersifat <em>time series</em> sehingga gagal meramalkan masa depan.`,
+          `Terjadi bias sampel karena responden tidak representatif mewakili seluruh elemen populasi nelayan.`,
+          `Kesalahan terjadi karena peneliti menggunakan metode observasi langsung.`,
+          `Skala pengukuran yang dipakai keliru karena menggunakan satuan rupiah.`
+        ],
+        correct: 1,
+        explanation: `Syarat data yang reliabel adalah harus <strong>representatif</strong> (mampu mewakili karakteristik keseluruhan populasi). Memilih sampel yang terkonsentrasi hanya pada golongan pemilik kapal menimbulkan <strong>bias sampel</strong> sehingga kesimpulan hanya mencerminkan kelompok tersebut, bukan seluruh komunitas nelayan.`,
+        analysis: `<ul><li><strong>Mengapa B benar:</strong> Kasus ini diambil langsung dari pembahasan reliabilitas data &amp; bias sampel di Modul 1.</li><li><strong>Kesalahan A, C, D:</strong> Bukan penyebab ketidakwakilan populasi pada survei lintas golongan tersebut.</li></ul>`
+      },
+      {
+        id: 10,
+        topicId: 2,
+        difficulty: `Sulit`,
+        stem: `<p>Dalam inferensia statistika, kesalahan sampel (<em>sampling error</em>) dirumuskan sebagai $e = \\hat{\\theta} - \\theta$, dengan $\\hat{\\theta}$ adalah estimasi dari sampel dan $\\theta$ adalah parameter populasi. Manakah pernyataan analisis yang paling tepat mengenai $e$?</p>`,
+        options: [
+          `Nilai $e$ selalu bernilai $0$ apabila peneliti memakai metode <em>random sampling</em> yang jujur.`,
+          `Nilai $e$ selalu bertanda positif karena nilai estimasi sampel pasti lebih tinggi daripada parameter populasi.`,
+          `Nilai $e$ tetap muncul sebagai selisih alami karena sampel hanya mengamati sebagian populasi; besarnya dapat ditekan dengan memperbesar ukuran sampel, menghindari bias, dan memilih teknik sampling yang tepat.`,
+          `Nilai $e$ hanya terjadi pada penelitian berjenis wawancara, tidak pada kuesioner tertulis atau eksperimen.`
+        ],
+        correct: 2,
+        explanation: `Selama penelitian hanya mengamati sebagian anggota populasi (bukan sensus), sampel tidak pernah sempurna menyamai populasi sehingga selalu ada potensi <em>sampling error</em> ($e = \\hat{\\theta} - \\theta$, bisa positif maupun negatif). Nilai $e$ dapat diperkecil melalui teknik sampling yang tepat, bebas dari bias subjektif, serta memperbesar ukuran sampel $n$.`,
+        analysis: `<ul><li><strong>Mengapa C benar:</strong> Memahami hakikat stokastik $e = \\hat{\\theta} - \\theta$ serta tiga cara pengendaliannya sesuai ESPA412302 Modul 1.</li><li><strong>Kesalahan A:</strong> <em>Random sampling</em> meminimalkan bias, tetapi tidak menghapus <em>sampling error</em> hingga nol kecuali dilakukan sensus.</li><li><strong>Kesalahan B:</strong> $\\hat{\\theta}$ dapat lebih kecil atau lebih besar dari $\\theta$.</li></ul>`
+      },
+
+      // ================= TOPIK 3 (2 Mudah, 2 Sedang, 1 Sulit) =================
+      {
+        id: 11,
+        topicId: 3,
+        difficulty: `Mudah`,
+        stem: `<p>Perhatikan empat pencatatan data pada kegiatan perikanan berikut: (1) Banyaknya perahu nelayan = 12 unit; (2) Berat hasil tangkapan ikan tongkol = $2{,}3\\text{ kg}$; (3) Jenis alat tangkap = pukat cincin; (4) Lama melaut = $6{,}5\\text{ jam}$. Manakah pasangan yang merupakan <strong>data kuantitatif kontinu</strong>?</p>`,
+        options: [
+          `(1) dan (2)`,
+          `(2) dan (4)`,
+          `(1) dan (3)`,
+          `(3) dan (4)`
+        ],
+        correct: 1,
+        explanation: `Data kuantitatif <strong>kontinu</strong> berasal dari proses pengukuran dan dapat bernilai pecahan pada suatu selang tertentu, yaitu berat ($2{,}3\\text{ kg}$) dan waktu ($6{,}5\\text{ jam}$). Sebaliknya, jumlah perahu ($12$) adalah data <strong>diskrit</strong> (hasil pencacahan bilangan bulat), dan jenis alat tangkap adalah data <strong>kualitatif</strong>.`,
+        analysis: `<ul><li><strong>Mengapa B benar:</strong> Baik berat maupun waktu merupakan hasil ukur yang kontinu.</li><li><strong>Kesalahan A &amp; C:</strong> Memasukkan (1) jumlah perahu yang merupakan data diskrit atau (3) yang bersifat kualitatif.</li><li><strong>Kesalahan D:</strong> (3) adalah data kualitatif.</li></ul>`
+      },
+      {
+        id: 12,
+        topicId: 3,
+        difficulty: `Mudah`,
+        stem: `<p>Seorang peneliti mengunduh laporan publikasi Badan Pusat Statistik (BPS) mengenai perkembangan produksi perikanan tangkap Indonesia setiap tahun dari tahun 2018 hingga 2024. Berdasarkan cara memperoleh dan waktu pengumpulannya, data tersebut tergolong …</p>`,
+        options: [
+          `Data primer dan data <em>cross section</em>`,
+          `Data primer dan data berkala (<em>time series</em>)`,
+          `Data sekunder dan data <em>cross section</em>`,
+          `Data sekunder dan data berkala (<em>time series</em>)`
+        ],
+        correct: 3,
+        explanation: `Karena data diambil dari publikasi pihak lain yang sudah mengolahnya (BPS), data ini disebut <strong>data sekunder</strong>. Karena dikumpulkan berurutan dari waktu ke waktu (2018–2024) untuk melihat perkembangan historis atau tren, data tersebut disebut <strong>data berkala (<em>time series</em>)</strong>.`,
+        analysis: `<ul><li><strong>Mengapa D benar:</strong> Memenuhi dua klasifikasi sekaligus (sumber sekunder + waktu berkala).</li><li><strong>Kesalahan A &amp; B:</strong> Data primer dikumpulkan langsung dari sumber pertama oleh peneliti sendiri.</li><li><strong>Kesalahan C:</strong> <em>Cross section</em> hanya memotret satu titik waktu tertentu (misal sensus tahun 2010 saja).</li></ul>`
+      },
+      {
+        id: 13,
+        topicId: 3,
+        difficulty: `Sedang`,
+        stem: `<p>Dalam suatu basis data kependudukan, kolom jenis kelamin dikodekan dengan angka <code>1</code> untuk laki-laki dan <code>2</code> untuk perempuan, sedangkan kolom kode pos wilayah berisi angka seperti <code>40132</code>. Mengapa operasi hitung seperti mencari nilai rata-rata dari kolom kode tersebut <strong>tidak bermakna</strong> secara statistika?</p>`,
+        options: [
+          `Karena angka-angka tersebut merupakan data kuantitatif diskrit yang terlalu kecil.`,
+          `Karena angka tersebut hanyalah simbol pembeda kategori pada skala nominal (data kualitatif), tidak menyatakan besaran ataupun peringkat.`,
+          `Karena keduanya termasuk data eksternal sekunder yang sudah dibulatkan.`,
+          `Karena kedua variabel berskala interval yang tidak memiliki nilai nol mutlak.`
+        ],
+        correct: 1,
+        explanation: `Data kualitatif seperti jenis kelamin atau kode pos wilayah sering diberi label angka agar mudah direkam secara digital. Namun, angka tersebut hanyalah lambang klasifikasi pada <strong>skala nominal</strong> yang bersifat saling lepas (<em>mutually exclusive</em>) tanpa jarak maupun urutan; menjumlahkan atau merata-ratakan kode <code>1</code> dan <code>2</code> menghasilkan angka tanpa arti.`,
+        analysis: `<ul><li><strong>Mengapa B benar:</strong> Sesuai penegasan di Modul 1 mengenai kuantifikasi atribut pada skala nominal.</li><li><strong>Kesalahan A, C, D:</strong> Skala nominal bukan diskrit kuantitatif dan bukan interval.</li></ul>`
+      },
+      {
+        id: 14,
+        topicId: 3,
+        difficulty: `Sedang`,
+        stem: `<p>Pada pengukuran suhu ruang penyimpanan produk perikanan, Ruang A bersuhu $20^\\circ\\text{C}$ dan Ruang B bersuhu $40^\\circ\\text{C}$. Jika dinyatakan dalam skala Kelvin, Ruang C bersuhu $200\\text{ K}$ dan Ruang D bersuhu $400\\text{ K}$. Pernyataan manakah yang tepat menurut kaidah skala pengukuran?</p>`,
+        options: [
+          `Ruang B ($40^\\circ\\text{C}$) memiliki tingkat panas tepat dua kali lipat dari Ruang A ($20^\\circ\\text{C}$).`,
+          `Skala Celcius dan skala Kelvin sama-sama tergolong skala interval karena keduanya mengukur suhu.`,
+          `Skala Celcius adalah skala <strong>interval</strong> (nol relatif, sehingga $40^\\circ\\text{C}$ tidak berarti dua kali panas $20^\\circ\\text{C}$), sedangkan skala Kelvin adalah skala <strong>rasio</strong> (memiliki nol mutlak $0\\text{ K}$, sehingga $400\\text{ K}$ dua kali lebih panas daripada $200\\text{ K}$).`,
+          `Skala Celcius adalah skala ordinal karena selisih suhunya tidak dapat diukur secara pasti.`
+        ],
+        correct: 2,
+        explanation: `Seperti dijelaskan pada MPDR5202 Modul 1 KB 2, titik $0^\\circ\\text{C}$ hanyalah referensi titik beku air (nol relatif), bukan ketiadaan panas, sehingga Celcius tergolong <strong>skala interval</strong>. Sebaliknya, $0\\text{ K}$ menandai berhentinya gerak molekul tanpa panas sama sekali (<strong>nol mutlak</strong>), menjadikan Kelvin tergolong <strong>skala rasio</strong> yang sah untuk perbandingan kelipatan.`,
+        analysis: `<ul><li><strong>Mengapa C benar:</strong> Membedakan secara presisi nol relatif pada interval vs nol absolut pada rasio.</li><li><strong>Kesalahan A:</strong> Rasio perkalian/pembagian tidak berlaku pada skala interval.</li><li><strong>Kesalahan B &amp; D:</strong> Mengabaikan sifat nol mutlak pada Kelvin dan sifat jarak tetap pada Celcius.</li></ul>`
+      },
+      {
+        id: 15,
+        topicId: 3,
+        difficulty: `Sulit`,
+        stem: `<p>Kuesioner kepuasan pelanggan Restoran X memakai pilihan skor <code>1</code> (Sangat tidak puas) sampai <code>5</code> (Sangat puas). Mengacu pada <strong>Matriks Sifat dan Skala Pengukuran Data</strong> (Tabel 1.1 Modul 1), perbedaan sifat aljabar apakah yang timbul bila skala tersebut dianggap <strong>ordinal</strong> dibanding <strong>interval</strong>, serta operasi apakah yang tetap <strong>tidak sah</strong> pada kedua pandangan tersebut?</p>`,
+        options: [
+          `Ordinal hanya mendukung operasi ($=, \\neq$), sedangkan interval menambahkan ($>, <$); operasi ($+, -$) sah pada keduanya.`,
+          `Ordinal mendukung pembedaan ($=, \\neq$) dan tingkatan ($>, <$), sedangkan interval menambahkan kesamaan jarak ($+, -$); operasi perbandingan ($\\times, :$) tetap tidak sah pada keduanya karena tidak ada nol mutlak.`,
+          `Jika dianggap interval, skor 4 berarti tepat dua kali lebih puas daripada skor 2; sedangkan pada ordinal tidak demikian.`,
+          `Kedua pandangan tersebut sama-sama melarang operasi tingkatan ($>, <$) karena skor berasal dari persepsi subjektif.`
+        ],
+        correct: 1,
+        explanation: `Sesuai Tabel 1.1 Modul 1: Skala Nominal ($=, \\neq$); Ordinal ($=, \\neq$ dan $>, <$); Interval ($=, \\neq$, $>, <$, dan $+, -$); Rasio (semuanya plus $\\times, :$). Oleh karena itu, perdebatan apakah skala Likert tergolong ordinal atau interval (menurut mayoritas ahli dianggap interval karena persepsi jarak antar kategori setara) berkaitan dengan keabsahan operasi jarak ($+, -$), namun keduanya tetap tidak memiliki nol mutlak sehingga perbandingan kelipatan ($\\times, :$) tidak berlaku.`,
+        analysis: `<ul><li><strong>Mengapa B benar:</strong> Merujuk langsung hierarki operasi aljabar pada Tabel 1.1 dan Contoh 1.14 ESPA412302.</li><li><strong>Kesalahan A:</strong> Terbalik menempatkan hierarki tingkatan dan jarak.</li><li><strong>Kesalahan C:</strong> Perbandingan dua kali lipat adalah sifat skala rasio, bukan interval.</li></ul>`
+      },
+
+      // ================= TOPIK 4 (2 Mudah, 2 Sedang, 1 Sulit) =================
+      {
+        id: 16,
+        topicId: 4,
+        difficulty: `Mudah`,
+        stem: `<p>Untuk menampilkan perbandingan <strong>persentase bagian terhadap keseluruhan</strong> dari beberapa kategori data kualitatif (misalnya proporsi empat jenis pelanggaran perikanan dalam satu tahun) tanpa menonjolkan besarnya angka absolut tiap jenis, bentuk penyajian visual yang paling sesuai adalah …</p>`,
+        options: [
+          `Diagram garis (<em>line chart</em>)`,
+          `Histogram`,
+          `Diagram lingkaran (<em>pie chart</em>)`,
+          `Tabel distribusi frekuensi berkelompok`
+        ],
+        correct: 2,
+        explanation: `Modul 1 KB 2 menjelaskan bahwa apabila kita ingin melihat perbandingan proporsi dari beberapa kategori data yang berbeda terhadap total keseluruhannya ($100\\%$ atau $360^\\circ$), maka digunakan <strong>diagram lingkaran (<em>pie chart</em>)</strong>.`,
+        analysis: `<ul><li><strong>Mengapa C benar:</strong> Juring lingkaran secara intuitif merepresentasikan bagian proporsional dari $360^\\circ$.</li><li><strong>Kesalahan A:</strong> Diagram garis cocok untuk data berkala (<em>time series</em>).</li><li><strong>Kesalahan B &amp; D:</strong> Histogram dan tabel kelas interval dipakai untuk data kuantitatif.</li></ul>`
+      },
+      {
+        id: 17,
+        topicId: 4,
+        difficulty: `Mudah`,
+        stem: `<p>Diketahui data jenis pelanggaran perikanan (Tabel 1.10 Modul 1): Tangkap dengan Bom = 10, <em>Ban of Gear</em> = 20, <em>Fishing ground &amp; gears</em> = 6, dan Tangkap dengan Listrik = 4 (Total = 40 kasus). Jika data tersebut disajikan dalam diagram lingkaran, berapakah persentase dan besar sudut pusat juring untuk kategori <strong><em>Fishing ground &amp; gears</em></strong>?</p>`,
+        options: [
+          `$10\\%$ dan $36^\\circ$`,
+          `$15\\%$ dan $54^\\circ$`,
+          `$25\\%$ dan $90^\\circ$`,
+          `$15\\%$ dan $36^\\circ$`
+        ],
+        correct: 1,
+        explanation: `Persentase kategori = $\\frac{6}{40} \\times 100\\% = 15\\%$. Besar sudut pusat juring = $\\frac{6}{40} \\times 360^\\circ = 0{,}15 \\times 360^\\circ = 54^\\circ$.`,
+        analysis: `<ul><li><strong>Mengapa B benar:</strong> Perhitungan proporsi terhadap $100\\%$ dan $360^\\circ$ tepat.</li><li><strong>Kesalahan A:</strong> Nilai untuk Tangkap dengan Listrik ($4/40$).</li><li><strong>Kesalahan C:</strong> Nilai untuk Tangkap dengan Bom ($10/40$).</li><li><strong>Kesalahan D:</strong> Persentase benar ($15\\%$), tetapi sudut juring salah dikalikan.</li></ul>`
+      },
+      {
+        id: 18,
+        topicId: 4,
+        difficulty: `Sedang`,
+        stem: `<p>Perhatikan potongan struktur tabel berikut yang meringkas armada kendaraan sebuah perusahaan:</p>`,
+        tableHtml: `<table class="mini-table"><thead><tr><th rowspan="2">Umur (th)</th><th colspan="3">Toyota</th><th colspan="3">Ford</th><th class="num" rowspan="2">Jumlah</th></tr><tr><th class="num">Sedan</th><th class="num">Bis</th><th class="num">Truk</th><th class="num">Sedan</th><th class="num">Bis</th><th class="num">Truk</th></tr></thead><tbody><tr><td>&lt; 1</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">3</td><td class="num">2</td><td class="num">11</td></tr><tr><td>1 – 2</td><td class="num">2</td><td class="num">3</td><td class="num">1</td><td class="num">1</td><td class="num">3</td><td class="num">5</td><td class="num">15</td></tr></tbody></table>`,
+        stemSuffix: `<p>Berdasarkan banyaknya karakteristik yang disajikan secara simultan, tabel di atas diklasifikasikan sebagai …</p>`,
+        options: [
+          `Tabel satu arah (<em>one-way table</em>)`,
+          `Tabel dua arah (<em>two-way table</em>)`,
+          `Tabel tiga arah (<em>three-way table</em>)`,
+          `Tabel distribusi frekuensi data tunggal`
+        ],
+        correct: 2,
+        explanation: `Klasifikasi arah tabel ditentukan oleh jumlah variabel/karakteristik yang dimuat. Tabel di atas menyajikan <strong>tiga karakteristik</strong> sekaligus, yaitu (1) Umur kendaraan, (2) Merek kendaraan (Toyota/Ford), dan (3) Jenis kendaraan (Sedan/Bis/Truk), sehingga disebut <strong>tabel tiga arah</strong> (Tabel 1.6 Modul 1).`,
+        analysis: `<ul><li><strong>Mengapa C benar:</strong> Memuat tiga dimensi pengelompokan (Umur &times; Merek &times; Jenis).</li><li><strong>Kesalahan A &amp; B:</strong> Tabel satu arah memuat 1 karakteristik; tabel dua arah memuat 2 karakteristik (seperti Negara &times; Jenis Medali).</li></ul>`
+      },
+      {
+        id: 19,
+        topicId: 4,
+        difficulty: `Sedang`,
+        stem: `<p>Pada Tabel Distribusi Frekuensi Produksi Ikan Tangkap (dengan ketelitian pengukuran hingga satuan 1 ton), kelas interval pertama tertulis <code>119 – 127</code> dan kelas kedua <code>128 – 136</code>. Berapakah berturut-turut <strong>tepi bawah</strong>, <strong>tepi atas</strong>, <strong>panjang kelas</strong>, dan <strong>titik tengah ($x_i$)</strong> kelas pertama?</p>`,
+        options: [
+          `Tepi: $118{,}5 - 127{,}5$; panjang kelas = $8$; $x_i = 123$`,
+          `Tepi: $118{,}5 - 127{,}5$; panjang kelas = $9$; $x_i = 123$`,
+          `Tepi: $119 - 127$; panjang kelas = $8$; $x_i = 123$`,
+          `Tepi: $118 - 128$; panjang kelas = $10$; $x_i = 122{,}5$`
+        ],
+        correct: 1,
+        explanation: `Dengan satuan ukuran terkecil $= 1$: Tepi bawah $= 119 - 0{,}5 = 118{,}5$ dan Tepi atas $= 127 + 0{,}5 = 127{,}5$. Panjang kelas $= \\text{Tepi atas} - \\text{Tepi bawah} = 127{,}5 - 118{,}5 = 9$. Titik tengah $x_1 = \\frac{119 + 127}{2} = 123$.`,
+        analysis: `<ul><li><strong>Mengapa B benar:</strong> Menggunakan tepi kelas yang memperhitungkan $0{,}5 \\times \\text{satuan terkecil}$.</li><li><strong>Kesalahan A &amp; C:</strong> Kekeliruan klasik menghitung panjang kelas dari $127 - 119 = 8$ (lupa mengikutsertakan kedua batas inklusif atau selisih tepi kelas).</li></ul>`
+      },
+      {
+        id: 20,
+        topicId: 4,
+        difficulty: `Sulit`,
+        stem: `<p>Sebuah gugus data produksi ikan tangkap ($n = 40$) memiliki nilai minimum $119$ dan maksimum $176$. Peneliti menerapkan kaidah empiris <strong>Sturgess</strong> $k = 1 + 3{,}3\\log_{10}(n)$ dengan $\\log_{10}(40) \\approx 1{,}602$, lalu memplot hasilnya ke dalam histogram di bawah ini. Berapakah banyak kelas $k$ (dibulatkan ke atas), panjang kelas $p$ (dibulatkan ke ganjil agar titik tengah bulat), serta interpretasi histogram yang tepat?</p>`,
+        visualType: `histogram`,
+        options: [
+          `$k = 6$ kelas, $p = 10$; histogram menunjukkan distribusi miring kiri ekstrem dengan dua modus terpisah.`,
+          `$k = 7$ kelas, $p = 9$; histogram menunjukkan distribusi unimodal (puncak tunggal pada kelas $146-154$), sebaran memusat dan cukup simetris, serta tidak terdapat <em>outlier</em> terisolasi.`,
+          `$k = 7$ kelas, $p = 8$; histogram mengindikasikan adanya dua kelas yang bersifat bimodus.`,
+          `$k = 6$ kelas, $p = 9$; histogram tidak dapat dipakai untuk melihat pemusatan dan penyebaran data.`
+        ],
+        correct: 1,
+        explanation: `Aturan Sturgess: $k = 1 + 3{,}3(1{,}602) = 1 + 5{,}2866 = 6{,}2866 \\rightarrow$ dibulatkan ke atas menjadi $k = 7$ kelas. Dengan $R = 176 - 119 = 57$, maka $p = \\frac{57}{7} \\approx 8{,}14$, dan dipilih bilangan ganjil $p = 9$ agar titik tengah bulat. Dari histogram (frekuensi 3, 6, 10, 11, 5, 3, 2) tampak satu puncak (unimodal) di kelas $146-154$ ($f=11$), sebaran cukup simetris, dan tidak ada batang pencilan terpisah.`,
+        analysis: `<ul><li><strong>Mengapa B benar:</strong> Tepat menghitung pembulatan ke atas Sturgess, pemilihan panjang kelas ganjil, dan pembacaan 3 fungsi histogram (pemusatan/sebaran, ada tidaknya <em>outlier</em>, dan bimodus).</li><li><strong>Kesalahan A &amp; D:</strong> Salah membulatkan $6{,}29$ ke bawah menjadi 6.</li><li><strong>Kesalahan C:</strong> Data hanya memiliki satu puncak ($f=11$), bukan bimodus.</li></ul>`
+      },
+
+      // ================= TOPIK 5 (1 Mudah, 3 Sedang, 1 Sulit) =================
+      {
+        id: 21,
+        topicId: 5,
+        difficulty: `Mudah`,
+        stem: `<p>Perhatikan data terurut target kontribusi sektor perikanan pada GDP nasional (dalam %) selama 15 tahun (Tabel 1.2 Modul 1):</p><div class="data-pill-row">2, &nbsp;2, &nbsp;3, &nbsp;4, &nbsp;4, &nbsp;4, &nbsp;5, &nbsp;5, &nbsp;6, &nbsp;7, &nbsp;7, &nbsp;7, &nbsp;7, &nbsp;8, &nbsp;12</div><p>Berapakah nilai <strong>median</strong> dan <strong>modus</strong> secara berturut-turut dari gugus data tersebut?</p>`,
+        options: [
+          `Median = $5{,}27\\%$ dan Modus = $4\\%$`,
+          `Median = $5\\%$ dan Modus = $7\\%$`,
+          `Median = $5{,}5\\%$ dan Modus = $7\\%$`,
+          `Median = $6\\%$ dan Modus = $4\\%$`
+        ],
+        correct: 1,
+        explanation: `Jumlah data $n = 15$ (ganjil). Posisi <strong>median</strong> berada pada urutan ke-$\\frac{15+1}{2} = 8$. Pada daftar terurut, nilai ke-8 adalah <strong>$5\\%$</strong>. Nilai yang paling sering muncul (<strong>modus</strong>) adalah <strong>$7\\%$</strong> yang muncul sebanyak 4 kali.`,
+        analysis: `<ul><li><strong>Mengapa B benar:</strong> Posisi tengah tepat di datum ke-8 ($5\\%$) dan frekuensi tertinggi milik nilai $7$ ($f=4$).</li><li><strong>Kesalahan A:</strong> $5{,}27\\%$ adalah nilai rata-rata ($79 / 15$), bukan median.</li><li><strong>Kesalahan C &amp; D:</strong> Salah menentukan indeks ke-8 pada data terurut.</li></ul>`
+      },
+      {
+        id: 22,
+        topicId: 5,
+        difficulty: `Sedang`,
+        stem: `<p>Catatan waktu tunggu pelayanan (menit) dari 10 pelanggan yang sudah diurutkan adalah:</p><div class="data-pill-row">3, &nbsp;4, &nbsp;5, &nbsp;5, &nbsp;6, &nbsp;6, &nbsp;7, &nbsp;8, &nbsp;8, &nbsp;38</div><p>Angka $38$ merupakan pencilan (<em>outlier</em>) yang menarik rata-rata biasa menjadi $9{,}0$ menit. Untuk memperoleh pusat data yang lebih kebal terhadap pencilan, hitunglah nilai <strong>10% trimmed mean</strong> (memangkas 10% pengamatan terkecil dan 10% pengamatan terbesar)!</p>`,
+        options: [
+          `$6{,}125$ menit`,
+          `$6{,}500$ menit`,
+          `$7{,}000$ menit`,
+          `$5{,}800$ menit`
+        ],
+        correct: 0,
+        explanation: `Dari $n = 10$ pengamatan, $10\\% \\times 10 = 1$ data dipangkas dari ujung bawah (<code>3</code>) dan $1$ data dari ujung atas (<code>38</code>). Tersisa 8 data: $4, 5, 5, 6, 6, 7, 8, 8$ dengan jumlah $49$. Maka $\\bar{x}_{\\text{trim }10\\%} = \\frac{49}{8} = 6{,}125$ menit.`,
+        analysis: `<ul><li><strong>Mengapa A benar:</strong> Pemangkasan simetris masing-masing 10% di kiri dan kanan menyisakan 8 nilai tengah yang dijumlahkan lalu dibagi 8.</li><li><strong>Kesalahan B, C, D:</strong> Kesalahan jumlah pemangkasan atau pembaginya tetap menggunakan 10 alih-alih 8.</li></ul>`
+      },
+      {
+        id: 23,
+        topicId: 5,
+        difficulty: `Sedang`,
+        stem: `<p>Diberikan gugus data terurut skor kuis 11 orang mahasiswa ($n = 11$):</p><div class="data-pill-row">45, &nbsp;50, &nbsp;55, &nbsp;60, &nbsp;65, &nbsp;70, &nbsp;75, &nbsp;80, &nbsp;85, &nbsp;90, &nbsp;95</div><p>Tentukanlah secara berturut-turut nilai <strong>Kuartil Pertama ($Q_1$)</strong>, <strong>Rentang Antar Kuartil ($\\text{IQR} = Q_3 - Q_1$)</strong>, dan <strong>Desil ke-5 ($D_5$)</strong>!</p>`,
+        options: [
+          `$Q_1 = 55$, $\\text{IQR} = 30$, $D_5 = 70$`,
+          `$Q_1 = 55$, $\\text{IQR} = 50$, $D_5 = 75$`,
+          `$Q_1 = 52{,}5$, $\\text{IQR} = 35$, $D_5 = 70$`,
+          `$Q_1 = 60$, $\\text{IQR} = 25$, $D_5 = 65$`
+        ],
+        correct: 0,
+        explanation: `<ul><li>Posisi $Q_1 = \\text{data ke-}\\frac{1(11+1)}{4} = \\text{ke-}3 \\rightarrow 55$.</li><li>Posisi $Q_3 = \\text{data ke-}\\frac{3(11+1)}{4} = \\text{ke-}9 \\rightarrow 85$.</li><li>$\\text{IQR} = Q_3 - Q_1 = 85 - 55 = 30$.</li><li>Posisi $D_5 = \\text{data ke-}\\frac{5(11+1)}{10} = \\text{ke-}6 \\rightarrow 70$ (yang juga sama dengan $P_{50}$, $Q_2$, dan Median).</li></ul>`,
+        analysis: `<ul><li><strong>Mengapa A benar:</strong> Seluruh letak ukuran posisi ($Q_1, Q_3, D_5$) terhitung tepat untuk $n = 11$.</li><li><strong>Kesalahan B:</strong> $50$ adalah <em>Range</em> total ($95 - 45$), bukan IQR.</li><li><strong>Kesalahan C &amp; D:</strong> Salah mengindeks posisi kuartil atau desil.</li></ul>`
+      },
+      {
+        id: 24,
+        topicId: 5,
+        difficulty: `Sedang`,
+        stem: `<p>Dari hasil pencatatan sampel 5 orang nelayan, diperoleh hasil tangkapan harian (dalam kg): <code>10, 12, 14, 16, 18</code>. Berapakah nilai <strong>varians sampel ($s^2$)</strong> dan <strong>simpangan baku sampel ($s$)</strong> dari gugus data tersebut?</p>`,
+        options: [
+          `$s^2 = 8$ dan $s = \\sqrt{8} \\approx 2{,}83\\text{ kg}$`,
+          `$s^2 = 10$ dan $s = \\sqrt{10} \\approx 3{,}16\\text{ kg}$`,
+          `$s^2 = 40$ dan $s = \\sqrt{40} \\approx 6{,}32\\text{ kg}$`,
+          `$s^2 = 12$ dan $s = \\sqrt{12} \\approx 3{,}46\\text{ kg}$`
+        ],
+        correct: 1,
+        explanation: `Rata-rata sampel $\\bar{x} = \\frac{10+12+14+16+18}{5} = 14$. Jumlah kuadrat simpangan $\\sum(x_i - \\bar{x})^2 = (-4)^2 + (-2)^2 + 0^2 + 2^2 + 4^2 = 16 + 4 + 0 + 4 + 16 = 40$. Karena berupa <strong>sampel</strong>, dibagi dengan $(n - 1) = 4$: $$s^2 = \\frac{40}{5-1} = 10, \\quad s = \\sqrt{10} \\approx 3{,}16\\text{ kg}$$`,
+        analysis: `<ul><li><strong>Mengapa B benar:</strong> Menggunakan pembagi derajat bebas $(n-1) = 4$ untuk penduga varians sampel tak bias.</li><li><strong>Kesalahan A:</strong> Membagi $40$ dengan $n = 5$ (rumus varians populasi $\\sigma^2$).</li><li><strong>Kesalahan C:</strong> Lupa membagi jumlah kuadrat deviasi ($40$) dengan $(n-1)$.</li></ul>`
+      },
+      {
+        id: 25,
+        topicId: 5,
+        difficulty: `Sulit`,
+        stem: `<p>Pak Dhani membandingkan kestabilan hasil tangkapan ikan di dua pelabuhan. Data Pelabuhan A menunjukkan rata-rata $\\bar{x}_A = 50\\text{ kg}$ dengan simpangan baku $s_A = 10\\text{ kg}$. Data Pelabuhan B menunjukkan rata-rata $\\bar{x}_B = 120\\text{ kg}$ dengan simpangan baku $s_B = 18\\text{ kg}$. Berdasarkan <strong>Koefisien Variasi ($KV$)</strong>, pelabuhan manakah yang hasil tangkapannya secara relatif lebih seragam (stabil)?</p>`,
+        options: [
+          `Pelabuhan A lebih stabil karena simpangan bakunya lebih kecil ($10 < 18$), dengan $KV_A = 20\\%$ dan $KV_B = 15\\%$.`,
+          `Pelabuhan B lebih stabil karena $KV_B = 15\\%$ lebih kecil dibandingkan $KV_A = 20\\%$.`,
+          `Pelabuhan A lebih stabil karena $KV_A = 5\\%$ lebih kecil daripada $KV_B = 6{,}67\\%$.`,
+          `Keduanya memiliki kestabilan relatif yang persis sama.`
+        ],
+        correct: 1,
+        explanation: `Saat membandingkan penyebaran dua kelompok dengan rata-rata berbeda jauh, digunakan ukuran penyebaran relatif yaitu Koefisien Variasi $KV = \\frac{s}{\\bar{x}} \\times 100\\%$. Diperoleh $KV_A = \\frac{10}{50} \\times 100\\% = 20\\%$ dan $KV_B = \\frac{18}{120} \\times 100\\% = 15\\%$. Karena $KV_B < KV_A$, hasil tangkapan di Pelabuhan B secara relatif lebih seragam.`,
+        analysis: `<ul><li><strong>Mengapa B benar:</strong> Membandingkan keragaman relatif ($KV$), bukan sekadar simpangan baku absolut ($s$).</li><li><strong>Kesalahan A:</strong> Menghitung $KV$ benar, tetapi menyimpulkan kestabilan hanya dari nilai absolut $s_A < s_B$.</li><li><strong>Kesalahan C:</strong> Terbalik membagi $\\bar{x} / s$ tanpa persentase tepat.</li></ul>`
+      },
+
+      // ================= TOPIK 6 (1 Mudah, 3 Sedang, 1 Sulit) =================
+      {
+        id: 26,
+        topicId: 6,
+        difficulty: `Mudah`,
+        stem: `<p>Suatu gugus data kuantitatif kontinu diketahui mengikuti <strong>distribusi normal</strong> ideal (kurva lonceng). Manakah sifat yang selalu berlaku pada kurva normal tersebut?</p>`,
+        options: [
+          `Nilai rata-rata selalu jauh lebih besar daripada median karena kurva miring ke kanan.`,
+          `Nilai <em>mean</em>, median, dan modus berimpit sama di titik pusat, serta kurva berbentuk simetris sempurna antara sisi kiri dan kanan.`,
+          `Seluruh data ($100\\%$) pasti berada di dalam selang $\\mu \\pm 1\\sigma$.`,
+          `Distribusi normal hanya berlaku untuk data berskala nominal.`
+        ],
+        correct: 1,
+        explanation: `Kurva sebaran normal (yang dimaknai oleh Karl Pearson dan berakar dari penemuan de Moivre) berbentuk lonceng simetris terhadap rata-rata $\\mu$. Karena simetris dan berpusat tunggal, nilai <strong>mean = median = modus</strong> berada di titik pusat yang sama.`,
+        analysis: `<ul><li><strong>Mengapa B benar:</strong> Menyebutkan dua ciri fundamental kurva normal: kesimetrisan dan kesamaan mean–median–modus.</li><li><strong>Kesalahan A:</strong> Kemiringan (<em>skewness</em>) kurva normal adalah nol.</li><li><strong>Kesalahan C:</strong> Pada $\\mu \\pm 1\\sigma$ hanya tercakup sekitar $68\\%$ data, bukan $100\\%$.</li></ul>`
+      },
+      {
+        id: 27,
+        topicId: 6,
+        difficulty: `Sedang`,
+        stem: `<p>Nilai ujian Statistika dari $1.000$ mahasiswa berdistribusi normal dengan rata-rata $\\mu = 72$ dan simpangan baku $\\sigma = 8$. Berdasarkan <strong>Aturan Empiris (Empirical Rule)</strong> pada ilustrasi kurva di bawah ini, berapakah perkiraan persentase dan banyaknya mahasiswa yang memperoleh nilai antara <strong>56 hingga 88</strong>?</p>`,
+        visualType: `normal`,
+        options: [
+          `Sekitar $68\\%$ atau $680$ mahasiswa`,
+          `Sekitar $95\\%$ atau $950$ mahasiswa`,
+          `Sekitar $99{,}7\\%$ atau $997$ mahasiswa`,
+          `Sekitar $47{,}5\\%$ atau $475$ mahasiswa`
+        ],
+        correct: 1,
+        explanation: `Hitung batas selang dalam satuan simpangan baku ($\\sigma = 8$): Batas bawah $56 = 72 - 2(8) = \\mu - 2\\sigma$ dan Batas atas $88 = 72 + 2(8) = \\mu + 2\\sigma$. Menurut Aturan Empiris ($68-95-99{,}7$), sekitar <strong>$95\\%$</strong> data berada dalam selang $\\mu \\pm 2\\sigma$, sehingga $95\\% \\times 1.000 = 950$ mahasiswa.`,
+        analysis: `<ul><li><strong>Mengapa B benar:</strong> Selang $[56, 88]$ tepat berjarak $\\pm 2\\sigma$ dari $\\mu = 72$.</li><li><strong>Kesalahan A:</strong> $68\\%$ berlaku untuk selang $\\mu \\pm 1\\sigma = [64, 80]$.</li><li><strong>Kesalahan C:</strong> $99{,}7\\%$ berlaku untuk $\\mu \\pm 3\\sigma = [48, 96]$.</li><li><strong>Kesalahan D:</strong> $47{,}5\\%$ hanya mencakup separuh sisi saja ($[72, 88]$).</li></ul>`
+      },
+      {
+        id: 28,
+        topicId: 6,
+        difficulty: `Sedang`,
+        stem: `<p>Diketahui dari $n = 5$ hasil pengamatan suatu sampel diperoleh $\\sum_{i=1}^{5} x_i = 20$ dan $\\sum_{i=1}^{5} x_i^2 = 100$. Dengan menerapkan sifat linearitas notasi sigma, berapakah nilai dari $\\sum_{i=1}^{5} (3x_i + 2)$?</p>`,
+        options: [
+          `$62$`,
+          `$70$`,
+          `$110$`,
+          `$310$`
+        ],
+        correct: 1,
+        explanation: `Gunakan sifat penjumlahan notasi sigma (MPDR5202 Modul 1 KB 3): $$\\sum_{i=1}^{n} (ax_i + b) = a\\sum_{i=1}^{n} x_i + n \\cdot b$$ Substitusi $n=5$, $a=3$, $b=2$, dan $\\sum x_i = 20$: $$3(20) + 5(2) = 60 + 10 = 70$$`,
+        analysis: `<ul><li><strong>Mengapa B benar:</strong> Konstanta $b = 2$ ikut dijumlahkan sebanyak $n = 5$ kali ($5 \\times 2 = 10$).</li><li><strong>Kesalahan A:</strong> Jebakan umum hanya menambahkan $+2$ sekali ($60 + 2 = 62$).</li><li><strong>Kesalahan C &amp; D:</strong> Keliru memakai nilai $\\sum x_i^2 = 100$ padahal ekspresinya linear dalam $x_i$.</li></ul>`
+      },
+      {
+        id: 29,
+        topicId: 6,
+        difficulty: `Sedang`,
+        stem: `<p>Menurut kaidah pembulatan bilangan dalam statistika (MPDR5202 Modul 1 KB 3), apabila angka tepat di sebelah kanan posisi yang dibulatkan adalah <code>5</code> tanpa diikuti angka selain nol, maka pembulatan diarahkan ke <strong>bilangan genap terdekat</strong>. Jika bilangan <code>14,250</code> dan <code>14,350</code> dibulatkan hingga satu angka di belakang koma, berapakah hasilnya berturut-turut?</p>`,
+        options: [
+          `<code>14,3</code> dan <code>14,4</code>`,
+          `<code>14,2</code> dan <code>14,3</code>`,
+          `<code>14,2</code> dan <code>14,4</code>`,
+          `<code>14,3</code> dan <code>14,3</code>`
+        ],
+        correct: 2,
+        explanation: `Aturan genap terdekat (<em>round half to even</em>) bertujuan menghindari bias pembulatan yang selalu naik pada kumpulan data besar:<ul><li><code>14,250</code>: angka persepuluhan adalah <code>2</code> (<strong>genap</strong>) diikuti tepat <code>50</code> $\\rightarrow$ tetap <strong><code>14,2</code></strong>.</li><li><code>14,350</code>: angka persepuluhan adalah <code>3</code> (<strong>ganjil</strong>) diikuti tepat <code>50</code> $\\rightarrow$ dibulatkan naik ke genap terdekat <strong><code>14,4</code></strong>.</li></ul>`,
+        analysis: `<ul><li><strong>Mengapa C benar:</strong> Kedua digit persepuluhan hasil akhir bernilai genap (<code>2</code> dan <code>4</code>).</li><li><strong>Kesalahan A:</strong> Memakai aturan naik otomatis biasa sehingga <code>14,250</code> menjadi ganjil <code>14,3</code>.</li><li><strong>Kesalahan B &amp; D:</strong> Salah satu hasil berakhir ganjil.</li></ul>`
+      },
+      {
+        id: 30,
+        topicId: 6,
+        difficulty: `Sulit`,
+        stem: `<p>Masih menggunakan distribusi normal nilai ujian dengan $\\mu = 72$ dan $\\sigma = 8$. Ditetapkan bahwa mahasiswa dengan nilai $\\ge 80$ berhak <strong>lulus otomatis</strong>, sedangkan nilai $&lt; 56$ wajib mengikuti <strong>remedial</strong>. Berdasarkan Aturan Empiris, berapakah perkiraan persentase mahasiswa yang lulus otomatis dan yang wajib remedial berturut-turut?</p>`,
+        options: [
+          `Lulus otomatis $\\approx 32\\%$ dan Remedial $\\approx 5\\%$`,
+          `Lulus otomatis $\\approx 16\\%$ dan Remedial $\\approx 2{,}5\\%$`,
+          `Lulus otomatis $\\approx 16\\%$ dan Remedial $\\approx 5\\%$`,
+          `Lulus otomatis $\\approx 34\\%$ dan Remedial $\\approx 2{,}5\\%$`
+        ],
+        correct: 1,
+        explanation: `<ul><li><strong>Lulus otomatis ($\\ge 80$):</strong> Nilai $80 = 72 + 8 = \\mu + 1\\sigma$. Area tengah $\\mu \\pm 1\\sigma$ mencakup $68\\%$, sehingga kedua ekor di luarnya berjumlah $100\\% - 68\\% = 32\\%$. Karena simetris, ekor kanan ($\\ge 80$) $= \\frac{32\\%}{2} = \\mathbf{16\\%}$.</li><li><strong>Remedial ($&lt; 56$):</strong> Nilai $56 = 72 - 16 = \\mu - 2\\sigma$. Area tengah $\\mu \\pm 2\\sigma$ mencakup $95\\%$, sehingga kedua ekor di luarnya berjumlah $5\\%$. Karena simetris, ekor kiri ($&lt; 56$) $= \\frac{5\\%}{2} = \\mathbf{2{,}5\\%}$.</li></ul>`,
+        analysis: `<ul><li><strong>Mengapa B benar:</strong> Membagi dua sisa luasan ekor kanan dan ekor kiri secara simetris.</li><li><strong>Kesalahan A &amp; C:</strong> Lupa membagi dua ($32\\%$ atau $5\\%$ adalah total kedua ekor sekaligus).</li><li><strong>Kesalahan D:</strong> $34\\%$ adalah luas antara $\\mu$ hingga $\\mu + 1\\sigma$ ($[72, 80]$), bukan area di atas $80$.</li></ul>`
+      }
+    ];
+
+    const FORMULA_TABS = [
+      {
+        title: `1. Konsep & Penggolongan`,
+        html: `
+          <div class="formula-card">
+            <h4>Statistika vs Statistik</h4>
+            <p><strong>Statistika</strong> adalah ilmu/prosedur pengumpulan, penyajian, analisis, dan penarikan kesimpulan data. <strong>Statistik</strong> adalah kumpulan fakta numerik atau ukuran karakteristik yang dihitung dari <em>sampel</em> (sedangkan ukuran populasi disebut <em>parameter</em>).</p>
+          </div>
+          <div class="formula-card">
+            <h4>Pembagian Menurut Tujuan &amp; Asumsi Sebaran</h4>
+            <ul>
+              <li><strong>Statistika Deskriptif:</strong> Meringkas &amp; menyajikan data (tabel, diagram, mean, median, simpangan baku) tanpa generalisasi ke populasi.</li>
+              <li><strong>Statistika Inferensial:</strong> Pendugaan parameter dan pengujian hipotesis populasi berdasarkan data sampel (penalaran induktif berbasis teori peluang).</li>
+              <li><strong>Statistika Parametrik:</strong> Mensyaratkan asumsi distribusi tertentu (misal normal &amp; homogen) dan data kuantitatif berskala interval/rasio (uji $Z, t, F$).</li>
+              <li><strong>Statistika Non-Parametrik:</strong> Bebas distribusi (<em>distribution-free</em>), dapat menganalisis data kualitatif (nominal, ordinal) maupun kuantitatif.</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        title: `2. Populasi & Sampling`,
+        html: `
+          <div class="formula-card">
+            <h4>Sensus vs Sampling</h4>
+            <p><strong>Populasi</strong> adalah seluruh elemen objek kajian (penelitiannya disebut <em>sensus</em>). <strong>Sampel</strong> adalah sebagian anggota populasi yang representatif. Alasan sampling: biaya lebih murah, waktu lebih cepat, akurasi lebih terjaga dari kelelahan pencacah, menghindari efek samping merusak (<em>destructive test</em>), serta mengatasi jumlah populasi yang tidak jelas/tak terbatas.</p>
+          </div>
+          <div class="formula-card">
+            <h4>6 Teknik Pengambilan Sampel</h4>
+            <ul>
+              <li><strong>Random Sample:</strong> Setiap anggota populasi punya peluang sama untuk terpilih.</li>
+              <li><strong>Stratified Sample:</strong> Populasi dibagi dalam strata homogen (misal pendidikan), lalu diambil sampel dari tiap strata.</li>
+              <li><strong>Systematic Sample:</strong> Memilih elemen berdasarkan jarak urutan tetap (misal setiap orang ke-10).</li>
+              <li><strong>Cluster Sample:</strong> Memilih klaster wilayah geografis secara acak, lalu mengobservasi <em>seluruh</em> elemen di dalam klaster terpilih.</li>
+              <li><strong>Representative Sample:</strong> Menjaga proporsi keterwakilan tiap golongan populasi.</li>
+              <li><strong>Convenience Sample:</strong> Mengambil unit yang paling mudah dijangkau (rawan bias).</li>
+            </ul>
+          </div>
+          <div class="formula-card">
+            <h4>Kesalahan Sampel (<em>Sampling Error</em>)</h4>
+            <p>$$e = \\hat{\\theta} - \\theta$$</p>
+            <p>Selisih antara penduga sampel ($\\hat{\\theta}$) dan parameter populasi ($\\theta$). Diperkecil dengan memperbesar ukuran sampel $n$, memilih teknik sampling yang tepat, dan menghindari bias sampel.</p>
+          </div>
+        `
+      },
+      {
+        title: `3. Data & Skala Ukur`,
+        html: `
+          <div class="formula-card">
+            <h4>Syarat &amp; Penggolongan Data</h4>
+            <p>Data yang baik harus <strong>reliabel</strong> (objektif <em>as it is</em>, representatif, kesalahan baku kecil) serta <strong>bermanfaat</strong> (relevan dan <em>up to date</em>).</p>
+            <ul>
+              <li><strong>Bentuk:</strong> Kualitatif (kategori non-numerik) vs Kuantitatif — terbagi menjadi <em>Diskrit</em> (hasil hitung bilangan bulat) dan <em>Kontinu</em> (hasil ukur, dapat pecahan).</li>
+              <li><strong>Sumber:</strong> Internal vs Eksternal; <em>Primer</em> (langsung: observasi, eksperimen, wawancara, kuesioner) vs <em>Sekunder</em> (olahan pihak lain/BPS).</li>
+              <li><strong>Waktu:</strong> <em>Cross section</em> (satu titik waktu) vs <em>Time series</em> / berkala (historis dari waktu ke waktu).</li>
+            </ul>
+          </div>
+          <div class="formula-card">
+            <h4>Matriks Sifat Skala Pengukuran (Tabel 1.1)</h4>
+            <table class="mini-table">
+              <thead>
+                <tr><th>Sifat</th><th>Operasi</th><th>Nominal</th><th>Ordinal</th><th>Interval</th><th>Rasio</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Membedakan</td><td>$= \\text{ dan } \\neq$</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr>
+                <tr><td>Tingkatan</td><td>$&gt; \\text{ dan } &lt;$</td><td>&ndash;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr>
+                <tr><td>Jarak tetap</td><td>$+ \\text{ dan } -$</td><td>&ndash;</td><td>&ndash;</td><td>&#10003;</td><td>&#10003;</td></tr>
+                <tr><td>Perbandingan (Nol mutlak)</td><td>$\\times \\text{ dan } :$</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&#10003;</td></tr>
+              </tbody>
+            </table>
+            <p>Contoh: Nominal (agama, kode pos), Ordinal (peringkat, tingkat kepuasan), Interval (suhu $^\\circ\\text{C}$, tahun Masehi), Rasio (suhu Kelvin, berat kg, gaji, lama belajar).</p>
+          </div>
+        `
+      },
+      {
+        title: `4. Penyajian Data`,
+        html: `
+          <div class="formula-card">
+            <h4>Penyusunan Tabel Distribusi Frekuensi</h4>
+            <p><strong>Jangkauan (Range):</strong> $R = X_{\\text{maks}} - X_{\\text{min}}$</p>
+            <p><strong>Aturan Sturgess (Banyak Kelas):</strong> $k = 1 + 3{,}3\\log_{10}(n)$ (dibulatkan ke atas)</p>
+            <p><strong>Panjang Kelas:</strong> $p = \\frac{R}{k}$ (umumnya dipilih bilangan ganjil agar titik tengah bulat)</p>
+            <p><strong>Tepi &amp; Titik Tengah Kelas:</strong></p>
+            <ul>
+              <li>$\\text{Tepi Bawah} = \\text{Batas Bawah} - 0{,}5 \\times \\text{satuan terkecil}$</li>
+              <li>$\\text{Tepi Atas} = \\text{Batas Atas} + 0{,}5 \\times \\text{satuan terkecil}$</li>
+              <li>$p = \\text{Tepi Atas} - \\text{Tepi Bawah}$ &nbsp;|&nbsp; $x_i = \\frac{1}{2}(\\text{Batas Bawah} + \\text{Batas Atas})$</li>
+            </ul>
+          </div>
+          <div class="formula-card">
+            <h4>Pemilihan Diagram &amp; Sudut Juring</h4>
+            <ul>
+              <li><strong>Data Kualitatif:</strong> Diagram batang (<em>bar chart</em>) &amp; diagram lingkaran (<em>pie chart</em>), dengan sudut pusat juring $= \\frac{f_i}{N} \\times 360^\\circ$.</li>
+              <li><strong>Data Kuantitatif &amp; Berkala:</strong> Diagram garis (<em>line chart</em> tunggal/berganda) dan Histogram (melihat pemusatan, sebaran, <em>outlier</em>, dan bimodus).</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        title: `5. Pemusatan & Penyebaran`,
+        html: `
+          <div class="formula-card">
+            <h4>Ukuran Pemusatan &amp; Letak Data</h4>
+            <p><strong>Mean Sampel:</strong> $\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i$ &nbsp;|&nbsp; <strong>Trimmed Mean:</strong> Pangkas $\\alpha\\%$ datum ekstrem di kedua ujung sebelum dirata-rata.</p>
+            <p><strong>Median ($Q_2$):</strong> Nilai tengah data terurut (jika $n$ ganjil di posisi $\\frac{n+1}{2}$). <strong>Modus:</strong> Nilai dengan frekuensi terbanyak.</p>
+            <p><strong>Kuartil ($Q_j$), Desil ($D_j$), Persentil ($P_j$)</strong> untuk data tunggal terurut:</p>
+            <p>Letak $Q_j = \\text{ke-}\\frac{j(n+1)}{4}$, &nbsp; Letak $D_j = \\text{ke-}\\frac{j(n+1)}{10}$, &nbsp; Letak $P_j = \\text{ke-}\\frac{j(n+1)}{100}$.</p>
+          </div>
+          <div class="formula-card">
+            <h4>Ukuran Penyebaran Data</h4>
+            <ul>
+              <li><strong>Rentang Antar Kuartil (IQR):</strong> $\\text{IQR} = Q_3 - Q_1$</li>
+              <li><strong>Varians &amp; Simpangan Baku Sampel:</strong> $s^2 = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}{n - 1}$, &nbsp; $s = \\sqrt{s^2}$</li>
+              <li><strong>Varians Populasi:</strong> $\\sigma^2 = \\frac{\\sum_{i=1}^{N}(x_i - \\mu)^2}{N}$</li>
+              <li><strong>Koefisien Variasi (KV):</strong> $KV = \\frac{s}{\\bar{x}} \\times 100\\%$ (membandingkan keragaman relatif dua kelompok).</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        title: `6. Normal, Sigma & Pembulatan`,
+        html: `
+          <div class="formula-card">
+            <h4>Sebaran Normal &amp; Aturan Empiris (68–95–99,7)</h4>
+            <p>Kurva normal bersifat simetris dengan $\\text{Mean} = \\text{Median} = \\text{Modus} = \\mu$:</p>
+            <ul>
+              <li>Sekitar <strong>$68\\%$</strong> data berada dalam $\\mu \\pm 1\\sigma$ (sisa $16\\%$ di tiap ekor luar).</li>
+              <li>Sekitar <strong>$95\\%$</strong> data berada dalam $\\mu \\pm 2\\sigma$ (sisa $2{,}5\\%$ di tiap ekor luar).</li>
+              <li>Sekitar <strong>$99{,}7\\%$</strong> data berada dalam $\\mu \\pm 3\\sigma$ (sisa $0{,}15\\%$ di tiap ekor luar).</li>
+            </ul>
+          </div>
+          <div class="formula-card">
+            <h4>Notasi Sigma &amp; Kaidah Pembulatan</h4>
+            <p>$$\\sum_{i=1}^{n} (ax_i + b) = a\\sum_{i=1}^{n} x_i + n\\cdot b$$</p>
+            <p><strong>Pembulatan Genap Terdekat (<em>Round Half to Even</em>):</strong> Jika digit yang dibuang tepat dimulai dengan angka $5$ diikuti nol saja ($50\\dots$), bulatkan ke angka <strong>genap</strong> terdekat (contoh: $14{,}250 \\rightarrow 14{,}2$; $14{,}350 \\rightarrow 14{,}4$).</p>
+          </div>
+        `
+      }
+    ];
+
+    const DEFAULT_EXAM_SECONDS = 2700;
+
+    let appState = {
+      mode: `practice`,
+      currentIdx: 0,
+      answers: {},
+      checked: {},
+      flagged: {},
+      navFilter: `all`,
+      examDuration: DEFAULT_EXAM_SECONDS,
+      timeRemaining: DEFAULT_EXAM_SECONDS,
+      practiceElapsed: 0,
+      submitted: false,
+      viewMode: `quiz`, // 'quiz' | 'report'
+      reviewFilter: `all` // 'all' | 'wrong'
+    };
+
+    let timerHandle = null;
+    let activeFormulaTab = 0;
+
+    function getVisualSvg(type) {
+      if (type === `histogram`) {
+        const bars = [
+          { lbl: `119–127`, f: 3 },
+          { lbl: `128–136`, f: 6 },
+          { lbl: `137–145`, f: 10 },
+          { lbl: `146–154`, f: 11, peak: true },
+          { lbl: `155–163`, f: 5 },
+          { lbl: `164–172`, f: 3 },
+          { lbl: `173–181`, f: 2 }
+        ];
+        const w = 560;
+        const h = 210;
+        const padL = 42;
+        const padB = 34;
+        const padT = 22;
+        const plotW = w - padL - 16;
+        const plotH = h - padT - padB;
+        const bw = plotW / bars.length;
+
+        let gridLines = ``;
+        [0, 3, 6, 9, 12].forEach(function (val) {
+          const y = padT + plotH - (val / 12) * plotH;
+          gridLines += `<line x1="${padL}" y1="${y}" x2="${w - 16}" y2="${y}" stroke="var(--outline-variant)" stroke-dasharray="2 3" />`;
+          gridLines += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">${val}</text>`;
+        });
+
+        let rects = ``;
+        bars.forEach(function (b, i) {
+          const x = padL + i * bw;
+          const bh = (b.f / 12) * plotH;
+          const y = padT + plotH - bh;
+          const fill = b.peak ? `var(--data-2)` : `var(--data-1)`;
+          rects += `<rect x="${x + 1}" y="${y}" width="${bw - 2}" height="${bh}" fill="${fill}" />`;
+          rects += `<text x="${x + bw / 2}" y="${y - 5}" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">${b.f}</text>`;
+          rects += `<text x="${x + bw / 2}" y="${padT + plotH + 16}" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">${b.lbl}</text>`;
+        });
+
+        return `
+          <div class="question-visual">
+            <svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Histogram Produksi Ikan Tangkap 40 tahun">
+              ${gridLines}
+              ${rects}
+              <line x1="${padL}" y1="${padT + plotH}" x2="${w - 16}" y2="${padT + plotH}" stroke="var(--on-surface)" stroke-width="1.5" />
+            </svg>
+            <div class="visual-caption">Ilustrasi Histogram Data Berkelompok Produksi Ikan Tangkap (n = 40, kelas puncak ditandai emas).</div>
+          </div>
+        `;
+      }
+
+      if (type === `normal`) {
+        const w = 560;
+        const h = 215;
+        const baseY = 165;
+        const centerX = 280;
+        const sigmaPx = 68;
+        const amp = 115;
+
+        let pathD = `M 40 ${baseY}`;
+        for (let px = 40; px <= 520; px += 4) {
+          const z = (px - centerX) / sigmaPx;
+          const y = baseY - amp * Math.exp(-0.5 * z * z);
+          pathD += ` L ${px} ${y.toFixed(2)}`;
+        }
+        pathD += ` L 520 ${baseY} Z`;
+
+        let twoSigmaD = `M ${centerX - 2 * sigmaPx} ${baseY}`;
+        for (let px = centerX - 2 * sigmaPx; px <= centerX + 2 * sigmaPx; px += 4) {
+          const z = (px - centerX) / sigmaPx;
+          const y = baseY - amp * Math.exp(-0.5 * z * z);
+          twoSigmaD += ` L ${px} ${y.toFixed(2)}`;
+        }
+        twoSigmaD += ` L ${centerX + 2 * sigmaPx} ${baseY} Z`;
+
+        const ticks = [
+          { z: -3, lbl: `48 (-3σ)` },
+          { z: -2, lbl: `56 (-2σ)` },
+          { z: -1, lbl: `64 (-1σ)` },
+          { z: 0, lbl: `72 (μ)` },
+          { z: 1, lbl: `80 (+1σ)` },
+          { z: 2, lbl: `88 (+2σ)` },
+          { z: 3, lbl: `96 (+3σ)` }
+        ];
+
+        let tickMarkup = ``;
+        ticks.forEach(function (t) {
+          const x = centerX + t.z * sigmaPx;
+          const yTop = baseY - amp * Math.exp(-0.5 * t.z * t.z);
+          tickMarkup += `<line x1="${x}" y1="${yTop}" x2="${x}" y2="${baseY + 4}" stroke="var(--on-surface)" stroke-dasharray="${t.z === 0 ? 'none' : '2 3'}" stroke-width="1" />`;
+          tickMarkup += `<text x="${x}" y="${baseY + 20}" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">${t.lbl}</text>`;
+        });
+
+        return `
+          <div class="question-visual">
+            <svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Kurva Normal Aturan Empiris mean 72 simpangan baku 8">
+              <path d="${pathD}" fill="var(--surface-container)" stroke="var(--on-surface-variant)" stroke-width="1.5" />
+              <path d="${twoSigmaD}" fill="var(--secondary-bg)" stroke="var(--data-1)" stroke-width="2" />
+              ${tickMarkup}
+              <line x1="40" y1="${baseY}" x2="520" y2="${baseY}" stroke="var(--on-surface)" stroke-width="1.5" />
+              <text x="${centerX}" y="96" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">Area ±1σ ≈ 68% | Area ±2σ ≈ 95%</text>
+            </svg>
+            <div class="visual-caption">Kurva Normal μ = 72, σ = 8 dengan arsiran rentang μ ± 2σ [56 – 88].</div>
+          </div>
+        `;
+      }
+      return ``;
+    }
+
+    function renderMath(el) {
+      if (!el) return;
+      if (typeof window.renderMathInElement === `function`) {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function showBanner(msg, tone) {
+      const banner = document.getElementById(`inline-banner`);
+      const textEl = document.getElementById(`inline-banner-text`);
+      if (!banner || !textEl) return;
+      banner.className = `inline-banner visible`;
+      if (tone === `warning`) banner.classList.add(`is-warning`);
+      if (tone === `error`) banner.classList.add(`is-error`);
+      textEl.textContent = msg;
+    }
+
+    function hideBanner() {
+      const banner = document.getElementById(`inline-banner`);
+      if (banner) banner.classList.remove(`visible`);
+    }
+
+    function formatTime(totalSeconds) {
+      const sec = Math.max(0, Math.floor(totalSeconds));
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      const mm = m < 10 ? `0` + m : String(m);
+      const ss = s < 10 ? `0` + s : String(s);
+      return mm + `:` + ss;
+    }
+
+    function updateTimerUI() {
+      const labelEl = document.getElementById(`timer-label`);
+      const displayEl = document.getElementById(`timer-display`);
+      const textEl = document.getElementById(`timer-text`);
+      if (!labelEl || !displayEl || !textEl) return;
+
+      if (appState.mode === `exam`) {
+        labelEl.textContent = appState.submitted ? `Sisa Waktu Ujian` : `Sisa Waktu Ujian`;
+        textEl.textContent = formatTime(appState.timeRemaining);
+        if (appState.timeRemaining <= 300 && !appState.submitted) {
+          displayEl.classList.add(`is-urgent`);
+        } else {
+          displayEl.classList.remove(`is-urgent`);
+        }
+      } else {
+        labelEl.textContent = `Waktu Latihan`;
+        textEl.textContent = formatTime(appState.practiceElapsed);
+        displayEl.classList.remove(`is-urgent`);
+      }
+    }
+
+    function startTimerLoop() {
+      if (timerHandle) clearInterval(timerHandle);
+      timerHandle = setInterval(function () {
+        if (appState.submitted) return;
+        if (appState.mode === `exam`) {
+          if (appState.timeRemaining > 0) {
+            appState.timeRemaining -= 1;
+            updateTimerUI();
+            if (appState.timeRemaining % 15 === 0) persistState();
+            if (appState.timeRemaining === 300) {
+              showBanner(`Perhatian: Waktu ujian tersisa 5 menit lagi.`, `warning`);
+            }
+            if (appState.timeRemaining <= 0) {
+              finalizeQuiz(true);
+            }
+          }
+        } else {
+          appState.practiceElapsed += 1;
+          updateTimerUI();
+          if (appState.practiceElapsed % 20 === 0) persistState();
+        }
+      }, 1000);
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence transport errors safely
+      }
+    }
+
+    function getCounts() {
+      let answered = 0;
+      let flagged = 0;
+      QUESTIONS.forEach(function (q) {
+        if (appState.answers[q.id] !== undefined) answered += 1;
+        if (appState.flagged[q.id]) flagged += 1;
+      });
+      return {
+        answered: answered,
+        flagged: flagged,
+        remaining: QUESTIONS.length - answered
+      };
+    }
+
+    function renderModeControls() {
+      const btnP = document.getElementById(`btn-mode-practice`);
+      const btnE = document.getElementById(`btn-mode-exam`);
+      const durGrp = document.getElementById(`exam-duration-group`);
+      const durSel = document.getElementById(`exam-duration-select`);
+      const navTag = document.getElementById(`nav-mode-tag`);
+      const finishText = document.getElementById(`btn-finish-text`);
+
+      if (btnP) btnP.classList.toggle(`active`, appState.mode === `practice`);
+      if (btnE) btnE.classList.toggle(`active`, appState.mode === `exam`);
+      if (durGrp) durGrp.style.display = appState.mode === `exam` ? `flex` : `none`;
+      if (durSel) {
+        durSel.value = String(appState.examDuration);
+        durSel.disabled = appState.submitted;
+      }
+      if (navTag) {
+        navTag.textContent = appState.submitted
+          ? `Tinjauan`
+          : (appState.mode === `exam` ? `Mode Ujian` : `Mode Latihan`);
+      }
+      if (finishText) {
+        finishText.textContent = appState.submitted ? `Lihat Laporan` : `Selesaikan & Nilai`;
+      }
+    }
+
+    function renderNavigator() {
+      const counts = getCounts();
+      const headerMeta = document.getElementById(`header-progress-meta`);
+      const statAns = document.getElementById(`stat-answered`);
+      const statFlag = document.getElementById(`stat-flagged`);
+      const statRem = document.getElementById(`stat-remaining`);
+      const progFill = document.getElementById(`nav-progress-fill`);
+      const navGrid = document.getElementById(`nav-grid`);
+
+      if (headerMeta) headerMeta.textContent = `Progres: ` + counts.answered + ` / ` + QUESTIONS.length + ` Terjawab`;
+      if (statAns) statAns.textContent = String(counts.answered);
+      if (statFlag) statFlag.textContent = String(counts.flagged);
+      if (statRem) statRem.textContent = String(counts.remaining);
+      if (progFill) progFill.style.width = Math.round((counts.answered / QUESTIONS.length) * 100) + `%`;
+
+      const fltAll = document.getElementById(`flt-all`);
+      const fltUn = document.getElementById(`flt-unanswered`);
+      const fltFl = document.getElementById(`flt-flagged`);
+      if (fltAll) fltAll.classList.toggle(`active`, appState.navFilter === `all`);
+      if (fltUn) fltUn.classList.toggle(`active`, appState.navFilter === `unanswered`);
+      if (fltFl) fltFl.classList.toggle(`active`, appState.navFilter === `flagged`);
+
+      if (!navGrid) return;
+      let html = ``;
+      let visibleCount = 0;
+
+      QUESTIONS.forEach(function (q, idx) {
+        const isAnswered = appState.answers[q.id] !== undefined;
+        const isFlagged = Boolean(appState.flagged[q.id]);
+        const isChecked = Boolean(appState.checked[q.id]) || appState.submitted;
+
+        if (appState.navFilter === `unanswered` && isAnswered) return;
+        if (appState.navFilter === `flagged` && !isFlagged) return;
+        if (appState.reviewFilter === `wrong` && appState.submitted && appState.answers[q.id] === q.correct) return;
+
+        visibleCount += 1;
+        let cls = `nav-num-btn`;
+        if (idx === appState.currentIdx) cls += ` is-current`;
+        if (isFlagged) cls += ` is-flagged`;
+
+        if (isChecked) {
+          if (appState.answers[q.id] === q.correct) {
+            cls += ` is-correct`;
+          } else if (isAnswered || appState.submitted) {
+            cls += ` is-incorrect`;
+          }
+        } else if (isAnswered) {
+          cls += ` is-answered`;
+        }
+
+        const numLabel = idx + 1 < 10 ? `0` + (idx + 1) : String(idx + 1);
+        html += `<button type="button" class="${cls}" onclick="jumpToQuestion(${idx})" aria-label="Soal ${idx + 1}">${numLabel}</button>`;
+      });
+
+      if (visibleCount === 0) {
+        html = `<div style="grid-column: 1 / -1; font-size: 0.875rem; color: var(--on-surface-variant); padding: var(--space-sm) 0;">Tidak ada butir soal pada filter ini.</div>`;
+      }
+      navGrid.innerHTML = html;
+    }
+
+    function renderActiveQuestion() {
+      const q = QUESTIONS[appState.currentIdx];
+      if (!q) return;
+      const topic = TOPICS.find(function (t) { return t.id === q.topicId; }) || TOPICS[0];
+
+      const idxBadge = document.getElementById(`q-index-badge`);
+      const topicBadge = document.getElementById(`q-topic-badge`);
+      const diffBadge = document.getElementById(`q-diff-badge`);
+      const flagBtn = document.getElementById(`btn-flag-question`);
+      const flagText = document.getElementById(`btn-flag-text`);
+      const stemEl = document.getElementById(`q-stem`);
+      const visEl = document.getElementById(`q-visual-container`);
+      const optsEl = document.getElementById(`q-options`);
+      const checkBtn = document.getElementById(`btn-check-answer`);
+      const prevBtn = document.getElementById(`btn-prev-q`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+      const fbEl = document.getElementById(`q-feedback`);
+
+      const numStr = appState.currentIdx + 1 < 10 ? `0` + (appState.currentIdx + 1) : String(appState.currentIdx + 1);
+      if (idxBadge) idxBadge.textContent = `SOAL ` + numStr + ` / ` + QUESTIONS.length;
+      if (topicBadge) topicBadge.textContent = topic.short;
+
+      if (diffBadge) {
+        diffBadge.textContent = q.difficulty;
+        diffBadge.className = `diff-badge`;
+        if (q.difficulty === `Mudah`) diffBadge.classList.add(`diff-mudah`);
+        else if (q.difficulty === `Sedang`) diffBadge.classList.add(`diff-sedang`);
+        else diffBadge.classList.add(`diff-sulit`);
+      }
+
+      const isFlagged = Boolean(appState.flagged[q.id]);
+      if (flagBtn) flagBtn.classList.toggle(`is-flagged`, isFlagged);
+      if (flagText) flagText.textContent = isFlagged ? `Ditandai Ragu-Ragu` : `Tandai Ragu-Ragu`;
+
+      let stemContent = q.stem;
+      if (q.tableHtml) stemContent += q.tableHtml;
+      if (q.stemSuffix) stemContent += q.stemSuffix;
+      if (stemEl) stemEl.innerHTML = stemContent;
+
+      if (visEl) {
+        visEl.innerHTML = q.visualType ? getVisualSvg(q.visualType) : ``;
+      }
+
+      const selectedOpt = appState.answers[q.id];
+      const isChecked = (appState.mode === `practice` && Boolean(appState.checked[q.id])) || appState.submitted;
+      const letters = [`A`, `B`, `C`, `D`];
+
+      if (optsEl) {
+        let optHtml = ``;
+        q.options.forEach(function (optText, optIdx) {
+          let cls = `option-btn`;
+          let statusIcon = ``;
+          if (isChecked) {
+            if (optIdx === q.correct) {
+              cls += ` is-correct`;
+              statusIcon = `<span class="option-status-icon" style="color: var(--positive);"><i data-lucide="check-circle-2" aria-hidden="true"></i></span>`;
+            } else if (optIdx === selectedOpt && selectedOpt !== q.correct) {
+              cls += ` is-incorrect`;
+              statusIcon = `<span class="option-status-icon" style="color: var(--error);"><i data-lucide="x-circle" aria-hidden="true"></i></span>`;
+            }
+          } else if (optIdx === selectedOpt) {
+            cls += ` is-selected`;
+          }
+
+          optHtml += `
+            <button type="button" class="${cls}" role="radio" aria-checked="${optIdx === selectedOpt ? 'true' : 'false'}" ${isChecked ? 'disabled' : ''} onclick="selectOption(${optIdx})">
+              <span class="option-key">${letters[optIdx]}</span>
+              <span class="option-text">${optText}</span>
+              ${statusIcon}
+            </button>
+          `;
+        });
+        optsEl.innerHTML = optHtml;
+      }
+
+      if (prevBtn) prevBtn.disabled = appState.currentIdx === 0;
+      if (nextBtn) nextBtn.disabled = appState.currentIdx === QUESTIONS.length - 1;
+
+      if (checkBtn) {
+        if (appState.mode === `exam` && !appState.submitted) {
+          checkBtn.style.display = `none`;
+        } else if (isChecked) {
+          checkBtn.style.display = `inline-flex`;
+          checkBtn.disabled = true;
+          checkBtn.innerHTML = `<i data-lucide="check" aria-hidden="true"></i><span>Sudah Diperiksa</span>`;
+        } else {
+          checkBtn.style.display = `inline-flex`;
+          checkBtn.disabled = selectedOpt === undefined;
+          checkBtn.innerHTML = `<i data-lucide="check-circle-2" aria-hidden="true"></i><span>Periksa Jawaban</span>`;
+        }
+      }
+
+      if (fbEl) {
+        if (isChecked) {
+          const isCorrect = selectedOpt === q.correct;
+          const isUnanswered = selectedOpt === undefined;
+          let verdictCls = isUnanswered ? `is-unanswered` : (isCorrect ? `is-correct` : `is-incorrect`);
+          let verdictIcon = isUnanswered ? `help-circle` : (isCorrect ? `check-circle-2` : `x-circle`);
+          let verdictTitle = isUnanswered
+            ? `Belum Dijawab`
+            : (isCorrect ? `Jawaban Anda Tepat` : `Jawaban Kurang Tepat`);
+          let verdictSub = isUnanswered
+            ? `Kunci jawaban yang benar adalah opsi ${letters[q.correct]}.`
+            : (isCorrect
+                ? `Anda memilih opsi ${letters[selectedOpt]} dengan tepat.`
+                : `Anda memilih opsi ${letters[selectedOpt]}, sedangkan kunci jawaban yang benar adalah opsi ${letters[q.correct]}.`);
+
+          fbEl.innerHTML = `
+            <div class="feedback-verdict ${verdictCls}">
+              <i data-lucide="${verdictIcon}" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"></i>
+              <div>
+                <p class="verdict-title">${verdictTitle}</p>
+                <p class="verdict-sub">${verdictSub}</p>
+              </div>
+            </div>
+            <div class="solution-grid">
+              <div class="solution-block">
+                <div class="solution-heading">Pembahasan Konseptual</div>
+                <div class="solution-body">${q.explanation}</div>
+              </div>
+              <div class="solution-block is-analysis">
+                <div class="solution-heading">Analisis Solusi &amp; Bedah Opsi</div>
+                <div class="solution-body">${q.analysis}</div>
+              </div>
+            </div>
+          `;
+          fbEl.style.display = `block`;
+        } else {
+          fbEl.innerHTML = ``;
+          fbEl.style.display = `none`;
+        }
+      }
+
+      renderMath(stemEl);
+      renderMath(optsEl);
+      renderMath(fbEl);
+      refreshIcons();
+    }
+
+    function renderViewVisibility() {
+      const ws = document.getElementById(`quiz-workspace`);
+      const rep = document.getElementById(`report-section`);
+      if (!ws || !rep) return;
+
+      if (appState.viewMode === `report`) {
+        ws.style.display = `none`;
+        rep.classList.add(`visible`);
+        renderEvaluationReport();
+      } else {
+        ws.style.display = `grid`;
+        rep.classList.remove(`visible`);
+        renderActiveQuestion();
+        renderNavigator();
+      }
+      renderModeControls();
+      updateTimerUI();
+      refreshIcons();
+    }
+
+    function computeReportStats() {
+      let totalCorrect = 0;
+      const diffStats = {
+        Mudah: { total: 0, correct: 0 },
+        Sedang: { total: 0, correct: 0 },
+        Sulit: { total: 0, correct: 0 }
+      };
+      const topicStats = TOPICS.map(function (t) {
+        return {
+          id: t.id,
+          short: t.short,
+          name: t.name,
+          total: 0,
+          correct: 0
+        };
+      });
+
+      QUESTIONS.forEach(function (q) {
+        const isCorrect = appState.answers[q.id] === q.correct;
+        if (isCorrect) totalCorrect += 1;
+
+        diffStats[q.difficulty].total += 1;
+        if (isCorrect) diffStats[q.difficulty].correct += 1;
+
+        const tObj = topicStats.find(function (ts) { return ts.id === q.topicId; });
+        if (tObj) {
+          tObj.total += 1;
+          if (isCorrect) tObj.correct += 1;
+        }
+      });
+
+      const score = (totalCorrect / QUESTIONS.length) * 100;
+      return {
+        totalCorrect: totalCorrect,
+        score: score,
+        diffStats: diffStats,
+        topicStats: topicStats
+      };
+    }
+
+    function getMasteryLevel(score) {
+      if (score >= 90) {
+        return {
+          label: `Baik Sekali (90–100%)`,
+          cls: `mastery-excellent`,
+          note: `Penguasaan materi Modul 1–3 sangat solid. Anda telah melampaui batas ketuntasan 80% dan siap melanjutkan ke modul statistika lanjutan.`
+        };
+      }
+      if (score >= 80) {
+        return {
+          label: `Baik (80–89%)`,
+          cls: `mastery-good`,
+          note: `Selamat! Anda memenuhi target penguasaan ≥ 80% sesuai pedoman Modul 1. Tinjau kembali beberapa butir yang keliru untuk penyempurnaan.`
+        };
+      }
+      if (score >= 70) {
+        return {
+          label: `Cukup (70–79%)`,
+          cls: `mastery-fair`,
+          note: `Penguasaan masih sedikit di bawah batas 80%. Pelajari ulang topik yang akurasinya di bawah 80% menggunakan menu Rangkuman & Rumus.`
+        };
+      }
+      return {
+        label: `Kurang (< 70%)`,
+        cls: `mastery-poor`,
+        note: `Anda disarankan mengulang materi Kegiatan Belajar 1–3 terlebih dahulu, terutama pada topik prioritas di tabel analisis.`
+      };
+    }
+
+    function renderEvaluationReport() {
+      const stats = computeReportStats();
+      const mastery = getMasteryLevel(stats.score);
+
+      const repScore = document.getElementById(`rep-score`);
+      const repBadge = document.getElementById(`rep-mastery-badge`);
+      const repRec = document.getElementById(`rep-recommendation`);
+      const repCorrect = document.getElementById(`rep-correct-count`);
+      const repAcc = document.getElementById(`rep-accuracy`);
+      const repDur = document.getElementById(`rep-duration`);
+      const repDiff = document.getElementById(`rep-diff-summary`);
+      const repMeta = document.getElementById(`report-meta-line`);
+
+      const scoreStr = stats.score.toFixed(1).replace(`.`, `,`);
+      if (repScore) repScore.textContent = scoreStr;
+      if (repBadge) {
+        repBadge.textContent = mastery.label;
+        repBadge.className = `mastery-pill ` + mastery.cls;
+      }
+      if (repRec) repRec.textContent = mastery.note;
+      if (repCorrect) repCorrect.textContent = stats.totalCorrect + ` / ` + QUESTIONS.length;
+      if (repAcc) repAcc.textContent = Math.round(stats.score) + `%`;
+
+      const usedSec = appState.mode === `exam`
+        ? Math.max(0, appState.examDuration - appState.timeRemaining)
+        : appState.practiceElapsed;
+      if (repDur) repDur.textContent = formatTime(usedSec);
+
+      const mPct = Math.round((stats.diffStats.Mudah.correct / stats.diffStats.Mudah.total) * 100);
+      const sPct = Math.round((stats.diffStats.Sedang.correct / stats.diffStats.Sedang.total) * 100);
+      const hPct = Math.round((stats.diffStats.Sulit.correct / stats.diffStats.Sulit.total) * 100);
+      if (repDiff) repDiff.textContent = `M:${mPct}% · S:${sPct}% · H:${hPct}%`;
+      if (repMeta) {
+        repMeta.textContent = (appState.mode === `exam` ? `Mode Ujian` : `Mode Latihan`) + ` · 30 Butir Soal · Durasi ` + formatTime(usedSec);
+      }
+
+      // Render SVG Bar Chart
+      const chartEl = document.getElementById(`topic-chart-container`);
+      if (chartEl) {
+        const w = 520;
+        const rowH = 42;
+        const padL = 175;
+        const padR = 52;
+        const padT = 18;
+        const barAreaW = w - padL - padR;
+        const h = padT + stats.topicStats.length * rowH + 26;
+        const targetX = padL + 0.8 * barAreaW;
+
+        let rowsSvg = ``;
+        stats.topicStats.forEach(function (ts, i) {
+          const pct = Math.round((ts.correct / ts.total) * 100);
+          const y = padT + i * rowH;
+          const bw = (pct / 100) * barAreaW;
+          const fill = pct >= 80 ? `var(--data-1)` : (pct >= 60 ? `var(--data-2)` : `var(--data-4)`);
+
+          rowsSvg += `<text x="${padL - 10}" y="${y + 18}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">${ts.short}</text>`;
+          rowsSvg += `<rect x="${padL}" y="${y + 6}" width="${barAreaW}" height="18" fill="var(--surface-container)" rx="2" />`;
+          rowsSvg += `<rect x="${padL}" y="${y + 6}" width="${bw}" height="18" fill="${fill}" rx="2" />`;
+          rowsSvg += `<text x="${padL + bw + 8}" y="${y + 19}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">${pct}%</text>`;
+        });
+
+        chartEl.innerHTML = `
+          <svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Grafik akurasi penguasaan per topik">
+            ${rowsSvg}
+            <line x1="${targetX}" y1="${padT - 4}" x2="${targetX}" y2="${h - 24}" stroke="var(--on-surface)" stroke-dasharray="3 3" stroke-width="1.5" />
+            <text x="${targetX}" y="${h - 8}" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Target 80%</text>
+          </svg>
+        `;
+      }
+
+      // Render Topic Analysis Table
+      const tbody = document.getElementById(`rep-topic-tbody`);
+      if (tbody) {
+        let rowsHtml = ``;
+        stats.topicStats.forEach(function (ts) {
+          const pct = Math.round((ts.correct / ts.total) * 100);
+          let stText = `Tuntas`;
+          let stCls = `mastery-excellent`;
+          if (pct < 60) {
+            stText = `Prioritas Ulang`;
+            stCls = `mastery-poor`;
+          } else if (pct < 80) {
+            stText = `Perlu Pendalaman`;
+            stCls = `mastery-fair`;
+          }
+
+          rowsHtml += `
+            <tr>
+              <td><strong>${ts.name}</strong></td>
+              <td class="num">${ts.correct} / ${ts.total}</td>
+              <td class="num">${pct}%</td>
+              <td><span class="mastery-pill ${stCls}" style="font-size: 0.6875rem;">${stText}</span></td>
+            </tr>
+          `;
+        });
+        tbody.innerHTML = rowsHtml;
+      }
+    }
+
+    // ================= INTERACTIVE HANDLERS (HOISTED FUNCTIONS) =================
+
+    function selectOption(optIdx) {
+      const q = QUESTIONS[appState.currentIdx];
+      if (!q) return;
+      if (appState.submitted) return;
+      if (appState.mode === `practice` && appState.checked[q.id]) return;
+
+      appState.answers[q.id] = optIdx;
+      hideBanner();
+      renderActiveQuestion();
+      renderNavigator();
+      persistState();
+    }
+
+    function checkCurrentAnswer() {
+      const q = QUESTIONS[appState.currentIdx];
+      if (!q) return;
+      if (appState.answers[q.id] === undefined) {
+        showBanner(`Pilih salah satu opsi jawaban terlebih dahulu sebelum memeriksa.`, `warning`);
+        return;
+      }
+      appState.checked[q.id] = true;
+      renderActiveQuestion();
+      renderNavigator();
+      persistState();
+    }
+
+    function toggleFlagCurrent() {
+      const q = QUESTIONS[appState.currentIdx];
+      if (!q) return;
+      appState.flagged[q.id] = !appState.flagged[q.id];
+      renderActiveQuestion();
+      renderNavigator();
+      persistState();
+    }
+
+    function navigateStep(delta) {
+      const next = appState.currentIdx + delta;
+      if (next >= 0 && next < QUESTIONS.length) {
+        appState.currentIdx = next;
+        renderActiveQuestion();
+        renderNavigator();
+        persistState();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      if (idx >= 0 && idx < QUESTIONS.length) {
+        appState.currentIdx = idx;
+        renderActiveQuestion();
+        renderNavigator();
+        persistState();
+      }
+    }
+
+    function setNavFilter(flt) {
+      appState.navFilter = flt;
+      renderNavigator();
+      persistState();
+    }
+
+    function switchMode(newMode) {
+      if (appState.mode === newMode) return;
+      if (appState.submitted) {
+        showBanner(`Kuis telah diselesaikan. Tekan tombol Reset dua kali jika ingin memulai sesi baru.`, `warning`);
+        return;
+      }
+      appState.mode = newMode;
+      appState.viewMode = `quiz`;
+      if (newMode === `exam`) {
+        showBanner(`Mode Ujian aktif: Jawaban disimpan tanpa pembahasan instan dan timer hitung mundur berjalan.`, `info`);
+      } else {
+        showBanner(`Mode Latihan aktif: Anda dapat memeriksa jawaban dan membaca analisis solusi per butir soal.`, `info`);
+      }
+      renderViewVisibility();
+      persistState();
+    }
+
+    function changeExamDuration(secStr) {
+      const sec = parseInt(secStr, 10);
+      if (isNaN(sec)) return;
+      appState.examDuration = sec;
+      appState.timeRemaining = sec;
+      updateTimerUI();
+      persistState();
+    }
+
+    function requestFinishQuiz(btn) {
+      if (appState.submitted) {
+        appState.viewMode = `report`;
+        renderViewVisibility();
+        return;
+      }
+      const counts = getCounts();
+      if (counts.remaining > 0 && btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = document.getElementById(`btn-finish-text`);
+        if (span) span.textContent = `Konfirmasi Selesai (${counts.remaining} kosong)`;
+        showBanner(`Masih ada ${counts.remaining} soal belum dijawab. Klik sekali lagi untuk mengakhiri dan menilai.`, `warning`);
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === `true` && !appState.submitted) {
+            btn.dataset.armed = `false`;
+            if (span) span.textContent = `Selesaikan & Nilai`;
+          }
+        }, 5000);
+        return;
+      }
+      if (btn) btn.dataset.armed = `false`;
+      finalizeQuiz(false);
+    }
+
+    function finalizeQuiz(fromTimeout) {
+      appState.submitted = true;
+      appState.viewMode = `report`;
+      QUESTIONS.forEach(function (q) {
+        appState.checked[q.id] = true;
+      });
+      if (fromTimeout) {
+        showBanner(`Waktu ujian telah habis! Jawaban Anda otomatis diperiksa dan laporan evaluasi ditampilkan.`, `error`);
+      } else {
+        hideBanner();
+      }
+      renderViewVisibility();
+      persistState();
+    }
+
+    function backToQuiz(filterMode) {
+      appState.viewMode = `quiz`;
+      appState.reviewFilter = filterMode || `all`;
+      if (filterMode === `wrong`) {
+        const firstWrongIdx = QUESTIONS.findIndex(function (q) {
+          return appState.answers[q.id] !== q.correct;
+        });
+        if (firstWrongIdx >= 0) {
+          appState.currentIdx = firstWrongIdx;
+          showBanner(`Menampilkan peninjauan soal yang masih keliru atau kosong.`, `info`);
+        } else {
+          appState.reviewFilter = `all`;
+          showBanner(`Semua jawaban Anda tepat! Menampilkan seluruh pembahasan soal.`, `info`);
+        }
+      } else {
+        appState.reviewFilter = `all`;
+      }
+      renderViewVisibility();
+      persistState();
+    }
+
+    function requestResetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>Klik Lagi untuk Reset</span>`;
+        refreshIcons();
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reset</span>`;
+            refreshIcons();
+          }
+        }, 4500);
+        return;
+      }
+
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reset</span>`;
+      }
+
+      const preservedDur = appState.examDuration || DEFAULT_EXAM_SECONDS;
+      const preservedMode = appState.mode || `practice`;
+      appState = {
+        mode: preservedMode,
+        currentIdx: 0,
+        answers: {},
+        checked: {},
+        flagged: {},
+        navFilter: `all`,
+        examDuration: preservedDur,
+        timeRemaining: preservedDur,
+        practiceElapsed: 0,
+        submitted: false,
+        viewMode: `quiz`,
+        reviewFilter: `all`
+      };
+      const finBtn = document.getElementById(`btn-finish-quiz`);
+      if (finBtn) finBtn.dataset.armed = `false`;
+      showBanner(`Sesi kuis telah direset ke kondisi awal.`, `info`);
+      renderViewVisibility();
+      persistState();
+    }
+
+    function scrollToNavigator() {
+      const aside = document.getElementById(`navigator-aside`);
+      if (aside) aside.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function openFormulaModal(tabIdx) {
+      activeFormulaTab = typeof tabIdx === `number` ? tabIdx : 0;
+      const modal = document.getElementById(`formula-modal`);
+      if (!modal) return;
+      modal.classList.add(`open`);
+      renderFormulaModal();
+    }
+
+    function closeFormulaModal() {
+      const modal = document.getElementById(`formula-modal`);
+      if (modal) modal.classList.remove(`open`);
+    }
+
+    function handleBackdropClick(ev) {
+      if (ev.target && ev.target.id === `formula-modal`) {
+        closeFormulaModal();
+      }
+    }
+
+    function switchFormulaTab(idx) {
+      activeFormulaTab = idx;
+      renderFormulaModal();
+    }
+
+    function renderFormulaModal() {
+      const tabsEl = document.getElementById(`formula-tabs`);
+      const bodyEl = document.getElementById(`formula-body`);
+      if (!tabsEl || !bodyEl) return;
+
+      let tabsHtml = ``;
+      FORMULA_TABS.forEach(function (t, i) {
+        tabsHtml += `<button type="button" class="modal-tab-btn ${i === activeFormulaTab ? 'active' : ''}" role="tab" aria-selected="${i === activeFormulaTab ? 'true' : 'false'}" onclick="switchFormulaTab(${i})">${t.title}</button>`;
+      });
+      tabsEl.innerHTML = tabsHtml;
+
+      const tabData = FORMULA_TABS[activeFormulaTab] || FORMULA_TABS[0];
+      bodyEl.innerHTML = tabData.html;
+      renderMath(bodyEl);
+    }
+
+    function downloadReport() {
+      const stats = computeReportStats();
+      const mastery = getMasteryLevel(stats.score);
+      const usedSec = appState.mode === `exam`
+        ? Math.max(0, appState.examDuration - appState.timeRemaining)
+        : appState.practiceElapsed;
+
+      const lines = [
+        `LAPORAN HASIL EVALUASI KUIS PENGANTAR STATISTIKA (MODUL 1-3)`,
+        `=============================================================`,
+        `Mode          : ${appState.mode === 'exam' ? 'Mode Ujian' : 'Mode Latihan'}`,
+        `Skor Akhir    : ${stats.score.toFixed(1)} / 100`,
+        `Predikat      : ${mastery.label}`,
+        `Jawaban Tepat : ${stats.totalCorrect} dari ${QUESTIONS.length} soal`,
+        `Durasi        : ${formatTime(usedSec)}`,
+        ``,
+        `RINCIAN PENGUASAAN PER TOPIK:`,
+        `-------------------------------------------------------------`
+      ];
+
+      stats.topicStats.forEach(function (ts) {
+        const pct = Math.round((ts.correct / ts.total) * 100);
+        lines.push(`- ${ts.name}: ${ts.correct}/${ts.total} (${pct}%)`);
+      });
+
+      lines.push(``);
+      lines.push(`Rekomendasi: ${mastery.note}`);
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `laporan-evaluasi-statistika.txt`
+        });
+      } else {
+        showBanner(`Ringkasan laporan siap. Fitur unduhan aktif pada lingkungan Gemini Notebook.`, `info`);
+      }
+    }
+
+    document.addEventListener(`keydown`, function (ev) {
+      const modal = document.getElementById(`formula-modal`);
+      if (modal && modal.classList.contains(`open`)) {
+        if (ev.key === `Escape`) closeFormulaModal();
+        return;
+      }
+      if (appState.viewMode !== `quiz`) return;
+      const tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : ``;
+      if (tag === `input` || tag === `select` || tag === `textarea`) return;
+
+      if (ev.key === `ArrowLeft`) navigateStep(-1);
+      else if (ev.key === `ArrowRight`) navigateStep(1);
+      else if (ev.key === `r` || ev.key === `R`) toggleFlagCurrent();
+      else if (ev.key === `a` || ev.key === `A` || ev.key === `1`) selectOption(0);
+      else if (ev.key === `b` || ev.key === `B` || ev.key === `2`) selectOption(1);
+      else if (ev.key === `c` || ev.key === `C` || ev.key === `3`) selectOption(2);
+      else if (ev.key === `d` || ev.key === `D` || ev.key === `4`) selectOption(3);
+      else if (ev.key === `Enter` && appState.mode === `practice`) {
+        const q = QUESTIONS[appState.currentIdx];
+        if (q && appState.answers[q.id] !== undefined && !appState.checked[q.id]) {
+          checkCurrentAnswer();
+        }
+      }
+    });
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        // Fallback cleanly to default initial state
+      }
+
+      renderViewVisibility();
+      startTimerLoop();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
