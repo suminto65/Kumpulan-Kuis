@@ -355,6 +355,20 @@
               "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Kelas9_Persamaan_Kuadrat.html",
               "jumlahSoal": 25,
               "tanggal": "2026-12-02"
+            },
+            {
+              "judul": "Kuis Fungsi Kuadrat",
+              "bab": "Bab : Fungsi Kuadrat",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Kelas9_Fungsi_Kuadrat.html",
+              "jumlahSoal": 20,
+              "tanggal": "2026-12-02"
+            },
+            {
+              "judul": "Kuis Transformasi",
+              "bab": "Bab : Transformasi",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Kelas9_Transformasi_Geometri.html",
+              "jumlahSoal": 25,
+              "tanggal": "2026-12-02"
             }
           ]
         }
