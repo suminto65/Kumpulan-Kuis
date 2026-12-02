@@ -369,6 +369,20 @@
               "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Kelas9_Transformasi_Geometri.html",
               "jumlahSoal": 25,
               "tanggal": "2026-12-02"
+            },
+            {
+              "judul": "Kuis Kesebangunan",
+              "bab": "Bab : Kesebangunan dan Kongruensi",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Kelas9_Kesebangunan_dan_Kekongruenan.html",
+              "jumlahSoal": 20,
+              "tanggal": "2026-12-02"
+            },
+            {
+              "judul": "Kuis Bangun Ruang Sisi Lengkung",
+              "bab": "Bab : Bangun Ruang Sisi Lengkung",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Kelas9_BRSL.html",
+              "jumlahSoal": 20,
+              "tanggal": "2026-12-02"
             }
           ]
         }
