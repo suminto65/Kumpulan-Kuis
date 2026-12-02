@@ -545,6 +545,26 @@
               "tanggal": "2026-11-23"
             }
           ]
+        },
+        {
+          "id": "perguruantinggi",
+          "nama": "Perguruan Tinggi",
+          "kuis": [
+            {
+              "judul": "Kuis Pengantar Statistik 1A",
+              "bab": "Pengantar Statistik",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Interaktif_Pengantar_Statistika1.html",
+              "jumlahSoal": 30,
+              "tanggal": "2026-12-02"
+            },
+            {
+              "judul": "Kuis Pengantar Statistik 1B",
+              "bab": "Pengantar Statistik",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Interaktif_Pengantar_Statistika2.html",
+              "jumlahSoal": 30,
+              "tanggal": "2026-12-02"
+            }
+          ]
         }
       ]
     }
