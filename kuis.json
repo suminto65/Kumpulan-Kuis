@@ -519,7 +519,29 @@
         {
           "id": "12",
           "nama": "Kelas 12",
-          "kuis": []
+          "kuis": [
+            {
+              "judul": "Kuis Transformasi Fungsi",
+              "bab": "Bab Transformasi Fungsi",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Kelas_XII_Transformasi_Fungsi.html",
+              "jumlahSoal": 30,
+              "tanggal": "2026-12-04"
+            },
+            {
+              "judul": "Kuis Busur dan Juring Lingkaran",
+              "bab": "Bab Busur dan Juring Lingkaran",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Kelas_XII_Busur_Juring_Lingkaran.html",
+              "jumlahSoal": 30,
+              "tanggal": "2026-12-04"
+            },
+            {
+              "judul": "Kuis Kombinatorik",
+              "bab": "Bab Kombinatorik",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Kelas_XII_Kombinatorik.html",
+              "jumlahSoal": 30,
+              "tanggal": "2026-12-04"
+            }
+          ]
         }
       ]
     },
