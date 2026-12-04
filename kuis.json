@@ -540,6 +540,41 @@
               "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Kelas_XII_Kombinatorik.html",
               "jumlahSoal": 30,
               "tanggal": "2026-12-04"
+            },
+            {
+              "judul": "Kuis Math Lanjut: Geometri Analitik",
+              "bab": "Bab Math Lanjut: Geometri Analitik",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Kelas_XII_Lanjut_Geometri_Analitik.html",
+              "jumlahSoal": 30,
+              "tanggal": "2026-12-04"
+            },
+            {
+              "judul": "Kuis Math Lanjut: LImit",
+              "bab": "Bab Math Lanjut: LImit",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Kelas_XII_Lanjut_Limit.html",
+              "jumlahSoal": 30,
+              "tanggal": "2026-12-04"
+            },
+            {
+              "judul": "Kuis Math Lanjut: Turunan Fungsi",
+              "bab": "Bab Math Lanjut: Turunan Fungsi",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Kelas_XII_Lanjut_Turunan.html",
+              "jumlahSoal": 30,
+              "tanggal": "2026-12-04"
+            },
+            {
+              "judul": "Kuis Math Lanjut: Integral",
+              "bab": "Bab Math Lanjut: Integral",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Kelas_XII_Lanjut_Integral.html",
+              "jumlahSoal": 30,
+              "tanggal": "2026-12-04"
+            },
+            {
+              "judul": "Kuis Math Lanjut: Analisis Data dan Peluang",
+              "bab": "Bab Math Lanjut: Analisis Data dan Peluang",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Kuis_Kelas_XII_Lanjut_Analisis_Data_Peluang.html",
+              "jumlahSoal": 30,
+              "tanggal": "2026-12-04"
             }
           ]
         }
