@@ -703,7 +703,15 @@
         {
           "id": "tka",
           "nama": "TKA",
-          "kuis": []
+          "kuis": [
+            {
+              "judul": "TKA Matematika SMP-1",
+              "bab": "TKA",
+              "url": "https://suminto65.github.io/Kumpulan-Kuis/Soal TKA Matematika SMP.html",
+              "jumlahSoal": 30,
+              "tanggal": "2026-12-05"
+            }
+          ]
         }
       ]
     }
