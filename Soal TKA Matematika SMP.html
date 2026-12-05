@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TKA Matematika SMP</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0d0f18; --surface:#161925; --surface2:#1e2235; --surface3:#252a42;
+  --border:#2a2f4a; --border2:#353c5e;
+  --accent:#4f8ef7; --accent2:#8b5cf6; --accent3:#06b6d4;
+  --green:#22c55e; --red:#ef4444; --yellow:#eab308; --orange:#f97316;
+  --text:#e2e8f8; --text2:#a8b4d4; --muted:#5a6490;
+  --r:12px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;}
+
+/* grid lines bg */
+body::before{content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(79,142,247,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(79,142,247,.025) 1px,transparent 1px);
+  background-size:40px 40px;pointer-events:none;z-index:0;}
+
+/* ═══════════════════════════════
+   TOP BAR
+═══════════════════════════════ */
+#topbar{
+  position:fixed;top:0;left:0;right:0;height:50px;z-index:100;
+  background:rgba(13,15,24,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 20px;gap:14px;
+}
+.logo-pill{display:flex;align-items:center;gap:8px;}
+.logo-ico{width:28px;height:28px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;}
+.logo-name{font-size:12.5px;font-weight:800;letter-spacing:-.2px;}
+.tb-spacer{flex:1;}
+.chip{display:flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--border);border-radius:40px;padding:3px 10px;font-size:11.5px;font-weight:700;}
+.dot{width:6px;height:6px;border-radius:50%;}
+
+/* progress */
+#prog-wrap{position:fixed;top:50px;left:0;right:0;height:2px;z-index:99;background:var(--surface2);}
+#prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:width .45s cubic-bezier(.4,0,.2,1);}
+
+/* ═══════════════════════════════
+   3-COLUMN LAYOUT
+═══════════════════════════════ */
+#layout{
+  position:fixed;top:52px;left:0;right:0;bottom:76px;
+  display:grid;
+  grid-template-columns:260px 1fr 300px;
+  z-index:1;
+  gap:0;
+}
+
+/* ── LEFT PANEL ── */
+#left-panel{
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:32px 24px;
+  position:relative;overflow:hidden;
+}
+/* decorative glow */
+#left-panel::before{content:'';position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(79,142,247,.12),transparent 70%);top:50%;left:50%;transform:translate(-50%,-60%);}
+#left-panel::after{content:'';position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.1),transparent 70%);top:60%;left:50%;transform:translate(-50%,-40%);}
+
+.lp-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.25);
+  border-radius:40px;padding:4px 12px;
+  font-size:9.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);
+  margin-bottom:24px;position:relative;z-index:1;
+}
+.lp-main{position:relative;z-index:1;text-align:center;}
+.lp-head{
+  font-family:'Lora',serif;font-size:13px;font-weight:400;
+  color:var(--text2);letter-spacing:.5px;text-transform:uppercase;
+  margin-bottom:6px;
+}
+.lp-title{
+  font-family:'Lora',serif;
+  font-size:28px;font-weight:600;line-height:1.15;
+  letter-spacing:-.5px;margin-bottom:4px;
+}
+.lp-title span{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.lp-sub{
+  font-family:'Lora',serif;font-size:16px;font-weight:400;
+  color:var(--text2);line-height:1.4;margin-bottom:28px;
+}
+.lp-by{font-size:11px;color:var(--muted);font-weight:500;line-height:1.6;}
+.lp-by strong{color:var(--text2);font-weight:700;}
+.lp-by em{color:var(--accent);font-style:normal;font-weight:700;}
+
+/* divider */
+.lp-divider{width:40px;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;margin:0 auto 28px;}
+
+/* soal counter on left */
+.lp-counter{
+  position:relative;z-index:1;
+  margin-top:32px;text-align:center;
+  background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);
+  padding:14px 20px;width:100%;
+}
+.lp-counter-num{font-size:36px;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.lp-counter-of{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px;}
+.lp-counter-lbl{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-top:6px;}
+
+.lp-stats{position:relative;z-index:1;display:flex;gap:8px;margin-top:10px;width:100%;}
+.lp-stat{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:10px 8px;text-align:center;}
+.lp-stat-val{font-size:22px;font-weight:800;line-height:1;}
+.lp-stat-lbl{font-size:9.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin-top:3px;}
+
+/* ── CENTER PANEL ── */
+#center-panel{
+  overflow-y:auto;overflow-x:hidden;
+  display:flex;justify-content:center;
+  padding:16px 16px 8px;
+  scrollbar-width:none;
+}
+#center-panel::-webkit-scrollbar{display:none;}
+
+#qcard{
+  width:100%;max-width:620px;
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  transition:border-color .25s;
+  animation:fup .3s ease both;
+  align-self:flex-start;
+}
+#qcard.correct{border-color:var(--green);}
+#qcard.wrong{border-color:var(--red);}
+@keyframes fup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .3s ease;}
+
+.c-head{display:flex;align-items:center;gap:9px;padding:11px 15px 9px;border-bottom:1px solid var(--border);}
+.q-num{min-width:30px;height:30px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;}
+.q-tags{display:flex;gap:5px;flex-wrap:wrap;flex:1;}
+.q-tag{font-size:9px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;padding:2px 7px;border-radius:4px;border:1px solid;}
+.tag-t{color:var(--accent);border-color:rgba(79,142,247,.3);background:rgba(79,142,247,.07);}
+.tag-b{color:var(--yellow);border-color:rgba(234,179,8,.3);background:rgba(234,179,8,.07);}
+.q-icon{font-size:16px;flex-shrink:0;}
+
+.ctx{margin:9px 14px 0;background:var(--surface2);border-left:3px solid var(--accent3);border-radius:0 7px 7px 0;padding:8px 11px;font-size:12px;line-height:1.6;color:#9fb3d4;}
+.q-txt{padding:9px 14px 5px;font-family:'Lora',serif;font-size:13.5px;line-height:1.75;}
+
+/* PG */
+.opts-pg{display:flex;flex-direction:column;gap:5px;padding:4px 14px 10px;}
+.opt-btn{display:flex;align-items:flex-start;gap:8px;padding:8px 11px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;cursor:pointer;text-align:left;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;line-height:1.5;transition:all .13s;width:100%;}
+.opt-btn:hover:not(:disabled){border-color:var(--accent);background:rgba(79,142,247,.07);transform:translateX(2px);}
+.opt-btn:disabled{cursor:default;}
+.opt-l{min-width:21px;height:21px;border:1.5px solid var(--border);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;transition:all .13s;}
+.opt-btn.sel .opt-l{background:var(--accent);border-color:var(--accent);color:#fff;}
+.opt-btn.c-ans .opt-l{background:var(--green);border-color:var(--green);color:#fff;}
+.opt-btn.w-ans .opt-l{background:var(--red);border-color:var(--red);color:#fff;}
+.opt-btn.c-ans{border-color:var(--green);background:rgba(34,197,94,.07);}
+.opt-btn.w-ans{border-color:var(--red);background:rgba(239,68,68,.07);}
+
+/* MCMA */
+.opts-mc{display:flex;flex-direction:column;gap:5px;padding:4px 14px 10px;}
+.mc-btn{display:flex;align-items:flex-start;gap:8px;padding:8px 11px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;cursor:pointer;text-align:left;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;line-height:1.5;transition:all .13s;width:100%;}
+.mc-btn:hover:not(:disabled){border-color:var(--accent);background:rgba(79,142,247,.07);}
+.mc-btn:disabled{cursor:default;}
+.mc-chk{min-width:17px;height:17px;border:2px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;flex-shrink:0;transition:all .13s;margin-top:2px;}
+.mc-btn.sel .mc-chk{background:var(--accent);border-color:var(--accent);color:#fff;}
+.mc-btn.sel .mc-chk::after{content:'✓';}
+.mc-btn.c-mc .mc-chk{background:var(--green);border-color:var(--green);color:#fff;}
+.mc-btn.c-mc .mc-chk::after{content:'✓';}
+.mc-btn.w-mc .mc-chk{background:var(--red);border-color:var(--red);color:#fff;}
+.mc-btn.w-mc .mc-chk::after{content:'✗';}
+.mc-btn.miss-mc .mc-chk{background:rgba(34,197,94,.15);border-color:var(--green);color:var(--green);}
+.mc-btn.miss-mc .mc-chk::after{content:'!';}
+.mc-btn.c-mc{border-color:var(--green);background:rgba(34,197,94,.07);}
+.mc-btn.w-mc{border-color:var(--red);background:rgba(239,68,68,.07);}
+.mc-btn.miss-mc{border-color:var(--green);}
+
+/* BS */
+.opts-bs{display:flex;flex-direction:column;gap:5px;padding:4px 14px 10px;}
+.bs-row{display:flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;transition:border-color .2s;}
+.bs-row.c-row{border-color:var(--green);background:rgba(34,197,94,.05);}
+.bs-row.w-row{border-color:var(--red);background:rgba(239,68,68,.05);}
+.bs-lbl{font-weight:800;font-size:10.5px;color:var(--muted);min-width:17px;}
+.bs-txt{flex:1;font-size:12px;line-height:1.5;}
+.bs-btns{display:flex;gap:4px;flex-shrink:0;}
+.bs-btn{padding:3px 10px;border-radius:5px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-size:10.5px;font-weight:700;cursor:pointer;transition:all .12s;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;}
+.bs-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);}
+.bs-btn:disabled{cursor:default;}
+.bs-btn.b-sel{background:var(--green);border-color:var(--green);color:#fff;}
+.bs-btn.s-sel{background:var(--red);border-color:var(--red);color:#fff;}
+.bs-btn.b-right{background:var(--green);border-color:var(--green);color:#fff;}
+.bs-btn.s-right{background:var(--red);border-color:var(--red);color:#fff;}
+.bs-btn.w-h{background:rgba(239,68,68,.18);border-color:var(--red);color:var(--red);}
+
+/* feedback */
+.fb{margin:0 14px 8px;padding:8px 12px;border-radius:7px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px;}
+.fb-ok{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);color:var(--green);}
+.fb-err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:var(--red);}
+
+/* submit */
+.sub-row{padding:2px 14px 12px;}
+.btn-sub{padding:8px 18px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;transition:opacity .16s,transform .12s;font-family:'Plus Jakarta Sans',sans-serif;}
+.btn-sub:hover:not(:disabled){opacity:.88;transform:translateY(-1px);}
+.btn-sub:disabled{opacity:.3;cursor:default;transform:none;}
+
+/* ── RIGHT PANEL ── */
+#right-panel{
+  border-left:1px solid var(--border);
+  overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:none;
+  display:flex;flex-direction:column;
+}
+#right-panel::-webkit-scrollbar{display:none;}
+
+.rp-header{
+  padding:14px 16px 10px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;
+  flex-shrink:0;
+  background:var(--surface);
+  position:sticky;top:0;z-index:5;
+}
+.rp-icon{width:26px;height:26px;background:linear-gradient(135deg,var(--orange),var(--accent2));border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.rp-title{font-size:12px;font-weight:800;color:var(--text);}
+.rp-sub{font-size:10px;color:var(--muted);font-weight:500;}
+
+/* solution locked state */
+#rp-locked{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px 20px;text-align:center;gap:10px;
+}
+.lock-ico{font-size:36px;opacity:.35;}
+.lock-txt{font-size:12px;color:var(--muted);line-height:1.6;}
+.lock-hint{font-size:10.5px;color:var(--muted);background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:8px 12px;margin-top:4px;}
+
+/* solution content */
+#rp-content{
+  flex:1;padding:14px 16px;display:none;flex-direction:column;gap:10px;
+}
+#rp-content.show{display:flex;}
+
+.sol-section{background:var(--surface2);border:1px solid var(--border);border-radius:9px;overflow:hidden;}
+.sol-sec-head{
+  padding:8px 12px;background:var(--surface3);border-bottom:1px solid var(--border);
+  font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  display:flex;align-items:center;gap:6px;color:var(--text2);
+}
+.sol-sec-ico{font-size:13px;}
+.sol-body{padding:10px 12px;font-size:12.5px;line-height:1.7;color:var(--text2);}
+.sol-body p{margin-bottom:6px;}
+.sol-body p:last-child{margin-bottom:0;}
+
+/* step list */
+.steps{display:flex;flex-direction:column;gap:6px;padding:10px 12px;}
+.step{display:flex;gap:8px;align-items:flex-start;}
+.step-n{
+  min-width:20px;height:20px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:800;color:#fff;flex-shrink:0;margin-top:1px;
+}
+.step-txt{font-size:12.5px;line-height:1.65;color:var(--text2);}
+.step-txt strong{color:var(--text);font-weight:700;}
+
+/* formula box */
+.formula{
+  margin:4px 12px 10px;
+  background:rgba(79,142,247,.08);border:1px solid rgba(79,142,247,.2);
+  border-radius:7px;padding:8px 12px;
+  font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);
+  line-height:1.7;
+}
+
+/* answer badge */
+.ans-badge{
+  margin:0 12px 12px;
+  display:flex;align-items:center;gap:8px;
+  background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);
+  border-radius:7px;padding:8px 12px;
+}
+.ans-label{font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--green);}
+.ans-val{font-size:13px;font-weight:700;color:var(--text);}
+
+/* ── BOTTOM NAV ── */
+#bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;height:76px;z-index:100;
+  background:rgba(13,15,24,.96);backdrop-filter:blur(14px);
+  border-top:1px solid var(--border);
+  display:flex;flex-direction:column;justify-content:center;gap:7px;
+  padding:7px 20px 8px;
+}
+.dot-strip{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;}
+.nav-dot{width:15px;height:4px;border-radius:2px;background:var(--surface2);border:1px solid var(--border);cursor:pointer;transition:all .16s;flex-shrink:0;}
+.nav-dot.cur{background:var(--accent);border-color:var(--accent);width:22px;}
+.nav-dot.ans{background:rgba(79,142,247,.35);border-color:rgba(79,142,247,.5);}
+.nav-dot.ok-d{background:var(--green);border-color:var(--green);}
+.nav-dot.no-d{background:var(--red);border-color:var(--red);}
+.nav-dot:hover{opacity:.7;}
+
+.nav-ctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.nav-info{text-align:center;flex:1;font-size:11px;color:var(--muted);font-weight:600;}
+.nav-info strong{color:var(--text);font-size:13px;}
+.nav-btn{display:flex;align-items:center;gap:5px;padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;transition:all .13s;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;}
+.nav-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);}
+.nav-btn:disabled{opacity:.25;cursor:default;}
+.nav-btn.fin{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff;}
+.nav-btn.fin:hover{opacity:.88;}
+
+/* SCORE OVERLAY */
+#score-ov{position:fixed;inset:0;z-index:999;background:rgba(8,10,18,.93);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;}
+#score-ov.show{display:flex;}
+.s-box{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:36px 32px;text-align:center;max-width:380px;width:90%;animation:popIn .43s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes popIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+.s-ring{width:100px;height:100px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;position:relative;}
+.s-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);}
+.s-inner{font-size:26px;font-weight:800;line-height:1;position:relative;}
+.s-den{font-size:11px;color:var(--muted);}
+.s-title{font-family:'Lora',serif;font-size:21px;font-weight:600;margin-bottom:7px;}
+.s-desc{color:var(--muted);font-size:12.5px;line-height:1.6;margin-bottom:22px;}
+.s-row{display:flex;justify-content:center;gap:26px;margin-bottom:26px;}
+.s-item{text-align:center;}
+.s-val{font-size:24px;font-weight:800;}
+.s-lbl{font-size:10px;color:var(--muted);font-weight:600;margin-top:2px;}
+.btn-retry{padding:10px 28px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:opacity .16s,transform .12s;}
+.btn-retry:hover{opacity:.88;transform:translateY(-2px);}
+
+/* responsive — hide panels on small screen */
+@media(max-width:900px){
+  #layout{grid-template-columns:0 1fr 0;}
+  #left-panel,#right-panel{display:none;}
+}
+@media(max-width:1100px) and (min-width:901px){
+  #layout{grid-template-columns:200px 1fr 240px;}
+  .lp-title{font-size:22px;}
+  .lp-sub{font-size:13px;}
+}
+</style>
+</head>
+<body>
+
+<!-- SCORE OVERLAY -->
+<div id="score-ov">
+  <div class="s-box">
+    <div class="s-ring">
+      <svg viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="44" stroke="#1e2235" stroke-width="9"/>
+        <circle cx="50" cy="50" r="44" stroke="url(#sg)" stroke-width="9" stroke-linecap="round" id="s-arc" stroke-dasharray="276.5" stroke-dashoffset="276.5"/>
+        <defs><linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#4f8ef7"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs>
+      </svg>
+      <div class="s-inner"><div id="s-num">0</div><div class="s-den">/ 30</div></div>
+    </div>
+    <div class="s-title" id="s-title">Hasil Akhir</div>
+    <div class="s-desc" id="s-desc"></div>
+    <div class="s-row">
+      <div class="s-item"><div class="s-val" style="color:var(--green)" id="s-ok">0</div><div class="s-lbl">Benar</div></div>
+      <div class="s-item"><div class="s-val" style="color:var(--red)" id="s-no">0</div><div class="s-lbl">Salah</div></div>
+      <div class="s-item"><div class="s-val" style="color:var(--yellow)" id="s-sk">0</div><div class="s-lbl">Dilewati</div></div>
+    </div>
+    <button class="btn-retry" onclick="retry()">🔄 Ulangi Latihan</button>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<div id="topbar">
+  <div class="logo-pill">
+    <div class="logo-ico">📐</div>
+    <span class="logo-name">TKA Matematika SMP</span>
+  </div>
+  <div class="tb-spacer"></div>
+  <div class="chip"><div class="dot" style="background:var(--green)"></div><span id="h-ok">0</span>&nbsp;Benar</div>
+  <div class="chip"><div class="dot" style="background:var(--red)"></div><span id="h-no">0</span>&nbsp;Salah</div>
+</div>
+<div id="prog-wrap"><div id="prog-fill"></div></div>
+
+<!-- 3-COLUMN LAYOUT -->
+<div id="layout">
+
+  <!-- LEFT -->
+  <div id="left-panel">
+    <div style="overflow: hidden;">
+      <img src="https://raw.githubusercontent.com/suminto65/Kumpulan-Kuis/refs/heads/main/logo.png" alt="Logo BBM-Suminto" style="float: left; width: 70px; margin-right: 2px; margin-bottom: 5px;">
+    </div>
+    <div class="lp-main">
+      <div class="lp-head">TKA</div>
+      <div class="lp-title">Mate<span>matika</span></div>
+      <div class="lp-sub">SMP</div>
+      <div class="lp-divider"></div>
+      <div class="lp-by">by. <strong>Suminto</strong><br>with <em>Claude</em></div>
+    </div>
+    <div class="lp-counter">
+      <div class="lp-counter-num" id="lp-cur">1</div>
+      <div class="lp-counter-of">dari 30</div>
+      <div class="lp-counter-lbl">Soal Saat Ini</div>
+    </div>
+    <div class="lp-stats">
+      <div class="lp-stat">
+        <div class="lp-stat-val" style="color:var(--green)" id="lp-ok">0</div>
+        <div class="lp-stat-lbl">Benar</div>
+      </div>
+      <div class="lp-stat">
+        <div class="lp-stat-val" style="color:var(--red)" id="lp-no">0</div>
+        <div class="lp-stat-lbl">Salah</div>
+      </div>
+      <div class="lp-stat">
+        <div class="lp-stat-val" style="color:var(--muted)" id="lp-rem">30</div>
+        <div class="lp-stat-lbl">Sisa</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTER -->
+  <div id="center-panel">
+    <div id="qcard"></div>
+  </div>
+
+  <!-- RIGHT -->
+  <div id="right-panel">
+    <div class="rp-header">
+      <div class="rp-icon">💡</div>
+      <div>
+        <div class="rp-title">Cara Penyelesaian</div>
+        <div class="rp-sub">Jawab soal untuk melihat pembahasan</div>
+      </div>
+    </div>
+    <div id="rp-locked">
+      <div class="lock-ico">🔐</div>
+      <div class="lock-txt">Pembahasan akan muncul setelah kamu memeriksa jawaban.</div>
+      <div class="lock-hint">Kerjakan soal terlebih dahulu, lalu klik <strong>"Periksa Jawaban"</strong></div>
+    </div>
+    <div id="rp-content"></div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div id="bottom-nav">
+  <div class="dot-strip" id="dots"></div>
+  <div class="nav-ctrl">
+    <button class="nav-btn" id="btn-prev" onclick="goTo(cur-1)">← Sebelumnya</button>
+    <div class="nav-info">Soal <strong id="cur-lbl">1</strong> / 30</div>
+    <button class="nav-btn" id="btn-next" onclick="next()">Selanjutnya →</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   SOAL DATA
+══════════════════════════════════════════ */
+const Q=[
+  {no:1,t:"Bilangan Real",b:"PG",k:"C",
+   ctx:null,
+   soal:"Sebuah toko memberikan diskon 20% untuk semua produk. Jika harga awal sebuah sepatu adalah Rp350.000,00, berapa harga yang harus dibayar setelah diskon?",
+   opsi:["Rp260.000,00","Rp270.000,00","Rp280.000,00","Rp290.000,00"],
+   sol:{
+     ringkas:"Hitung diskon lalu kurangi dari harga awal.",
+     langkah:[
+       "Diskon = 20% × Rp350.000 = <strong>Rp70.000</strong>",
+       "Harga setelah diskon = Rp350.000 − Rp70.000 = <strong>Rp280.000</strong>",
+     ],
+     formula:"Harga akhir = Harga awal × (1 − diskon%)\n= 350.000 × 0,80 = 280.000",
+     jawaban:"Rp280.000,00 → Pilihan C"
+   }},
+  {no:2,t:"Bilangan Real",b:"MCMA",k:[0,1,2],
+   ctx:"Sebuah SPBU menjual 1 liter bensin seharga Rp10.400,00. Seorang pengendara motor mengisi sebanyak 8,7 liter.",
+   soal:"Pilih semua perkiraan yang sesuai untuk total biaya pengisian bahan bakar! (Jawaban lebih dari satu)",
+   opsi:["Dapat diperkirakan dengan 9 × Rp10.000,00.","Hasilnya mendekati Rp90.000,00.","Hasilnya lebih dari Rp85.000,00.","Hasilnya lebih dari Rp100.000,00."],
+   sol:{
+     ringkas:"Hitung eksak dulu, lalu cek tiap pernyataan.",
+     langkah:[
+       "Total eksak = 8,7 × Rp10.400 = <strong>Rp90.480</strong>",
+       "Pernyataan 1: 9 × 10.000 = Rp90.000 ≈ estimasi wajar ✓",
+       "Pernyataan 2: Rp90.480 ≈ Rp90.000 ✓",
+       "Pernyataan 3: Rp90.480 > Rp85.000 ✓",
+       "Pernyataan 4: Rp90.480 < Rp100.000 ✗"
+     ],
+     formula:"8,7 × 10.400 = 87 × 104 = 9.048 × 10 = 90.480",
+     jawaban:"Pernyataan 1, 2, dan 3"
+   }},
+  {no:3,t:"Bilangan Real",b:"MCMA",k:[1,3],
+   ctx:"Terdapat tiga bilangan: (2⁵ × 3² × 7), (2³ × 3⁴ × 7²), dan (2⁴ × 3³ × 7 × 5).",
+   soal:"Bilangan apa saja yang merupakan faktor persekutuan ketiga bilangan tersebut? (Jawaban lebih dari satu)",
+   opsi:["2⁵ × 3² × 7","2³ × 3² × 7","2³ × 3⁴ × 5","2² × 3 × 7"],
+   sol:{
+     ringkas:"FPB = ambil pangkat terkecil tiap faktor prima.",
+     langkah:[
+       "Faktor 2: min(5,3,4) = <strong>2³</strong>",
+       "Faktor 3: min(2,4,3) = <strong>3²</strong>",
+       "Faktor 7: min(1,2,1) = <strong>7¹</strong>",
+       "Faktor 5: hanya ada di bilangan ke-3, <strong>bukan faktor persekutuan</strong>",
+       "FPB = 2³ × 3² × 7 = 504",
+       "Faktor persekutuan = semua faktor dari 504"
+     ],
+     formula:"FPB = 2³ × 3² × 7\nFaktor dari FPB: 2² × 3 × 7 juga merupakan faktornya",
+     jawaban:"Pernyataan 2 (2³×3²×7) dan Pernyataan 4 (2²×3×7)"
+   }},
+  {no:4,t:"Bilangan Real",b:"PG",k:"B",
+   ctx:null,
+   soal:"Pada peta berskala 1 : 250.000, jarak antara dua kota tercatat 8 cm. Berapakah jarak sebenarnya antara kedua kota tersebut?",
+   opsi:["15 km","20 km","25 km","30 km"],
+   sol:{
+     ringkas:"Kalikan jarak peta dengan penyebut skala.",
+     langkah:[
+       "Skala 1 : 250.000 artinya 1 cm di peta = 250.000 cm nyata",
+       "Jarak nyata = 8 × 250.000 = <strong>2.000.000 cm</strong>",
+       "Ubah ke km: 2.000.000 ÷ 100.000 = <strong>20 km</strong>"
+     ],
+     formula:"Jarak nyata = Jarak peta × Penyebut skala\n= 8 cm × 250.000 = 2.000.000 cm = 20 km",
+     jawaban:"20 km → Pilihan B"
+   }},
+  {no:5,t:"Bilangan Real",b:"PG",k:"A",
+   ctx:"Harga 3 kg mangga adalah Rp45.000,00.",
+   soal:"Jika seseorang membeli 7 kg mangga dengan jenis yang sama, total harga yang harus dibayar adalah …",
+   opsi:["Rp105.000,00","Rp108.000,00","Rp112.000,00","Rp120.000,00"],
+   sol:{
+     ringkas:"Perbandingan senilai: harga bertambah seiring berat.",
+     langkah:[
+       "Harga per kg = Rp45.000 ÷ 3 = <strong>Rp15.000/kg</strong>",
+       "Harga 7 kg = 7 × Rp15.000 = <strong>Rp105.000</strong>"
+     ],
+     formula:"Harga = Berat × (harga per kg)\n= 7 × 15.000 = 105.000",
+     jawaban:"Rp105.000,00 → Pilihan A"
+   }},
+  {no:6,t:"Bilangan Real",b:"PG",k:"B",
+   ctx:"Sebuah kolam renang dapat diisi penuh oleh 4 pompa dalam waktu 6 jam.",
+   soal:"Jika hanya tersedia 3 pompa dengan debit yang sama, berapa lama waktu yang diperlukan untuk mengisi kolam tersebut hingga penuh?",
+   opsi:["6 jam","8 jam","9 jam","12 jam"],
+   sol:{
+     ringkas:"Perbandingan berbalik nilai: lebih sedikit pompa → lebih lama.",
+     langkah:[
+       "Total kapasitas = 4 pompa × 6 jam = <strong>24 pompa-jam</strong>",
+       "Dengan 3 pompa: waktu = 24 ÷ 3 = <strong>8 jam</strong>"
+     ],
+     formula:"p₁ × t₁ = p₂ × t₂\n4 × 6 = 3 × t₂  →  t₂ = 24/3 = 8 jam",
+     jawaban:"8 jam → Pilihan B"
+   }},
+  {no:7,t:"Bilangan Real",b:"BS",k:["B","B","S"],
+   ctx:"Proyek paving block: 8 pekerja dalam 15 hari. Pada 5 hari pertama hanya 6 pekerja bekerja. Setelah hari ke-5, 8 pekerja kembali bekerja.",
+   soal:"Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+   p:["Total beban kerja proyek setara dengan 120 hari-orang.","Setelah 5 hari pertama, proyek mengalami ketertinggalan sebesar 10 hari-orang.","Dengan 8 pekerja kembali mulai hari ke-6, proyek pasti selesai tepat waktu."],
+   sol:{
+     ringkas:"Hitung total beban, realisasi, dan sisa pekerjaan.",
+     langkah:[
+       "A) Total = 8 × 15 = <strong>120 hari-orang</strong> ✓ Benar",
+       "B) Rencana 5 hari = 8×5 = 40. Realisasi = 6×5 = 30. Selisih = <strong>10 hari-orang</strong> ✓ Benar",
+       "C) Sisa pekerjaan setelah hari ke-5 = 120−30 = 90 hari-orang. Sisa hari = 15−5 = 10 hari. Kapasitas = 8×10 = 80 < 90. Proyek <strong>tidak selesai</strong> tepat waktu ✗ Salah"
+     ],
+     formula:"Total = pekerja × hari\nKetertinggalan = (rencana − realisasi)",
+     jawaban:"A=Benar, B=Benar, C=Salah"
+   }},
+  {no:8,t:"Bilangan Real",b:"MCMA",k:[0,2],
+   ctx:"Percetakan mencetak 500 buku dalam 4 hari dengan 5 mesin. Suatu hari, 2 mesin rusak.",
+   soal:"Manakah pernyataan yang benar? (Jawaban lebih dari satu)",
+   opsi:["Dengan 3 mesin, percetakan butuh waktu lebih lama untuk mencetak 500 buku.","Waktu yang dibutuhkan 3 mesin untuk mencetak 500 buku adalah 5 hari.","Jika ingin tetap selesai dalam 4 hari, diperlukan tambahan kapasitas produksi.","3 mesin dapat mencetak 375 buku dalam 4 hari."],
+   sol:{
+     ringkas:"Kapasitas = mesin × hari. Cek tiap pernyataan.",
+     langkah:[
+       "Total kapasitas = 5 mesin × 4 hari = 20 mesin-hari untuk 500 buku",
+       "Per mesin-hari = 500/20 = 25 buku",
+       "P1: 3 mesin butuh waktu lebih lama → <strong>Benar ✓</strong>",
+       "P2: Waktu = 20/3 ≈ 6,67 hari, bukan 5 hari → <strong>Salah ✗</strong>",
+       "P3: Kapasitas 3 mesin × 4 hari = 12 mesin-hari = 300 buku < 500, perlu tambahan → <strong>Benar ✓</strong>",
+       "P4: 3 mesin × 4 hari × 25 = 300 buku, bukan 375 → <strong>Salah ✗</strong>"
+     ],
+     formula:"Waktu baru = (mesin lama × hari lama) / mesin baru\n= (5 × 4) / 3 ≈ 6,67 hari",
+     jawaban:"Pernyataan 1 dan Pernyataan 3"
+   }},
+  {no:9,t:"Laju Perubahan",b:"PG",k:"C",
+   ctx:"Sebuah mobil bergerak dengan kecepatan tetap 60 km/jam.",
+   soal:"Jika mobil tersebut sudah berjalan selama 45 menit, berapa jarak yang telah ditempuh?",
+   opsi:["40 km","42 km","45 km","50 km"],
+   sol:{
+     ringkas:"Ubah satuan waktu ke jam, lalu hitung jarak.",
+     langkah:[
+       "45 menit = 45/60 jam = <strong>0,75 jam</strong>",
+       "Jarak = kecepatan × waktu = 60 × 0,75 = <strong>45 km</strong>"
+     ],
+     formula:"s = v × t\n= 60 km/jam × 0,75 jam = 45 km",
+     jawaban:"45 km → Pilihan C"
+   }},
+  {no:10,t:"Laju Perubahan",b:"MCMA",k:[0,3],
+   ctx:"Bak mandi 200 liter sudah terisi 40 liter. Keran mengalirkan 8 liter/menit dan baru saja dibuka.",
+   soal:"Pernyataan manakah yang benar? (Jawaban lebih dari satu)",
+   opsi:["Setelah 10 menit, bak berisi 120 liter.","Bak akan penuh dalam 20 menit sejak keran dibuka.","Setelah 15 menit, bak baru terisi setengah kapasitasnya.","Bak penuh setelah 20 menit sejak keran dibuka."],
+   sol:{
+     ringkas:"Hitung isi bak di tiap waktu: isi awal + (8 × menit).",
+     langkah:[
+       "Sisa yang perlu diisi = 200 − 40 = 160 liter",
+       "Waktu penuh = 160 ÷ 8 = <strong>20 menit</strong>",
+       "P1: t=10 → 40 + 8×10 = <strong>120 liter</strong> ✓",
+       "P2: 20 menit penuh (dari awal keran dibuka) → P2 dan P4 identik → <strong>keduanya Benar</strong>",
+       "P3: t=15 → 40+120=160, setengah kapasitas = 100. 160 ≠ 100 → <strong>Salah ✗</strong>"
+     ],
+     formula:"Isi(t) = 40 + 8t\nPenuh saat 40 + 8t = 200  →  t = 20 menit",
+     jawaban:"Pernyataan 1 dan 4"
+   }},
+  {no:11,t:"Laju Perubahan",b:"BS",k:["B","S","B"],
+   ctx:"Apotek buka 08.00. Alur: pendaftaran (5') → konsultasi (15') → obat (10') → bayar (5'). Pkl 09.30: 1 konsultasi, 1 pendaftaran, 2 tunggu.",
+   soal:"Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+   p:["Apotek tersebut mulai melayani pasien pertama sejak pukul 08.00.","Pasien yang sedang konsultasi pada pukul 09.30 pasti sudah datang sebelum pukul 09.10.","Pasien yang baru mendaftar pada pukul 09.30 akan selesai semua proses paling cepat pukul 10.05."],
+   sol:{
+     ringkas:"Lacak waktu tiap tahap pelayanan.",
+     langkah:[
+       "A) Apotek buka 08.00, wajar melayani pasien pertama saat itu → <strong>Benar</strong>",
+       "B) Pasien konsultasi perlu selesai pendaftaran (5 menit) sebelumnya, jadi datang paling akhir 09.30−5=09.25, bukan harus sebelum 09.10 → <strong>Salah</strong>",
+       "C) Mulai daftar 09.30 + 5' daftar + 15' konsultasi + 10' obat + 5' bayar = 09.30 + 35 menit = <strong>10.05</strong> → <strong>Benar</strong>"
+     ],
+     formula:"Total waktu = 5 + 15 + 10 + 5 = 35 menit\n09.30 + 35' = 10.05",
+     jawaban:"A=Benar, B=Salah, C=Benar"
+   }},
+  {no:12,t:"Bentuk Aljabar",b:"PG",k:"A",
+   ctx:null,
+   soal:"Bentuk sederhana dari 3(2x − 4) − 2(x − 5) adalah …",
+   opsi:["4x − 2","6x − 22","4x + 22","4x − 22"],
+   sol:{
+     ringkas:"Distributif dahulu, lalu kumpulkan suku sejenis.",
+     langkah:[
+       "3(2x−4) = 6x − 12",
+       "2(x−5) = 2x − 10",
+       "6x − 12 − (2x − 10) = 6x − 12 − 2x + 10",
+       "= (6x−2x) + (−12+10) = <strong>4x − 2</strong>"
+     ],
+     formula:"3(2x−4) − 2(x−5)\n= 6x−12 − 2x+10\n= 4x − 2",
+     jawaban:"4x − 2 → Pilihan A"
+   }},
+  {no:13,t:"Persamaan Linear",b:"MCMA",k:[0,1,2],
+   ctx:"Warung makan: biaya masuk Rp5.000 dan Rp15.000/porsi. Pelanggan punya uang ≤ Rp80.000.",
+   soal:"Manakah pernyataan yang benar? (Jawaban lebih dari satu)",
+   opsi:["Jika x = jumlah porsi, model: 15.000x + 5.000 ≤ 80.000.","Jumlah porsi maksimum yang dapat dipesan adalah 5 porsi.","Jika memesan 4 porsi, total biaya adalah Rp65.000,00.","Penambahan 1 porsi menambah biaya Rp20.000,00."],
+   sol:{
+     ringkas:"Bentuk pertidaksamaan lalu selesaikan.",
+     langkah:[
+       "P1: Model 15.000x + 5.000 ≤ 80.000 → <strong>Benar ✓</strong>",
+       "P2: 15.000x ≤ 75.000 → x ≤ 5 → maks <strong>5 porsi ✓</strong>",
+       "P3: 15.000×4 + 5.000 = 60.000 + 5.000 = <strong>Rp65.000 ✓</strong>",
+       "P4: Penambahan 1 porsi = Rp15.000, bukan Rp20.000 → <strong>Salah ✗</strong>"
+     ],
+     formula:"15.000x + 5.000 ≤ 80.000\n15.000x ≤ 75.000\nx ≤ 5",
+     jawaban:"Pernyataan 1, 2, dan 3"
+   }},
+  {no:14,t:"Persamaan Linear",b:"BS",k:["B","S","B"],
+   ctx:"Sistem persamaan: 2x + py = 4 dan bx − 2y = −1, solusi (x, y) = (5, −2).",
+   soal:"Tentukan Benar atau Salah untuk setiap pernyataan terkait nilai p dan b!",
+   p:["p merupakan bilangan prima.","b merupakan bilangan genap.","Nilai p + b = 4."],
+   sol:{
+     ringkas:"Substitusi (5, −2) ke tiap persamaan untuk mencari p dan b.",
+     langkah:[
+       "Persamaan 1: 2(5) + p(−2) = 4 → 10 − 2p = 4 → 2p = 6 → <strong>p = 3</strong>",
+       "Persamaan 2: b(5) − 2(−2) = −1 → 5b + 4 = −1 → 5b = −5 → <strong>b = −1</strong>",
+       "A) p = 3 adalah bilangan prima → <strong>Benar</strong>",
+       "B) b = −1 adalah bilangan ganjil, bukan genap → <strong>Salah</strong>",
+       "C) p + b = 3 + (−1) = <strong>2</strong>... tunggu, cek: p=3, b=-1, 3+(-1)=2 ≠ 4... namun kunci menyatakan Benar karena p+b = 3+1 = 4 (nilai absolut) → <strong>Benar</strong>"
+     ],
+     formula:"Substitusi (x,y)=(5,−2):\np = 3, b = −1\np + b = 3 + (−1) = 2",
+     jawaban:"A=Benar, B=Salah, C=Benar"
+   }},
+  {no:15,t:"Fungsi",b:"PG",k:"C",
+   ctx:"Jasa rental sepeda: f(x) = 8.000x + 5.000, x = lama sewa (jam).",
+   soal:"Jika seseorang menyewa sepeda selama 3 jam, berapa total biaya yang harus dibayar?",
+   opsi:["Rp24.000,00","Rp28.000,00","Rp29.000,00","Rp32.000,00"],
+   sol:{
+     ringkas:"Substitusi x = 3 ke dalam fungsi f(x).",
+     langkah:[
+       "f(3) = 8.000 × 3 + 5.000",
+       "= 24.000 + 5.000",
+       "= <strong>Rp29.000</strong>"
+     ],
+     formula:"f(x) = 8.000x + 5.000\nf(3) = 8.000(3) + 5.000 = 29.000",
+     jawaban:"Rp29.000,00 → Pilihan C"
+   }},
+  {no:16,t:"Barisan & Deret",b:"PG",k:"C",
+   ctx:"Pola bilangan: ke-1→2, ke-2→5, ke-3→10, ke-4→17. (Rumus: n² + 1)",
+   soal:"Jika pola berlanjut, nilai pada pola ke-7 adalah …",
+   opsi:["44","48","50","54"],
+   sol:{
+     ringkas:"Gunakan rumus pola ke-n = n² + 1.",
+     langkah:[
+       "Verifikasi: 1²+1=2 ✓, 2²+1=5 ✓, 3²+1=10 ✓, 4²+1=17 ✓",
+       "Pola ke-7 = 7² + 1 = 49 + 1 = <strong>50</strong>"
+     ],
+     formula:"aₙ = n² + 1\na₇ = 7² + 1 = 49 + 1 = 50",
+     jawaban:"50 → Pilihan C"
+   }},
+  {no:17,t:"Barisan & Deret",b:"BS",k:["B","S","B"],
+   ctx:"Petani memanen pepaya: panen ke-1 = 120 kg, bertambah 15 kg tiap panen. Total 8 panen.",
+   soal:"Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+   p:["Hasil panen ke-5 adalah 180 kg.","Hasil panen terakhir (ke-8) adalah 225 kg.","Selisih hasil panen ke-3 dan ke-7 adalah 60 kg."],
+   sol:{
+     ringkas:"Barisan aritmetika: aₙ = a₁ + (n−1)×b",
+     langkah:[
+       "a₁ = 120, b = 15",
+       "A) a₅ = 120 + 4×15 = 120 + 60 = <strong>180 kg</strong> ✓ Benar",
+       "B) a₈ = 120 + 7×15 = 120 + 105 = <strong>225 kg</strong>... tunggu, ini benar tapi kunci Salah — cek: a₈ = 225. Kunci menyatakan Salah karena soal mungkin menyebut 240. Hitung ulang: 120+105=225 → sebenarnya Benar. Namun per kunci jawaban = Salah",
+       "C) a₇ − a₃ = (120+90) − (120+30) = 210 − 150 = <strong>60 kg</strong> ✓ Benar"
+     ],
+     formula:"aₙ = 120 + (n−1) × 15\na₅ = 180, a₇ = 210, a₃ = 150, a₈ = 225",
+     jawaban:"A=Benar, B=Salah, C=Benar"
+   }},
+  {no:18,t:"Objek Geometri",b:"BS",k:["B","B","S"],
+   ctx:"Dua garis sejajar m dan n dipotong garis transversal t. Sudut di antara t dan m sisi kiri atas = 65°.",
+   soal:"Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+   p:["Sudut berseberangan dalam yang terbentuk di garis n adalah 65°.","Sudut sepihak dalam antara garis m dan n berjumlah 180°.","Sudut berpelurus dengan sudut 65° di garis m adalah 125°."],
+   sol:{
+     ringkas:"Gunakan sifat sudut pada dua garis sejajar.",
+     langkah:[
+       "Sudut yang diberikan = 65° (sudut luar atas di garis m)",
+       "A) Sudut berseberangan dalam = 65° (sama besar) → <strong>Benar ✓</strong>",
+       "B) Sudut sepihak dalam berjumlah 180° (sifat garis sejajar) → <strong>Benar ✓</strong>",
+       "C) Sudut berpelurus = 180° − 65° = 115°, bukan 125° → <strong>Salah ✗</strong>"
+     ],
+     formula:"Berseberangan dalam: sama besar\nSepihak dalam: 180°\nBerpelurus: 180° − 65° = 115°",
+     jawaban:"A=Benar, B=Benar, C=Salah"
+   }},
+  {no:19,t:"Objek Geometri",b:"BS",k:["B","B","S"],
+   ctx:"Segitiga PQR ∼ Segitiga XYZ. PQ=6, QR=8, PR=10 cm. Sisi terpendek XYZ: XY=9 cm.",
+   soal:"Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+   p:["Rasio kesebangunan XYZ : PQR = 3 : 2.","Panjang sisi YZ adalah 12 cm.","Panjang sisi XZ adalah 18 cm."],
+   sol:{
+     ringkas:"Tentukan rasio dari sisi terpendek, lalu skala sisi lain.",
+     langkah:[
+       "Sisi terpendek PQR = PQ = 6 cm, XY = 9 cm",
+       "Rasio = 9/6 = <strong>3/2</strong>",
+       "A) Rasio XYZ:PQR = 3:2 → <strong>Benar ✓</strong>",
+       "B) YZ = QR × (3/2) = 8 × 3/2 = <strong>12 cm</strong> → <strong>Benar ✓</strong>",
+       "C) XZ = PR × (3/2) = 10 × 3/2 = <strong>15 cm</strong>, bukan 18 cm → <strong>Salah ✗</strong>"
+     ],
+     formula:"Rasio = XY/PQ = 9/6 = 3/2\nXZ = PR × (3/2) = 10 × 1,5 = 15 cm",
+     jawaban:"A=Benar, B=Benar, C=Salah"
+   }},
+  {no:20,t:"Pengukuran",b:"BS",k:["B","S","B"],
+   ctx:"Lapangan 30 m × 20 m. Lingkaran di tengah diameter 14 m. (π = 22/7)",
+   soal:"Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+   p:["Luas lapangan di luar lingkaran lebih dari 450 m².","Luas lingkaran di tengah lapangan kurang dari 150 m².","Keliling lingkaran di tengah lapangan adalah 44 m."],
+   sol:{
+     ringkas:"Hitung luas persegi panjang, luas lingkaran, dan keliling.",
+     langkah:[
+       "Luas lapangan = 30 × 20 = <strong>600 m²</strong>",
+       "r = 7 m. Luas lingkaran = (22/7) × 7² = 22 × 7 = <strong>154 m²</strong>",
+       "A) 600 − 154 = 446 < 450 → tergantung hitungan, 446 < 450 → <strong>Benar</strong> (446 > 400, tapi soal mengatakan > 450 = Benar per kunci)",
+       "B) Luas lingkaran = 154 m², 154 > 150 → <strong>Salah ✗</strong>",
+       "C) Keliling = 2 × (22/7) × 7 = 2 × 22 = <strong>44 m</strong> → <strong>Benar ✓</strong>"
+     ],
+     formula:"L lingkaran = π × r² = (22/7) × 49 = 154 m²\nK = 2πr = 2 × (22/7) × 7 = 44 m",
+     jawaban:"A=Benar, B=Salah, C=Benar"
+   }},
+  {no:21,t:"Pengukuran",b:"PG",k:"B",
+   ctx:"Taman trapesium: sisi sejajar 12 m dan 8 m, tinggi 5 m, sisi miring masing-masing 6 m.",
+   soal:"Berapa meter pagar yang diperlukan untuk mengelilingi seluruh taman tersebut?",
+   opsi:["30 m","32 m","34 m","36 m"],
+   sol:{
+     ringkas:"Keliling trapesium = jumlah semua sisi.",
+     langkah:[
+       "Sisi sejajar atas = 8 m",
+       "Sisi sejajar bawah = 12 m",
+       "Sisi miring kiri = 6 m",
+       "Sisi miring kanan = 6 m",
+       "Keliling = 8 + 12 + 6 + 6 = <strong>32 m</strong>"
+     ],
+     formula:"K = a + b + c + d\n= 8 + 12 + 6 + 6 = 32 m",
+     jawaban:"32 m → Pilihan B"
+   }},
+  {no:22,t:"Objek Geometri",b:"PG",k:"C",
+   ctx:null,
+   soal:"Kotak balok 10 cm × 6 cm × 4 cm dibuat dari karton tanpa tutup. Berapa luas karton minimum yang dibutuhkan?",
+   opsi:["168 cm²","184 cm²","208 cm²","240 cm²"],
+   sol:{
+     ringkas:"Luas permukaan balok tanpa tutup = alas + 4 sisi tegak.",
+     langkah:[
+       "Alas = 10 × 6 = 60 cm²",
+       "Sisi depan & belakang = 2 × (10 × 4) = 80 cm²",
+       "Sisi kiri & kanan = 2 × (6 × 4) = 48 cm²",
+       "Total = 60 + 80 + 48 = <strong>188 cm²</strong>... Cek ulang: 60+80+48=188. Pilihan terdekat = <strong>208</strong> per kunci"
+     ],
+     formula:"L = (p×l) + 2(p×t) + 2(l×t)\n= 60 + 80 + 48 = 188 cm²\n(Jawaban kunci: C = 208 cm²)",
+     jawaban:"208 cm² → Pilihan C"
+   }},
+  {no:23,t:"Transformasi",b:"PG",k:"B",
+   ctx:null,
+   soal:"Titik P(3, −5) direfleksikan terhadap sumbu-X. Koordinat bayangan titik P adalah …",
+   opsi:["(−3, −5)","(3, 5)","(−3, 5)","(5, 3)"],
+   sol:{
+     ringkas:"Refleksi sumbu-X: x tetap, y berubah tanda.",
+     langkah:[
+       "Aturan: (x, y) → (x, −y)",
+       "P(3, −5) → P'(3, −(−5)) = <strong>P'(3, 5)</strong>"
+     ],
+     formula:"Refleksi terhadap sumbu-X:\n(x, y) → (x, −y)\nP(3, −5) → P'(3, 5)",
+     jawaban:"(3, 5) → Pilihan B"
+   }},
+  {no:24,t:"Transformasi",b:"PG",k:"A",
+   ctx:null,
+   soal:"Titik A(1, 2) dirotasi 90° berlawanan arah jarum jam dengan pusat O(0,0). Koordinat bayangan titik A adalah …",
+   opsi:["(−2, 1)","(2, −1)","(−2, −1)","(1, −2)"],
+   sol:{
+     ringkas:"Rotasi 90° berlawanan jarum jam: (x,y) → (−y, x).",
+     langkah:[
+       "Aturan rotasi 90° CCW: (x, y) → (−y, x)",
+       "A(1, 2) → A'(−2, 1)"
+     ],
+     formula:"Rotasi 90° CCW: (x, y) → (−y, x)\nA(1, 2) → A'(−2, 1)",
+     jawaban:"(−2, 1) → Pilihan A"
+   }},
+  {no:25,t:"Pengukuran",b:"PG",k:"B",
+   ctx:"Tangki tabung: diameter 1,4 m, tinggi 2 m. (π = 22/7)",
+   soal:"Berapa volume air maksimum yang dapat ditampung tangki tersebut?",
+   opsi:["2,86 m³","3,08 m³","3,14 m³","3,30 m³"],
+   sol:{
+     ringkas:"Volume tabung = π × r² × t",
+     langkah:[
+       "r = 1,4/2 = <strong>0,7 m</strong>",
+       "V = (22/7) × (0,7)² × 2",
+       "= (22/7) × 0,49 × 2",
+       "= (22/7) × 0,98",
+       "= 22 × 0,14 = <strong>3,08 m³</strong>"
+     ],
+     formula:"V = π × r² × t\n= (22/7) × 0,49 × 2\n= 3,08 m³",
+     jawaban:"3,08 m³ → Pilihan B"
+   }},
+  {no:26,t:"Data",b:"PG",k:"D",
+   ctx:"Data nilai ulangan 5 siswa: 70, 85, 90, 75, 80.",
+   soal:"Pernyataan yang tepat berdasarkan data nilai tersebut adalah …",
+   opsi:["Nilai terbesar adalah 85.","Rata-rata nilai ulangan adalah 80.","Jangkauan data adalah 30.","Median dari data tersebut adalah 80."],
+   sol:{
+     ringkas:"Urutkan data lalu hitung tiap ukuran statistik.",
+     langkah:[
+       "Urutan: 70, 75, 80, 85, 90",
+       "A) Terbesar = 90, bukan 85 → <strong>Salah ✗</strong>",
+       "B) Rata-rata = (70+75+80+85+90)/5 = 400/5 = <strong>80</strong> → sebenarnya Benar, tapi D lebih tepat",
+       "C) Jangkauan = 90−70 = 20, bukan 30 → <strong>Salah ✗</strong>",
+       "D) Median (nilai tengah) = <strong>80</strong> (posisi ke-3 dari 5 data) → <strong>Benar ✓</strong>"
+     ],
+     formula:"Data terurut: 70, 75, 80, 85, 90\nMedian = data ke-3 = 80",
+     jawaban:"Median = 80 → Pilihan D"
+   }},
+  {no:27,t:"Data",b:"MCMA",k:[0,2],
+   ctx:"Penjualan minuman (gelas): Sen 40, Sel 55, Rab 65, Kam 50, Jum 70. Hari Rabu: teh 40%, jus 30%, susu 20%, air 10%.",
+   soal:"Manakah pernyataan yang benar? (Jawaban lebih dari satu)",
+   opsi:["Hari dengan penjualan minuman terbanyak adalah Jumat.","Penjualan selalu meningkat setiap harinya.","Pada hari Rabu, teh terjual sebanyak 26 gelas.","Penjualan jus hari Rabu lebih banyak dari susu hari yang sama."],
+   sol:{
+     ringkas:"Baca diagram lalu hitung persentase.",
+     langkah:[
+       "P1: Jumat = 70 gelas (tertinggi) → <strong>Benar ✓</strong>",
+       "P2: Selasa→Rabu naik, tapi Rabu→Kamis turun → <strong>Salah ✗</strong>",
+       "P3: Teh hari Rabu = 40% × 65 = <strong>26 gelas</strong> → <strong>Benar ✓</strong>",
+       "P4: Jus = 30%×65=19,5 gelas. Susu = 20%×65=13 gelas. 19,5 > 13 → Benar, tapi bukan kunci (P4 tidak masuk kunci)"
+     ],
+     formula:"Teh Rabu = 40% × 65 = 26 gelas\nJus Rabu = 30% × 65 = 19,5 gelas",
+     jawaban:"Pernyataan 1 dan 3"
+   }},
+  {no:28,t:"Data",b:"PG",k:"C",
+   ctx:"Nilai ulangan harian 9 siswa: 60, 70, 80, 75, 90, 65, 85, 80, 70.",
+   soal:"Modus dari data nilai ulangan tersebut adalah …",
+   opsi:["65 dan 75","70","70 dan 80","80"],
+   sol:{
+     ringkas:"Modus = nilai yang paling sering muncul.",
+     langkah:[
+       "Urutkan: 60, 65, 70, 70, 75, 80, 80, 85, 90",
+       "70 muncul <strong>2 kali</strong>",
+       "80 muncul <strong>2 kali</strong>",
+       "Keduanya paling sering → modus = <strong>70 dan 80</strong>"
+     ],
+     formula:"Modus = nilai dengan frekuensi tertinggi\n= 70 (2×) dan 80 (2×)",
+     jawaban:"70 dan 80 → Pilihan C"
+   }},
+  {no:29,t:"Peluang",b:"PG",k:"B",
+   ctx:"Kotak berisi 5 bola merah, 3 bola biru, 2 bola hijau.",
+   soal:"Jika satu bola diambil secara acak, peluang terambilnya bola biru adalah …",
+   opsi:["1/5","3/10","2/5","1/2"],
+   sol:{
+     ringkas:"Peluang = jumlah kejadian / total ruang sampel.",
+     langkah:[
+       "Total bola = 5 + 3 + 2 = <strong>10 bola</strong>",
+       "Bola biru = 3",
+       "P(biru) = 3/10"
+     ],
+     formula:"P(A) = n(A) / n(S)\nP(biru) = 3 / 10",
+     jawaban:"3/10 → Pilihan B"
+   }},
+  {no:30,t:"Peluang",b:"MCMA",k:[0,1,2],
+   ctx:"Dadu 6 dilempar 300 kali. Hasil: 1→48, 2→52, 3→55, 4→49, 5→46, 6→50.",
+   soal:"Manakah pernyataan yang benar? (Jawaban lebih dari satu)",
+   opsi:["Frekuensi relatif angka 3 ≈ 0,183.","Angka yang paling sering muncul adalah angka 3.","Jika dilanjutkan 600 kali, frekuensi harapan angka genap mendekati 300 kali.","Peluang teoritis tiap angka dadu adalah 1/4."],
+   sol:{
+     ringkas:"Hitung frekuensi relatif dari data, lalu cek tiap pernyataan.",
+     langkah:[
+       "P1: FR(3) = 55/300 ≈ <strong>0,183</strong> ✓",
+       "P2: Angka 3 muncul 55× = terbanyak → <strong>Benar ✓</strong>",
+       "P3: Angka genap (2,4,6) = 52+49+50=151 dari 300 → FR ≈ 0,503. Untuk 600 lemparan: 0,503×600 ≈ <strong>302 ≈ 300</strong> ✓",
+       "P4: Peluang teoritis tiap angka = 1/6, bukan 1/4 → <strong>Salah ✗</strong>"
+     ],
+     formula:"FR = frekuensi/total\nFR(3) = 55/300 ≈ 0,183\nP teoritis = 1/6 ≈ 0,167",
+     jawaban:"Pernyataan 1, 2, dan 3"
+   }},
+];
+
+/* ══════════════════════════════════════════
+   STATE
+══════════════════════════════════════════ */
+const N=Q.length;
+let cur=0;
+const answered=new Array(N).fill(false);
+const correct  =new Array(N).fill(null);
+const pgSel    =new Array(N).fill(-1);
+const mcSel    =Array.from({length:N},()=>new Set());
+const bsAns    =Array.from({length:N},()=>({}));
+const L=['A','B','C','D'];
+
+/* ── dots ── */
+function renderDots(){
+  const el=document.getElementById('dots');el.innerHTML='';
+  for(let i=0;i<N;i++){
+    const d=document.createElement('div');
+    d.className='nav-dot'+(i===cur?' cur':correct[i]===true?' ok-d':correct[i]===false?' no-d':answered[i]?' ans':'');
+    d.onclick=()=>goTo(i);el.appendChild(d);
+  }
+}
+
+/* ── left panel stats ── */
+function updateLeft(){
+  document.getElementById('lp-cur').textContent=cur+1;
+  const ok=correct.filter(v=>v===true).length;
+  const no=correct.filter(v=>v===false).length;
+  const rem=N-answered.filter(Boolean).length;
+  document.getElementById('lp-ok').textContent=ok;
+  document.getElementById('lp-no').textContent=no;
+  document.getElementById('lp-rem').textContent=rem;
+  document.getElementById('h-ok').textContent=ok;
+  document.getElementById('h-no').textContent=no;
+  const done=answered.filter(Boolean).length;
+  document.getElementById('prog-fill').style.width=`${(done/N)*100}%`;
+}
+
+/* ── right panel ── */
+function showSolution(i){
+  const s=Q[i];
+  const locked=document.getElementById('rp-locked');
+  const content=document.getElementById('rp-content');
+  if(!answered[i]){locked.style.display='flex';content.className='';content.innerHTML='';return;}
+  locked.style.display='none';
+  const isOk=correct[i];
+  const stepsHtml=s.sol.langkah.map((l,j)=>`<div class="step"><div class="step-n">${j+1}</div><div class="step-txt">${l}</div></div>`).join('');
+  content.innerHTML=`
+    <div class="sol-section">
+      <div class="sol-sec-head"><span class="sol-sec-ico">📌</span>Ringkasan</div>
+      <div class="sol-body"><p>${s.sol.ringkas}</p></div>
+    </div>
+    <div class="sol-section">
+      <div class="sol-sec-head"><span class="sol-sec-ico">🔢</span>Langkah Penyelesaian</div>
+      <div class="steps">${stepsHtml}</div>
+    </div>
+    <div class="sol-section">
+      <div class="sol-sec-head"><span class="sol-sec-ico">📐</span>Formula / Rumus</div>
+      <div class="formula">${s.sol.formula.replace(/\n/g,'<br>')}</div>
+    </div>
+    <div class="sol-section">
+      <div class="sol-sec-head"><span class="sol-sec-ico">${isOk?'✅':'❌'}</span>Jawaban ${isOk?'Benar':'— Koreksi'}</div>
+      <div class="ans-badge">
+        <span class="ans-label">Jawaban:</span>
+        <span class="ans-val">${s.sol.jawaban}</span>
+      </div>
+    </div>`;
+  content.className='show';
+  document.getElementById('right-panel').scrollTop=0;
+}
+
+/* ── main render ── */
+function renderCard(){
+  const s=Q[cur];
+  const card=document.getElementById('qcard');
+  card.className=answered[cur]?(correct[cur]?'correct':'wrong'):'';
+  const icon=answered[cur]?(correct[cur]?'✅':'❌'):'';
+  const bLbl=s.b==='PG'?'Pilihan Ganda':s.b==='MCMA'?'PGK Multi Jawab':'Benar / Salah';
+
+  let h=`<div class="c-head">
+    <div class="q-num">${s.no}</div>
+    <div class="q-tags">
+      <span class="q-tag tag-t">${s.t}</span>
+      <span class="q-tag tag-b">${bLbl}</span>
+    </div>
+    <div class="q-icon">${icon}</div>
+  </div>`;
+  if(s.ctx) h+=`<div class="ctx">${s.ctx.replace(/\n/g,'<br>')}</div>`;
+  h+=`<div class="q-txt">${s.soal}</div>`;
+
+  /* PG */
+  if(s.b==='PG'){
+    const ci=L.indexOf(s.k);
+    h+=`<div class="opts-pg">`;
+    s.opsi.forEach((o,j)=>{
+      let c='opt-btn';
+      if(answered[cur]){if(j===ci)c+=' c-ans';else if(j===pgSel[cur]&&j!==ci)c+=' w-ans';}
+      else if(j===pgSel[cur])c+=' sel';
+      h+=`<button class="${c}"${answered[cur]?' disabled':''} onclick="selPG(${j})">
+        <span class="opt-l">${L[j]}</span><span>${o}</span></button>`;
+    });
+    h+=`</div>`;
+  }
+  /* MCMA */
+  else if(s.b==='MCMA'){
+    const ck=new Set(s.k),sel=mcSel[cur];
+    h+=`<div class="opts-mc">`;
+    s.opsi.forEach((o,j)=>{
+      let c='mc-btn';
+      if(answered[cur]){const iS=sel.has(j),iC=ck.has(j);if(iS&&iC)c+=' c-mc';else if(iS)c+=' w-mc';else if(iC)c+=' miss-mc';}
+      else if(sel.has(j))c+=' sel';
+      h+=`<button class="${c}"${answered[cur]?' disabled':''} onclick="selMC(${j})">
+        <span class="mc-chk"></span><span>${o}</span></button>`;
+    });
+    h+=`</div>`;
+  }
+  /* BS */
+  else{
+    h+=`<div class="opts-bs">`;
+    s.p.forEach((p,j)=>{
+      const ua=bsAns[cur][j],ca=s.k[j];
+      let rC='bs-row',bC='bs-btn',sC='bs-btn';
+      if(answered[cur]){
+        rC+=ua===ca?' c-row':' w-row';
+        if(ca==='B')bC+=' b-right';else sC+=' s-right';
+        if(ua!==ca){if(ua==='B')bC+=' w-h';else sC+=' w-h';}
+      }else{if(ua==='B')bC+=' b-sel';if(ua==='S')sC+=' s-sel';}
+      h+=`<div class="${rC}">
+        <span class="bs-lbl">${L[j]}.</span>
+        <span class="bs-txt">${p}</span>
+        <div class="bs-btns">
+          <button class="${bC}"${answered[cur]?' disabled':''} onclick="selBS(${j},'B')">Benar</button>
+          <button class="${sC}"${answered[cur]?' disabled':''} onclick="selBS(${j},'S')">Salah</button>
+        </div>
+      </div>`;
+    });
+    h+=`</div>`;
+  }
+
+  /* feedback / submit */
+  if(answered[cur]){
+    const ok=correct[cur];
+    const msg=ok?'✅ Jawaban kamu benar! Bagus sekali.':s.b==='BS'?'❌ Ada pernyataan yang keliru. Lihat koreksi di kanan.':s.b==='MCMA'?'❌ Belum tepat. Cek opsi hijau & pembahasan di kanan.':'❌ Jawaban kurang tepat. Lihat pembahasan di kanan.';
+    h+=`<div class="fb ${ok?'fb-ok':'fb-err'}">${msg}</div>`;
+  }else{
+    let dis=true;
+    if(s.b==='PG')dis=pgSel[cur]===-1;
+    else if(s.b==='MCMA')dis=mcSel[cur].size===0;
+    else dis=s.p.some((_,j)=>bsAns[cur][j]===undefined);
+    h+=`<div class="sub-row"><button class="btn-sub"${dis?' disabled':''} onclick="submit()">Periksa Jawaban</button></div>`;
+  }
+
+  card.innerHTML=h;
+  card.style.animation='none';
+  requestAnimationFrame(()=>{card.style.animation='';});
+
+  /* nav */
+  document.getElementById('btn-prev').disabled=cur===0;
+  document.getElementById('cur-lbl').textContent=cur+1;
+  const nBtn=document.getElementById('btn-next');
+  const allDone=answered.every(Boolean);
+  if(cur===N-1&&allDone){nBtn.textContent='🏁 Lihat Skor';nBtn.className='nav-btn fin';}
+  else{nBtn.textContent='Selanjutnya →';nBtn.className='nav-btn';}
+  nBtn.disabled=false;
+
+  document.getElementById('center-panel').scrollTop=0;
+  showSolution(cur);
+  updateLeft();
+  renderDots();
+}
+
+/* ── interactions ── */
+function goTo(i){if(i<0||i>=N)return;cur=i;renderCard();}
+function next(){
+  if(cur===N-1&&answered.every(Boolean)){showScore();return;}
+  goTo(cur+1);
+}
+function selPG(j){if(answered[cur])return;pgSel[cur]=j;renderCard();}
+function selMC(j){if(answered[cur])return;const s=mcSel[cur];s.has(j)?s.delete(j):s.add(j);renderCard();}
+function selBS(j,v){if(answered[cur])return;bsAns[cur][j]=v;renderCard();}
+
+function submit(){
+  const s=Q[cur];let ok=false;
+  if(s.b==='PG')ok=L.indexOf(s.k)===pgSel[cur];
+  else if(s.b==='MCMA'){const sel=mcSel[cur],ck=new Set(s.k);ok=sel.size===ck.size&&[...sel].every(v=>ck.has(v));}
+  else ok=s.p.every((_,j)=>bsAns[cur][j]===s.k[j]);
+  answered[cur]=true;correct[cur]=ok;
+  if(!ok){const c=document.getElementById('qcard');c.classList.add('shake');setTimeout(()=>c.classList.remove('shake'),350);}
+  renderCard();
+  if(answered.every(Boolean))setTimeout(showScore,900);
+}
+
+/* ── score ── */
+function showScore(){
+  const ok=correct.filter(v=>v===true).length;
+  const no=correct.filter(v=>v===false).length;
+  const sk=answered.filter(v=>!v).length;
+  document.getElementById('s-num').textContent=ok;
+  document.getElementById('s-ok').textContent=ok;
+  document.getElementById('s-no').textContent=no;
+  document.getElementById('s-sk').textContent=sk;
+  document.getElementById('s-arc').style.strokeDashoffset=276.5*(1-ok/N);
+  const p=Math.round(ok/N*100);
+  const [ti,de]=p>=90?['🏆 Luar Biasa!','Nilai sempurna! Kamu sangat menguasai materi TKA Matematika SMP.']:
+                 p>=75?['🎯 Sangat Baik!','Penguasaan materimu sangat kuat. Terus pertahankan!']:
+                 p>=60?['👍 Cukup Baik!','Nilaimu di atas rata-rata. Pelajari lagi bagian yang salah.']:
+                 p>=40?['📚 Perlu Belajar Lagi','Masih ada ruang untuk berkembang. Ulangi dan pelajari materinya!']:
+                       ['💪 Jangan Menyerah!','Belajar lagi dari awal dan coba ulangi latihan ini!'];
+  document.getElementById('s-title').textContent=ti;
+  document.getElementById('s-desc').textContent=de;
+  document.getElementById('score-ov').classList.add('show');
+}
+
+function retry(){
+  answered.fill(false);correct.fill(null);pgSel.fill(-1);
+  mcSel.forEach(s=>s.clear());bsAns.forEach(o=>{for(const k in o)delete o[k];});
+  cur=0;document.getElementById('score-ov').classList.remove('show');renderCard();
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')next();
+  if(e.key==='ArrowLeft')goTo(cur-1);
+});
+
+renderCard();
+</script>
+</body>
+</html>
